@@ -40,6 +40,7 @@ export default function CaseStudyHero({ eyebrow, heading, meta, glow, cover, sha
   const [heroHeight, setHeroHeight] = useState(0)
   const [imageOffset, setImageOffset] = useState(0)
   const { ref: revealRef, visible: revealVisible } = useReveal<HTMLDivElement>()
+  const { ref: imageRef, visible: imageVisible } = useReveal<HTMLDivElement>()
 
   useLayoutEffect(() => {
     const measure = () => {
@@ -108,25 +109,12 @@ export default function CaseStudyHero({ eyebrow, heading, meta, glow, cover, sha
           className="pointer-events-none absolute left-1/2 top-full w-[160%] max-w-none -translate-x-1/2 -translate-y-1/2"
         />
         <div ref={textRef} className="relative z-10 flex w-full max-w-[880px] flex-col items-center gap-3">
-          <div ref={revealRef} className="flex w-full flex-col items-center gap-3">
-            <p
-              className={`w-full text-center text-base text-black-200 ${revealClass(revealVisible)}`}
-              style={revealDelay(0)}
-            >
-              {eyebrow}
-            </p>
-            <h1
-              className={`w-full text-center font-sans text-[28px] leading-[1.2] text-black-200 md:text-[34px] ${revealClass(revealVisible)}`}
-              style={revealDelay(1)}
-            >
+          <div ref={revealRef} className={`flex w-full flex-col items-center gap-3 ${revealClass(revealVisible)}`}>
+            <p className="w-full text-center text-base text-black-200">{eyebrow}</p>
+            <h1 className="w-full text-center font-sans text-[28px] leading-[1.2] text-black-200 md:text-[34px]">
               {heading}
             </h1>
-            <p
-              className={`w-full text-center text-base text-black-200 ${revealClass(revealVisible)}`}
-              style={revealDelay(2)}
-            >
-              {meta}
-            </p>
+            <p className="w-full text-center text-base text-black-200">{meta}</p>
           </div>
         </div>
         {/* invisible placeholder matching the cover image's box, so the fixed
@@ -137,7 +125,11 @@ export default function CaseStudyHero({ eyebrow, heading, meta, glow, cover, sha
       {/* z-[15]: sits above the content section below (z-10) so the hero
           shadow's blur isn't painted over by it, but stays under the sticky
           nav (z-20) */}
-      <div className={`relative w-full ${shadow ? 'z-[15]' : 'z-10'} ${sectionPadding}`} style={{ marginTop: imageOffset }}>
+      <div
+        ref={imageRef}
+        className={`relative w-full ${shadow ? 'z-[15]' : 'z-10'} ${sectionPadding} ${revealClass(imageVisible)}`}
+        style={{ marginTop: imageOffset, ...revealDelay(1) }}
+      >
         <div
           ref={scaleRef}
           className="w-full overflow-hidden rounded-t-corner"

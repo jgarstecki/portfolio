@@ -56,10 +56,7 @@ export default function CaseStudyLayout({
         coverAspect={coverAspect}
       />
       <div className="relative z-10 flex w-full flex-col items-start bg-white">
-        {/* Offset by 3: the hero eyebrow/heading/meta cascade uses indices
-            0-2, so Context/Problem never fires in the same beat as the
-            hero text when both are in view together on load. */}
-        <ContextProblem context={context} problem={problem} revealOffset={3} />
+        <ContextProblem context={context} problem={problem} />
         {children}
         <RetroSection body={retro} />
         {disclaimer && (
