@@ -91,12 +91,15 @@ export default function Home() {
             className="flex w-full max-w-[1320px] flex-col gap-16 mx-auto bg-white"
             style={{ transform: `scale(${INITIAL_SCALE})`, transformOrigin: 'top center', willChange: 'transform' }}
           >
-            {featuredWorks.map((item) => (
-              <WorkCard key={item.slug} item={item} />
+            {/* Reveal indices continue on from the greeting (name=0, subhead=1)
+                so the tiles never fire in the same beat as the header text,
+                even when both sit inside the viewport at once on load. */}
+            {featuredWorks.map((item, i) => (
+              <WorkCard key={item.slug} item={item} revealIndex={i + 2} />
             ))}
             <div className="grid w-full grid-cols-1 gap-16 md:grid-cols-2">
-              {moreWorks.map((item) => (
-                <WorkCard key={item.slug} item={item} compact />
+              {moreWorks.map((item, i) => (
+                <WorkCard key={item.slug} item={item} compact revealIndex={featuredWorks.length + 2 + i} />
               ))}
             </div>
           </div>

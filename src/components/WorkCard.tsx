@@ -2,11 +2,20 @@ import type { RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import type { WorkItem } from '../data/works'
 import { useReveal } from '../hooks/useReveal'
-import { revealClass } from '../styles/reveal'
+import { revealClass, revealDelay } from '../styles/reveal'
 
-export default function WorkCard({ item, compact = false }: { item: WorkItem; compact?: boolean }) {
+export default function WorkCard({
+  item,
+  compact = false,
+  revealIndex = 0,
+}: {
+  item: WorkItem
+  compact?: boolean
+  revealIndex?: number
+}) {
   const { ref, visible } = useReveal<HTMLElement>()
   const wrapperClass = `group flex w-full flex-col items-start gap-6 ${revealClass(visible)}`
+  const wrapperStyle = revealDelay(revealIndex)
 
   const content = (
     <>
@@ -40,7 +49,7 @@ export default function WorkCard({ item, compact = false }: { item: WorkItem; co
 
   if (item.inProgress) {
     return (
-      <div ref={ref as RefObject<HTMLDivElement>} className={`${wrapperClass} cursor-default`}>
+      <div ref={ref as RefObject<HTMLDivElement>} className={`${wrapperClass} cursor-default`} style={wrapperStyle}>
         {content}
       </div>
     )
@@ -54,6 +63,7 @@ export default function WorkCard({ item, compact = false }: { item: WorkItem; co
         target="_blank"
         rel="noreferrer"
         className={`${wrapperClass} cursor-pointer`}
+        style={wrapperStyle}
       >
         {content}
       </a>
@@ -61,7 +71,12 @@ export default function WorkCard({ item, compact = false }: { item: WorkItem; co
   }
 
   return (
-    <Link ref={ref as RefObject<HTMLAnchorElement>} to={item.href} className={`${wrapperClass} cursor-pointer`}>
+    <Link
+      ref={ref as RefObject<HTMLAnchorElement>}
+      to={item.href}
+      className={`${wrapperClass} cursor-pointer`}
+      style={wrapperStyle}
+    >
       {content}
     </Link>
   )
