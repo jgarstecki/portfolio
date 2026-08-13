@@ -7,6 +7,8 @@ import Contact from './Contact'
 import OtherWorksSection from './OtherWorksSection'
 import Footer from './Footer'
 import { sectionPadding } from '../styles/section'
+import { useReveal } from '../hooks/useReveal'
+import { revealClass } from '../styles/reveal'
 
 type Props = {
   slug: string
@@ -39,6 +41,8 @@ export default function CaseStudyLayout({
   disclaimer,
   children,
 }: Props) {
+  const { ref: disclaimerRef, visible: disclaimerVisible } = useReveal<HTMLDivElement>()
+
   return (
     <div className="flex w-full flex-col items-start bg-white">
       <Nav />
@@ -56,7 +60,7 @@ export default function CaseStudyLayout({
         {children}
         <RetroSection body={retro} />
         {disclaimer && (
-          <div className={`w-full pb-16 ${sectionPadding}`}>
+          <div ref={disclaimerRef} className={`w-full pb-16 ${sectionPadding} ${revealClass(disclaimerVisible)}`}>
             <p className="max-w-[672px] text-xs text-gray-300">{disclaimer}</p>
           </div>
         )}

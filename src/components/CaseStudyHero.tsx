@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { sectionPadding } from '../styles/section'
+import { useReveal } from '../hooks/useReveal'
+import { revealClass } from '../styles/reveal'
 
 type Props = {
   eyebrow: string
@@ -37,6 +39,7 @@ export default function CaseStudyHero({ eyebrow, heading, meta, glow, cover, sha
   const scaleRef = useRef<HTMLDivElement>(null)
   const [heroHeight, setHeroHeight] = useState(0)
   const [imageOffset, setImageOffset] = useState(0)
+  const { ref: revealRef, visible: revealVisible } = useReveal<HTMLDivElement>()
 
   useLayoutEffect(() => {
     const measure = () => {
@@ -105,11 +108,13 @@ export default function CaseStudyHero({ eyebrow, heading, meta, glow, cover, sha
           className="pointer-events-none absolute left-1/2 top-full w-[160%] max-w-none -translate-x-1/2 -translate-y-1/2"
         />
         <div ref={textRef} className="relative z-10 flex w-full max-w-[880px] flex-col items-center gap-3">
-          <p className="w-full text-center text-base text-black-200">{eyebrow}</p>
-          <h1 className="w-full text-center font-sans text-[28px] leading-[1.2] text-black-200 md:text-[34px]">
-            {heading}
-          </h1>
-          <p className="w-full text-center text-base text-black-200">{meta}</p>
+          <div ref={revealRef} className={`flex w-full flex-col items-center gap-3 ${revealClass(revealVisible)}`}>
+            <p className="w-full text-center text-base text-black-200">{eyebrow}</p>
+            <h1 className="w-full text-center font-sans text-[28px] leading-[1.2] text-black-200 md:text-[34px]">
+              {heading}
+            </h1>
+            <p className="w-full text-center text-base text-black-200">{meta}</p>
+          </div>
         </div>
         {/* invisible placeholder matching the cover image's box, so the fixed
             header keeps the same height/rhythm it had when the image lived here */}

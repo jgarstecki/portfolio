@@ -1,8 +1,12 @@
+import type { RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import type { WorkItem } from '../data/works'
+import { useReveal } from '../hooks/useReveal'
+import { revealClass } from '../styles/reveal'
 
 export default function WorkCard({ item, compact = false }: { item: WorkItem; compact?: boolean }) {
-  const wrapperClass = 'group flex w-full flex-col items-start gap-6'
+  const { ref, visible } = useReveal<HTMLElement>()
+  const wrapperClass = `group flex w-full flex-col items-start gap-6 ${revealClass(visible)}`
 
   const content = (
     <>
@@ -35,12 +39,17 @@ export default function WorkCard({ item, compact = false }: { item: WorkItem; co
   )
 
   if (item.inProgress) {
-    return <div className={`${wrapperClass} cursor-default`}>{content}</div>
+    return (
+      <div ref={ref as RefObject<HTMLDivElement>} className={`${wrapperClass} cursor-default`}>
+        {content}
+      </div>
+    )
   }
 
   if (item.external) {
     return (
       <a
+        ref={ref as RefObject<HTMLAnchorElement>}
         href={item.href}
         target="_blank"
         rel="noreferrer"
@@ -52,7 +61,7 @@ export default function WorkCard({ item, compact = false }: { item: WorkItem; co
   }
 
   return (
-    <Link to={item.href} className={`${wrapperClass} cursor-pointer`}>
+    <Link ref={ref as RefObject<HTMLAnchorElement>} to={item.href} className={`${wrapperClass} cursor-pointer`}>
       {content}
     </Link>
   )

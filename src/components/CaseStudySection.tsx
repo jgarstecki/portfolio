@@ -1,4 +1,6 @@
 import { sectionPadding } from '../styles/section'
+import { useReveal } from '../hooks/useReveal'
+import { revealClass } from '../styles/reveal'
 
 type Props = {
   index?: string
@@ -11,8 +13,10 @@ type Props = {
 }
 
 export default function CaseStudySection({ index, total, label, title, body, images = [], wide }: Props) {
+  const { ref, visible } = useReveal<HTMLElement>()
+
   return (
-    <section className={`flex w-full flex-col items-start gap-16 py-16 ${sectionPadding}`}>
+    <section ref={ref} className={`flex w-full flex-col items-start gap-16 py-16 ${sectionPadding} ${revealClass(visible)}`}>
       <div className="flex w-full flex-col items-start gap-3">
         {(index || label) && (
           <div className="flex items-baseline gap-1 text-sm uppercase">
