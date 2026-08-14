@@ -6,7 +6,7 @@ import Footer from '../components/Footer'
 import { works } from '../data/works'
 import { sectionPadding } from '../styles/section'
 import { useReveal } from '../hooks/useReveal'
-import { revealClass } from '../styles/reveal'
+import { revealClass, revealDelay } from '../styles/reveal'
 
 const featuredWorks = works.slice(0, 3)
 // Inmed is kept in the data for a future case study, hidden from the homepage listing for now
@@ -87,7 +87,12 @@ export default function Home() {
               tilesRevealRef.current = el
             }}
             className={`flex w-full max-w-[1320px] flex-col gap-16 mx-auto bg-white ${revealClass(tilesVisible)}`}
-            style={{ transform: `scale(${INITIAL_SCALE})`, transformOrigin: 'top center', willChange: 'transform' }}
+            style={{
+              transform: `scale(${INITIAL_SCALE})`,
+              transformOrigin: 'top center',
+              willChange: 'transform',
+              ...revealDelay(1),
+            }}
           >
             {featuredWorks.map((item) => (
               <WorkCard key={item.slug} item={item} />
