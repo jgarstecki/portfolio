@@ -6,7 +6,7 @@ import Footer from '../components/Footer'
 import { works } from '../data/works'
 import { sectionPadding } from '../styles/section'
 import { useReveal } from '../hooks/useReveal'
-import { revealClass, revealDelay } from '../styles/reveal'
+import { revealClass } from '../styles/reveal'
 
 const featuredWorks = works.slice(0, 3)
 // Inmed is kept in the data for a future case study, hidden from the homepage listing for now
@@ -59,11 +59,8 @@ export default function Home() {
         ref={heroRef}
         className={`fixed inset-x-0 top-0 z-0 flex w-full flex-col items-center justify-center gap-16 bg-white pb-8 pt-16 lg:pb-12 lg:pt-[92px] ${sectionPadding}`}
       >
-        <div ref={greetingRef} className="flex flex-col items-center gap-6">
-          <div
-            className={`flex flex-wrap items-center justify-center gap-3 ${revealClass(greetingVisible)}`}
-            style={revealDelay(0)}
-          >
+        <div ref={greetingRef} className={`flex flex-col items-center gap-6 ${revealClass(greetingVisible)}`}>
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <span className="font-sans text-[40px] font-bold leading-[1.2] text-black-200 md:text-[56px]">
               Hello, I&rsquo;m
             </span>
@@ -74,10 +71,7 @@ export default function Home() {
               Jan!
             </span>
           </div>
-          <p
-            className={`max-w-[853px] text-center text-xl text-text-secondary md:text-[34px] ${revealClass(greetingVisible)}`}
-            style={revealDelay(1)}
-          >
+          <p className="max-w-[853px] text-center text-xl text-text-secondary md:text-[34px]">
             I&rsquo;m a UX/UI designer with multidisciplinary experience, drawn to reading systems and finding
             the line through them. Outside work, that same instinct takes me to rock faces and racing circuits.
           </p>
