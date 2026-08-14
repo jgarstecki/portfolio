@@ -19,6 +19,7 @@ export default function Home() {
   const scaleRef = useRef<HTMLDivElement>(null)
   const [heroHeight, setHeroHeight] = useState(0)
   const { ref: greetingRef, visible: greetingVisible } = useReveal<HTMLDivElement>()
+  const { ref: tilesRevealRef, visible: tilesVisible } = useReveal<HTMLDivElement>()
 
   useLayoutEffect(() => {
     const measure = () => setHeroHeight(heroRef.current?.offsetHeight ?? 0)
@@ -81,19 +82,19 @@ export default function Home() {
       <div className="relative z-10" style={{ marginTop: heroHeight }}>
         <section id="my-works" className={`flex w-full flex-col items-start gap-8 pb-16 pt-4 ${sectionPadding}`}>
           <div
-            ref={scaleRef}
-            className="flex w-full max-w-[1320px] flex-col gap-16 mx-auto bg-white"
+            ref={(el) => {
+              scaleRef.current = el
+              tilesRevealRef.current = el
+            }}
+            className={`flex w-full max-w-[1320px] flex-col gap-16 mx-auto bg-white ${revealClass(tilesVisible)}`}
             style={{ transform: `scale(${INITIAL_SCALE})`, transformOrigin: 'top center', willChange: 'transform' }}
           >
-            {/* Reveal indices continue on from the greeting (name=0, subhead=1),
-                with an extra beat of pause before the tiles start (base 3)
-                so the body content clearly trails the header. */}
-            {featuredWorks.map((item, i) => (
-              <WorkCard key={item.slug} item={item} revealIndex={i + 3} />
+            {featuredWorks.map((item) => (
+              <WorkCard key={item.slug} item={item} />
             ))}
             <div className="grid w-full grid-cols-1 gap-16 md:grid-cols-2">
-              {moreWorks.map((item, i) => (
-                <WorkCard key={item.slug} item={item} compact revealIndex={featuredWorks.length + 3 + i} />
+              {moreWorks.map((item) => (
+                <WorkCard key={item.slug} item={item} compact />
               ))}
             </div>
           </div>
