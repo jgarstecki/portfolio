@@ -22,6 +22,7 @@ export default function WorkCard({ item, compact = false }: { item: WorkItem; co
         )}
       </div>
       <div className="flex w-full flex-col items-start gap-4">
+        {item.context && <p className="w-full text-base font-medium text-black-200">{item.context}</p>}
         <p
           className={`w-full font-sans leading-[1.2] text-black-200 ${
             compact ? 'text-xl md:text-2xl' : 'text-[28px] md:text-[34px]'

@@ -9,8 +9,9 @@ import { useReveal } from '../hooks/useReveal'
 import { revealClass, revealDelay } from '../styles/reveal'
 
 const featuredWorks = works.slice(0, 3)
-// Inmed is kept in the data for a future case study, hidden from the homepage listing for now
-const moreWorks = works.filter((w) => w.slug === 'wineke' || w.slug === 'collective')
+// Unfinished presentations (Inmed, Collective) stay in the data but off the homepage until
+// they're ready – an "in progress" tile reads as unfinished work to a reviewer
+const moreWorks = works.slice(3).filter((w) => !w.inProgress)
 
 const INITIAL_SCALE = 0.85
 
@@ -97,11 +98,16 @@ export default function Home() {
             {featuredWorks.map((item) => (
               <WorkCard key={item.slug} item={item} />
             ))}
-            <div className="grid w-full grid-cols-1 gap-16 md:grid-cols-2">
-              {moreWorks.map((item) => (
-                <WorkCard key={item.slug} item={item} compact />
-              ))}
-            </div>
+            {moreWorks.length > 0 && (
+              <div className="flex w-full flex-col gap-8 border-t border-gray-200 pt-16">
+                <p className="text-[28px] leading-[1.2] text-text-primary md:text-[34px]">Beyond UX</p>
+                <div className="grid w-full grid-cols-1 gap-16 md:grid-cols-2">
+                  {moreWorks.map((item) => (
+                    <WorkCard key={item.slug} item={item} compact />
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
 

@@ -7,6 +7,8 @@ import thumbCollective from '../assets/images/thumb-collective.webp'
 
 export type WorkItem = {
   slug: string
+  // What · who · kind – the context a reviewer needs before opening the card
+  context?: string
   title: string
   subtitle: string
   image: string
@@ -18,6 +20,7 @@ export type WorkItem = {
 export const works: WorkItem[] = [
   {
     slug: 'orion',
+    context: 'Orion · CRM for a network of homeschooling schools · Web app',
     title: 'A CRM for rules no off-the-shelf software could handle',
     subtitle: 'UX/UI · UX Lead · Design System · School CRM',
     image: thumbOrion,
@@ -25,6 +28,7 @@ export const works: WorkItem[] = [
   },
   {
     slug: 'drifthub',
+    context: 'DriftHub · Marketplace for the drift-car community · Web platform',
     title: 'Retrofitting design into a product that had shipped before it was designed',
     subtitle: 'UX/UI · Art Direction · Design System · Marketplace',
     image: thumbDrifthub,
@@ -32,6 +36,7 @@ export const works: WorkItem[] = [
   },
   {
     slug: 'change',
+    context: 'Change · English academy in Toruń · Website',
     title: 'Twenty years of reputation, finally visible online',
     subtitle: 'UX Research · UX/UI · Art Direction · Copywriting · Website',
     image: thumbChange,
@@ -39,6 +44,7 @@ export const works: WorkItem[] = [
   },
   {
     slug: 'wineke',
+    context: 'Winekē · Wine industry platform · Launch video',
     title: 'A launch animation for a wine industry platform',
     subtitle: 'Animation · Motion Design · Branding',
     image: thumbWineke,

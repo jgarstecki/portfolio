@@ -27,11 +27,21 @@ export default function ContactLinks({ className = '', visible = true }: Props) 
       </div>
       <div className={itemClass} style={itemStyle(120)}>
         <IconPhone className="size-4" />
-        <p className="text-base text-black-200">+48 784 381 328</p>
+        <a
+          href="tel:+48784381328"
+          className="text-base text-black-200 underline decoration-from-font underline-offset-2"
+        >
+          +48 784 381 328
+        </a>
       </div>
       <div className={itemClass} style={itemStyle(240)}>
         <IconMail className="size-4" />
-        <p className="text-base text-black-200">jasiek.garstecki@gmail.com</p>
+        <a
+          href="mailto:jasiek.garstecki@gmail.com"
+          className="text-base text-black-200 underline decoration-from-font underline-offset-2"
+        >
+          jasiek.garstecki@gmail.com
+        </a>
       </div>
     </div>
   )
