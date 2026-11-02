@@ -21,6 +21,8 @@ type Props = {
   coverAspect?: string
   context: string
   problem: string
+  did?: string
+  outcome?: string
   retro: string
   disclaimer?: string
   children: ReactNode
@@ -37,6 +39,8 @@ export default function CaseStudyLayout({
   coverAspect,
   context,
   problem,
+  did,
+  outcome,
   retro,
   disclaimer,
   children,
@@ -56,7 +60,7 @@ export default function CaseStudyLayout({
         coverAspect={coverAspect}
       />
       <div className="relative z-10 flex w-full flex-col items-start bg-white">
-        <ContextProblem context={context} problem={problem} />
+        <ContextProblem context={context} problem={problem} did={did} outcome={outcome} />
         {children}
         <RetroSection body={retro} />
         {disclaimer && (

@@ -2,18 +2,37 @@ import { sectionPadding } from '../styles/section'
 import { useReveal } from '../hooks/useReveal'
 import { revealClass, revealDelay } from '../styles/reveal'
 
+type Step = { title: string; text: string }
+// A figure without src renders as a captioned placeholder until the visual exists
+type Figure = { src?: string; caption: string }
+
 type Props = {
   index?: string
   total?: string
   label?: string
   title: string
-  body: string
+  // One string per paragraph; steps render between the first paragraph and the rest
+  body: string | string[]
+  steps?: Step[]
   images?: string[]
+  figures?: Figure[]
   wide?: boolean
 }
 
-export default function CaseStudySection({ index, total, label, title, body, images = [], wide }: Props) {
+export default function CaseStudySection({
+  index,
+  total,
+  label,
+  title,
+  body,
+  steps = [],
+  images = [],
+  figures = [],
+  wide,
+}: Props) {
   const { ref, visible } = useReveal<HTMLElement>()
+  const [lead, ...rest] = Array.isArray(body) ? body : [body]
+  const allFigures: Figure[] = [...images.map((src) => ({ src, caption: '' })), ...figures]
 
   return (
     <section ref={ref} className={`flex w-full flex-col items-start gap-16 py-16 ${sectionPadding}`}>
@@ -31,16 +50,42 @@ export default function CaseStudySection({ index, total, label, title, body, ima
           </div>
         )}
         <p className={`text-2xl font-medium text-text-primary ${wide ? 'max-w-[672px]' : ''}`}>{title}</p>
-        <p className="w-full text-base text-text-secondary">{body}</p>
+        <p className="w-full text-base text-text-secondary">{lead}</p>
+        {steps.length > 0 && (
+          <ol className="flex w-full flex-col gap-3 py-2">
+            {steps.map((step, i) => (
+              <li key={step.title} className="flex gap-4 text-base">
+                <span className="w-6 shrink-0 text-gray-300">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-text-secondary">
+                  <span className="font-medium text-text-primary">{step.title}</span> – {step.text}
+                </span>
+              </li>
+            ))}
+          </ol>
+        )}
+        {rest.map((paragraph) => (
+          <p key={paragraph} className="w-full text-base text-text-secondary">
+            {paragraph}
+          </p>
+        ))}
       </div>
-      {images.map((src, i) => (
-        <div
-          key={src}
-          className={`w-full overflow-hidden rounded-corner shadow-[0px_1px_18px_0px_rgba(0,0,0,0.09)] ${revealClass(visible)}`}
+      {allFigures.map((figure, i) => (
+        <figure
+          key={figure.src ?? figure.caption}
+          className={`flex w-full flex-col gap-3 ${revealClass(visible)}`}
           style={revealDelay(i + 1)}
         >
-          <img src={src} alt="" loading="lazy" className="w-full" />
-        </div>
+          {figure.src ? (
+            <div className="w-full overflow-hidden rounded-corner shadow-[0px_1px_18px_0px_rgba(0,0,0,0.09)]">
+              <img src={figure.src} alt={figure.caption} loading="lazy" className="w-full" />
+            </div>
+          ) : (
+            <div className="flex aspect-[16/9] w-full items-center justify-center rounded-corner border border-dashed border-gray-300 bg-gray-100 p-6">
+              <p className="text-center text-base text-gray-300">Visual in progress</p>
+            </div>
+          )}
+          {figure.caption && <figcaption className="text-sm text-gray-300">{figure.caption}</figcaption>}
+        </figure>
       ))}
     </section>
   )

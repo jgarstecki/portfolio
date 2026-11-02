@@ -21,8 +21,8 @@ export const works: WorkItem[] = [
   {
     slug: 'orion',
     context: 'Orion · CRM for a network of homeschooling schools · Web app',
-    title: 'A CRM for rules no off-the-shelf software could handle',
-    subtitle: 'UX/UI · UX Lead · Design System · School CRM',
+    title: 'A CRM where a wrong status costs a school its subsidy',
+    subtitle: 'UX/UI Lead · 300+ screens · Exam system · Design System',
     image: thumbOrion,
     href: '/orion',
   },
