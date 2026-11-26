@@ -1,3 +1,4 @@
+import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 import thumbOrion from '../assets/images/thumb-orion.webp'
 import thumbDrifthub from '../assets/images/thumb-drifthub.webp'
 import thumbChange from '../assets/images/thumb-change.webp'
@@ -12,6 +13,8 @@ export type WorkItem = {
   title: string
   subtitle: string
   image: string
+  // Optional live cover drawn in code; `image` stays as the fallback while it loads
+  Cover?: LazyExoticComponent<ComponentType>
   href: string
   external?: boolean
   inProgress?: boolean
@@ -24,6 +27,7 @@ export const works: WorkItem[] = [
     title: 'A CRM where a wrong status costs a school its subsidy',
     subtitle: 'UX/UI Lead · 300+ screens · Exam system · Design System',
     image: thumbOrion,
+    Cover: lazy(() => import('../components/orion-cover/OrionRolesCover')),
     href: '/orion',
   },
   {

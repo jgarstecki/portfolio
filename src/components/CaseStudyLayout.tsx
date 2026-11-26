@@ -15,12 +15,17 @@ type Props = {
   eyebrow: string
   heading: string
   meta: string
+  facts?: { label: string; value: string }[]
   glow: string
   cover: string
+  // Optional live cover drawn in code, shown instead of the image
+  coverNode?: ReactNode
   heroShadow?: boolean
   coverAspect?: string
-  context: string
-  problem: string
+  context?: string
+  problem?: string
+  // A custom opening that replaces the four summary cards
+  intro?: ReactNode
   did?: string
   outcome?: string
   retro: string
@@ -33,14 +38,17 @@ export default function CaseStudyLayout({
   eyebrow,
   heading,
   meta,
+  facts,
   glow,
   cover,
+  coverNode,
   heroShadow,
   coverAspect,
   context,
   problem,
   did,
   outcome,
+  intro,
   retro,
   disclaimer,
   children,
@@ -54,13 +62,15 @@ export default function CaseStudyLayout({
         eyebrow={eyebrow}
         heading={heading}
         meta={meta}
+        facts={facts}
         glow={glow}
         cover={cover}
+        coverNode={coverNode}
         shadow={heroShadow}
         coverAspect={coverAspect}
       />
       <div className="relative z-10 flex w-full flex-col items-start bg-white">
-        <ContextProblem context={context} problem={problem} did={did} outcome={outcome} />
+        {intro ?? <ContextProblem context={context ?? ''} problem={problem ?? ''} did={did} outcome={outcome} />}
         {children}
         <RetroSection body={retro} />
         {disclaimer && (

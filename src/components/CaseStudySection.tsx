@@ -1,10 +1,12 @@
+import type { ReactNode } from 'react'
 import { sectionPadding } from '../styles/section'
 import { useReveal } from '../hooks/useReveal'
 import { revealClass, revealDelay } from '../styles/reveal'
 
 type Step = { title: string; text: string }
 // A figure without src renders as a captioned placeholder until the visual exists
-type Figure = { src?: string; caption: string }
+// A figure with a node renders that instead (e.g. a live demo)
+type Figure = { src?: string; node?: ReactNode; caption: string; note?: string }
 
 type Props = {
   index?: string
@@ -75,13 +77,18 @@ export default function CaseStudySection({
           className={`flex w-full flex-col gap-3 ${revealClass(visible)}`}
           style={revealDelay(i + 1)}
         >
-          {figure.src ? (
+          {figure.node ? (
+            figure.node
+          ) : figure.src ? (
             <div className="w-full overflow-hidden rounded-corner shadow-[0px_1px_18px_0px_rgba(0,0,0,0.09)]">
               <img src={figure.src} alt={figure.caption} loading="lazy" className="w-full" />
             </div>
           ) : (
             <div className="flex aspect-[16/9] w-full items-center justify-center rounded-corner border border-dashed border-gray-300 bg-gray-100 p-6">
-              <p className="text-center text-base text-gray-300">Visual in progress</p>
+              <div className="flex max-w-[520px] flex-col items-center gap-2 text-center">
+                <p className="text-sm uppercase text-gray-300">Visual in progress</p>
+                {figure.note && <p className="text-base text-text-secondary">{figure.note}</p>}
+              </div>
             </div>
           )}
           {figure.caption && <figcaption className="text-sm text-gray-300">{figure.caption}</figcaption>}

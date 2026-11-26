@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import type { WorkItem } from '../data/works'
 
@@ -7,12 +8,20 @@ export default function WorkCard({ item, compact = false }: { item: WorkItem; co
   const content = (
     <>
       <div className="relative aspect-[628/406] w-full overflow-hidden rounded-corner">
-        <img
-          src={item.image}
-          alt={item.title}
-          loading="lazy"
-          className="size-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
-        />
+        {item.Cover ? (
+          <div role="img" aria-label={item.title} className="size-full bg-[#e6e1fa] transition-transform duration-300 ease-out group-hover:scale-105">
+            <Suspense fallback={null}>
+              <item.Cover />
+            </Suspense>
+          </div>
+        ) : (
+          <img
+            src={item.image}
+            alt={item.title}
+            loading="lazy"
+            className="size-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+          />
+        )}
         {item.inProgress && (
           <div className="absolute inset-0 flex items-center justify-center bg-[rgba(38,38,38,0.7)]">
             <p className="px-4 text-center text-2xl font-medium text-white">

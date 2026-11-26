@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { sectionPadding } from '../styles/section'
 import { useReveal } from '../hooks/useReveal'
 import { revealClass, revealDelay } from '../styles/reveal'
@@ -7,8 +7,12 @@ type Props = {
   eyebrow: string
   heading: string
   meta: string
+  // Optional labelled facts shown instead of the one-line meta
+  facts?: { label: string; value: string }[]
   glow: string
   cover: string
+  // Optional live cover drawn in code, shown instead of the image
+  coverNode?: ReactNode
   shadow?: boolean
   // Defaults to the design's 880:473 crop. Pass the image's native ratio
   // (e.g. "1760 / 1100") to show it uncropped instead.
@@ -31,7 +35,7 @@ function mixBackground(progress: number) {
   return `rgb(${r}, ${g}, ${b})`
 }
 
-export default function CaseStudyHero({ eyebrow, heading, meta, glow, cover, shadow, coverAspect = '880 / 473' }: Props) {
+export default function CaseStudyHero({ eyebrow, heading, meta, facts, glow, cover, coverNode, shadow, coverAspect = '880 / 473' }: Props) {
   const heroRef = useRef<HTMLDivElement>(null)
   const spacerRef = useRef<HTMLDivElement>(null)
   const textRef = useRef<HTMLDivElement>(null)
@@ -114,7 +118,18 @@ export default function CaseStudyHero({ eyebrow, heading, meta, glow, cover, sha
             <h1 className="w-full text-center font-sans text-[28px] leading-[1.2] text-black-200 md:text-[34px]">
               {heading}
             </h1>
-            <p className="w-full text-center text-base text-black-200">{meta}</p>
+            {facts ? (
+              <dl className="mt-3 grid w-full max-w-[760px] grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+                {facts.map((f) => (
+                  <div key={f.label} className="flex flex-col items-center gap-1 text-center">
+                    <dt className="text-xs uppercase tracking-[0.04em] text-gray-300">{f.label}</dt>
+                    <dd className="text-sm text-black-200">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <p className="w-full text-center text-base text-black-200">{meta}</p>
+            )}
           </div>
         </div>
         {/* invisible placeholder matching the cover image's box, so the fixed
@@ -140,7 +155,7 @@ export default function CaseStudyHero({ eyebrow, heading, meta, glow, cover, sha
             willChange: 'transform',
           }}
         >
-          <img src={cover} alt="" className="size-full object-cover object-top" />
+          {coverNode ?? <img src={cover} alt="" className="size-full object-cover object-top" />}
         </div>
       </div>
     </>
