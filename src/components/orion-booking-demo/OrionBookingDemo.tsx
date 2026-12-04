@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { DemoPlay } from '../orion-identity/demoPlay'
 import '@fontsource-variable/geist'
 import { PageHeader, Sidebar, Stepper, ease } from '../orion-exam-demo/ExamScreens'
 import { BookingDialog, ChildrenCard, FamilyCalendar, SessionTabs, type Booked } from './BookingScreens'
@@ -14,6 +15,7 @@ const STEPS = ['Pick a day', 'Book the month', 'Review the session', 'Updated ca
 const FINAL: Booked = { 8: 'ANG', 9: 'HIST', 10: 'CHEM' }
 
 export default function OrionBookingDemo() {
+  const play = useContext(DemoPlay)
   const frameRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const cursorRef = useRef<HTMLDivElement>(null)
@@ -188,13 +190,23 @@ export default function OrionBookingDemo() {
       ctrl?.abort()
       ctrl = null
     }
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { threshold: 0.35 })
+    // Plays while on screen and allowed to; held at its first frame until then
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting && play) start()
+        else {
+          stop()
+          if (!play) reset()
+        }
+      },
+      { threshold: 0.35 },
+    )
     io.observe(frame)
     return () => {
       io.disconnect()
       stop()
     }
-  }, [reduced])
+  }, [reduced, play])
 
   return (
     <div className="flex w-full flex-col gap-3">

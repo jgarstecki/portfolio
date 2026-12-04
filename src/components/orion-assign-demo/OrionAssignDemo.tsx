@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { DemoPlay } from '../orion-identity/demoPlay'
 import '@fontsource-variable/geist'
 import {
   APPLICANTS,
@@ -44,6 +45,7 @@ const DIV_ORDER = GROUPS.flatMap((g) => g.students.map((s) => s.name))
 const BASE_TAKEN: Record<School, number> = { URS: 24, POL: 78, AND: 96 }
 
 export default function OrionAssignDemo() {
+  const play = useContext(DemoPlay)
   const frameRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const cursorRef = useRef<HTMLDivElement>(null)
@@ -259,13 +261,23 @@ export default function OrionAssignDemo() {
       ctrl?.abort()
       ctrl = null
     }
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { threshold: 0.35 })
+    // Plays while on screen and allowed to; held at its first frame until then
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting && play) start()
+        else {
+          stop()
+          if (!play) reset()
+        }
+      },
+      { threshold: 0.35 },
+    )
     io.observe(frame)
     return () => {
       io.disconnect()
       stop()
     }
-  }, [reduced])
+  }, [reduced, play])
 
   const taken = { ...BASE_TAKEN }
   for (const v of Object.values(schools)) if (v) taken[v] += 1

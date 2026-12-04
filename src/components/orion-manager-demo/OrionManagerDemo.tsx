@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { DemoPlay } from '../orion-identity/demoPlay'
 import '@fontsource-variable/geist'
 import { Sidebar } from '../orion-assign-demo/AssignScreens'
 import {
@@ -31,6 +32,7 @@ const monthsAfter = (k: number) => {
 }
 
 export default function OrionManagerDemo() {
+  const play = useContext(DemoPlay)
   const frameRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const cursorRef = useRef<HTMLDivElement>(null)
@@ -195,13 +197,23 @@ export default function OrionManagerDemo() {
       ctrl?.abort()
       ctrl = null
     }
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { threshold: 0.35 })
+    // Plays while on screen and allowed to; held at its first frame until then
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting && play) start()
+        else {
+          stop()
+          if (!play) reset()
+        }
+      },
+      { threshold: 0.35 },
+    )
     io.observe(frame)
     return () => {
       io.disconnect()
       stop()
     }
-  }, [reduced])
+  }, [reduced, play])
 
   const gone = new Set(ARRIVING.slice(0, arrived).map((a) => a.name))
   const fade = (on: boolean) => ({ opacity: on ? 1 : 0, transform: on ? 'none' : 'translateY(8px)', transition: `opacity 400ms ease, transform 500ms ${ease}` })

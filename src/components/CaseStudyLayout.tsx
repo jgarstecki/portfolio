@@ -21,6 +21,8 @@ type Props = {
   // Optional live cover drawn in code, shown instead of the image
   coverNode?: ReactNode
   heroShadow?: boolean
+  // Skip the title-and-cover hero; the intro then opens the page and carries the h1
+  hideHero?: boolean
   coverAspect?: string
   context?: string
   problem?: string
@@ -43,6 +45,7 @@ export default function CaseStudyLayout({
   cover,
   coverNode,
   heroShadow,
+  hideHero,
   coverAspect,
   context,
   problem,
@@ -58,6 +61,7 @@ export default function CaseStudyLayout({
   return (
     <div className="flex w-full flex-col items-start bg-white">
       <Nav />
+      {!hideHero && (
       <CaseStudyHero
         eyebrow={eyebrow}
         heading={heading}
@@ -69,6 +73,7 @@ export default function CaseStudyLayout({
         shadow={heroShadow}
         coverAspect={coverAspect}
       />
+      )}
       <div className="relative z-10 flex w-full flex-col items-start bg-white">
         {intro ?? <ContextProblem context={context ?? ''} problem={problem ?? ''} did={did} outcome={outcome} />}
         {children}

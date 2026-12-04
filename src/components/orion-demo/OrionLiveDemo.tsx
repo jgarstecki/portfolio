@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { DemoPlay } from '../orion-identity/demoPlay'
 import '@fontsource-variable/geist'
 import ListScreen from './ListScreen'
 import { DaneCards, DaneSegment, PanelHeader } from './PanelParts'
@@ -64,6 +65,7 @@ function Icon({ off, on, active }: { off: string; on?: string; active: boolean }
 }
 
 export default function OrionLiveDemo() {
+  const play = useContext(DemoPlay)
   const frameRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const cursorRef = useRef<HTMLDivElement>(null)
@@ -344,14 +346,24 @@ export default function OrionLiveDemo() {
       ctrl = null
     }
 
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { threshold: 0.35 })
+    // Plays while on screen and allowed to; held at its first frame until then
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting && play) start()
+        else {
+          stop()
+          if (!play) reset()
+        }
+      },
+      { threshold: 0.35 },
+    )
     io.observe(frame)
     return () => {
       io.disconnect()
       stop()
       cancelAnimationFrame(raf)
     }
-  }, [reduced])
+  }, [reduced, play])
 
   return (
     <div className="flex w-full flex-col gap-3">

@@ -24,7 +24,7 @@ export const works: WorkItem[] = [
   {
     slug: 'orion',
     context: 'Orion · CRM for a network of homeschooling schools · Web app',
-    title: 'A CRM where a wrong status costs a school its subsidy',
+    title: 'One system for a school network that had outgrown its spreadsheets',
     subtitle: 'UX/UI Lead · 300+ screens · Exam system · Design System',
     image: thumbOrion,
     Cover: lazy(() => import('../components/orion-cover/OrionRolesCover')),
@@ -33,7 +33,7 @@ export const works: WorkItem[] = [
   {
     slug: 'drifthub',
     context: 'DriftHub · Marketplace for the drift-car community · Web platform',
-    title: 'Retrofitting design into a product that had shipped before it was designed',
+    title: 'A drift marketplace designed to grow without losing its look',
     subtitle: 'UX/UI · Art Direction · Design System · Marketplace',
     image: thumbDrifthub,
     href: '/drifthub',
@@ -41,7 +41,7 @@ export const works: WorkItem[] = [
   {
     slug: 'change',
     context: 'Change · English academy in Toruń · Website',
-    title: 'Twenty years of reputation, finally visible online',
+    title: 'A website that says what parents already say about the school',
     subtitle: 'UX Research · UX/UI · Art Direction · Copywriting · Website',
     image: thumbChange,
     href: '/change',

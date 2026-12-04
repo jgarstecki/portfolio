@@ -21,9 +21,9 @@ export default function OrionIntro() {
 
   return (
     <section ref={ref} className={`flex w-full flex-col gap-14 py-16 ${sectionPadding}`}>
-      <p style={revealDelay(0, 220)} className={`max-w-[760px] text-[28px] font-medium leading-[1.25] tracking-[-0.01em] text-text-primary sm:text-[34px] ${revealClass(visible)}`}>
+      <h1 style={revealDelay(0, 220)} className={`max-w-[760px] text-[28px] font-medium leading-[1.25] tracking-[-0.01em] text-text-primary sm:text-[34px] ${revealClass(visible)}`}>
         Three schools where children only come in to sit exams – and a system where one wrong status quietly costs a subsidy.
-      </p>
+      </h1>
 
       <div style={revealDelay(1, 220)} className={`grid w-full grid-cols-1 gap-8 md:grid-cols-2 md:gap-12 ${revealClass(visible)}`}>
         <div className="flex flex-col gap-3">

@@ -1,0 +1,12 @@
+/*! New Science and New Science Extended – typefaces owned by Newlyn, https://newlyn.com/
+    Trial cuts subset to the characters of the DriftHub demos, used only to mock up the DriftHub product
+    in this portfolio. Not licensed to anyone: downloading, copying or reusing these files is not permitted.
+    To use New Science, license it from Newlyn. See NOTICE.md in the source repository. */
+@font-face { font-family: 'New Science'; src: url('./new-science-regular.woff') format('woff'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'New Science'; src: url('./new-science-medium.woff') format('woff'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'New Science'; src: url('./new-science-semibold.woff') format('woff'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'New Science'; src: url('./new-science-bold.woff') format('woff'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'New Science Extended'; src: url('./new-science-extended-regular.woff') format('woff'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'New Science Extended'; src: url('./new-science-extended-medium.woff') format('woff'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'New Science Extended'; src: url('./new-science-extended-semibold.woff') format('woff'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'New Science Extended'; src: url('./new-science-extended-bold.woff') format('woff'); font-weight: 700; font-display: swap; }

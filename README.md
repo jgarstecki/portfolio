@@ -1,3 +1,11 @@
+# Jan Garstecki – portfolio
+
+## Third-party fonts
+
+`src/components/drifthub-demo/fonts/` holds New Science and New Science Extended, typefaces owned by [Newlyn](https://newlyn.com/). They are trial cuts, subset to the characters the DriftHub demos display, and are included only to mock up the DriftHub product in the case study. They are not covered by any licence of this repository, and downloading, copying or reusing them is not permitted – see [the font notice](src/components/drifthub-demo/fonts/NOTICE.md). To use New Science, get a licence from Newlyn.
+
+---
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.

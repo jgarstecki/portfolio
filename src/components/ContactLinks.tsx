@@ -3,9 +3,12 @@ import { IconBrandLinkedin, IconPhone, IconMail } from '@tabler/icons-react'
 type Props = {
   className?: string
   visible?: boolean
+  // white text, for a dark or coloured ground
+  light?: boolean
 }
 
-export default function ContactLinks({ className = '', visible = true }: Props) {
+export default function ContactLinks({ className = '', visible = true, light = false }: Props) {
+  const link = `text-base underline decoration-from-font underline-offset-2 ${light ? 'text-white' : 'text-black-200'}`
   const itemClass = `flex items-center gap-2 transition-all duration-500 ease-out ${
     visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
   }`
@@ -20,7 +23,7 @@ export default function ContactLinks({ className = '', visible = true }: Props) 
           href="https://www.linkedin.com/in/jan-garstecki-339068201/"
           target="_blank"
           rel="noreferrer"
-          className="text-base text-black-200 underline decoration-from-font underline-offset-2"
+          className={link}
         >
           see my profile
         </a>
@@ -29,7 +32,7 @@ export default function ContactLinks({ className = '', visible = true }: Props) 
         <IconPhone className="size-4" />
         <a
           href="tel:+48784381328"
-          className="text-base text-black-200 underline decoration-from-font underline-offset-2"
+          className={link}
         >
           +48 784 381 328
         </a>
@@ -38,7 +41,7 @@ export default function ContactLinks({ className = '', visible = true }: Props) 
         <IconMail className="size-4" />
         <a
           href="mailto:jasiek.garstecki@gmail.com"
-          className="text-base text-black-200 underline decoration-from-font underline-offset-2"
+          className={link}
         >
           jasiek.garstecki@gmail.com
         </a>

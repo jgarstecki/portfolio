@@ -9,7 +9,7 @@ export default function NotFound() {
       <div
         className={`flex w-full flex-1 flex-col items-center justify-center gap-6 text-center ${sectionPadding}`}
       >
-        <p className="font-sans text-[40px] font-bold leading-[1.2] text-black-200 md:text-[56px]">
+        <p className="font-sans text-[40px] font-semibold leading-[1.2] tracking-[-0.02em] text-black-200 md:text-[56px]">
           404
         </p>
         <p className="max-w-[600px] text-xl text-text-secondary md:text-[34px]">
