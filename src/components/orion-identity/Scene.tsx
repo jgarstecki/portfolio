@@ -1,5 +1,6 @@
 import { createContext, Fragment, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import SheetLink from '../SheetLink'
+import About from '../About'
 import gradient from '../../assets/images/orion-gradient.png'
 import CascadeTitle from './CascadeTitle'
 import { DemoPlay } from './demoPlay'
@@ -59,7 +60,7 @@ function Progress() {
 }
 
 // The bar across the top: back to the list on a case study; on the home page the left link goes to the work instead
-// `right` replaces the Back to top button (the home page puts About there)
+// About sits on the right on every page; `right` can replace it
 export function TopBar({ left, right, hairline = false }: { left?: { label: string; href: string }; right?: ReactNode; hairline?: boolean } = {}) {
   const link = 'text-base font-medium leading-[0.96] text-[#1a1a1a] underline-offset-4 hover:underline md:text-[20px]'
   return (
@@ -76,15 +77,7 @@ export function TopBar({ left, right, hairline = false }: { left?: { label: stri
       <SheetLink to="/" className="justify-self-center text-base leading-[0.96] text-[#1a1a1a] md:text-[20px]">
         Jan Garstecki
       </SheetLink>
-      {right ?? (
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
-          className={`${link} justify-self-end`}
-        >
-          Back to top
-        </button>
-      )}
+      {right ?? <About />}
       {hairline ? <div aria-hidden className="pointer-events-none absolute inset-x-0 top-full h-px bg-[rgba(26,26,26,0.12)]" /> : <Progress />}
     </header>
   )

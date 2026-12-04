@@ -73,7 +73,7 @@ export default function About() {
             </div>
             <div className="about-item flex flex-col gap-[0.9em] text-base leading-[1.45] md:text-lg">
               <p>
-                I came to UX the long way round. Graphic design came first, then photography and photo work at In The Sky. Along the way I picked
+                I came to UX the long way round. Graphic design came first, then cinematography and photography at INTHESKY. Along the way I picked
                 up 3D on my own time just to see how it&rsquo;s done, and lately I&rsquo;ve been drawn towards woodworking.
               </p>
               <p>
@@ -82,8 +82,9 @@ export default function About() {
                 through the product, and getting it right is the whole job. That&rsquo;s why UX/UI is where the rest led me.
               </p>
               <p>
-                Since 2023 I&rsquo;ve designed a CRM and exam system for a network of schools, a marketplace for the drift community and, pro bono,
-                parts of a patient-support platform. An MA in information architecture gave me words for what I was already doing.
+                Since 2022 I&rsquo;ve designed a website for a leading hospital equipment manufacturer, pro bono parts of a patient-support
+                platform, a marketplace for the drift community, and a student CRM and exam system for a network of schools. An MA in information
+                architecture gave me words for what I was already doing.
               </p>
               <p>
                 Away from the screen I boulder, get to the mountains when I can and usually have seventies music on. I follow F1 and WEC, made it

@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import About from '../components/About'
 import Engagement from '../components/Engagement'
 import Footer from '../components/Footer'
 import WorkRows from '../components/home/WorkRows'
@@ -37,7 +36,7 @@ export default function Home() {
 
   return (
     <div ref={pageRef} className="oi min-h-svh w-full">
-      <TopBar left={{ label: 'Work', href: '#work' }} right={<About />} hairline />
+      <TopBar left={{ label: 'Work', href: '#work' }} hairline />
       <main>
         <section className="hm-intro">
           <div className="p-5 md:p-8">

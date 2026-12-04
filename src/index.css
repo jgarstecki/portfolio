@@ -361,7 +361,7 @@ body {
 /* ── About panel (home) ───────────────────────────────────────────────────
    Opens out of the top-right corner, under the bar (which stays sharp and on top, About turning into ×).
    The page under the bar blurs and dims. Same ground, hairline and no shadow as the rest of the site. */
-.about { position: fixed; inset: 50px 0 0; z-index: 29; pointer-events: none; visibility: hidden; transition: visibility 0s 520ms; }
+.about { position: fixed; inset: 50px 0 0; z-index: 100; pointer-events: none; visibility: hidden; transition: visibility 0s 520ms; }
 .about[data-open] { pointer-events: auto; visibility: visible; transition: none; }
 .about-veil {
   position: absolute; inset: 0;
@@ -389,6 +389,8 @@ body {
 }
 /* No scrolling the page behind an open panel */
 html.about-open { overflow: hidden; }
+/* Case studies stack sheets and the end section above the bar's usual layer; lift the bar over the panel while it's open */
+html.about-open .oi-topbar { z-index: 101; }
 @media (prefers-reduced-motion: reduce) {
   .about-veil, .about-panel, .about-item, .about[data-open] .about-item { transition: none; }
   .about { transition: none; }
