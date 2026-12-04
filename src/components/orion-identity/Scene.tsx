@@ -59,7 +59,8 @@ function Progress() {
 }
 
 // The bar across the top: back to the list on a case study; on the home page the left link goes to the work instead
-export function TopBar({ left, hairline = false }: { left?: { label: string; href: string }; hairline?: boolean } = {}) {
+// `right` replaces the Back to top button (the home page puts About there)
+export function TopBar({ left, right, hairline = false }: { left?: { label: string; href: string }; right?: ReactNode; hairline?: boolean } = {}) {
   const link = 'text-base font-medium leading-[0.96] text-[#1a1a1a] underline-offset-4 hover:underline md:text-[20px]'
   return (
     <header className="oi-topbar sticky top-0 z-30 grid h-[50px] grid-cols-3 items-center bg-[#fbfafa] px-5 md:px-8">
@@ -75,13 +76,15 @@ export function TopBar({ left, hairline = false }: { left?: { label: string; hre
       <SheetLink to="/" className="justify-self-center text-base leading-[0.96] text-[#1a1a1a] md:text-[20px]">
         Jan Garstecki
       </SheetLink>
-      <button
-        type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
-        className={`${link} justify-self-end`}
-      >
-        Back to top
-      </button>
+      {right ?? (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
+          className={`${link} justify-self-end`}
+        >
+          Back to top
+        </button>
+      )}
       {hairline ? <div aria-hidden className="pointer-events-none absolute inset-x-0 top-full h-px bg-[rgba(26,26,26,0.12)]" /> : <Progress />}
     </header>
   )
