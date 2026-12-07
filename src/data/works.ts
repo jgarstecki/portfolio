@@ -1,7 +1,7 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
-import thumbOrion from '../assets/images/cover-orion.jpg'
-import thumbDrifthub from '../assets/images/cover-drifthub.jpg'
-import thumbChange from '../assets/images/cover-change.jpg'
+import thumbOrion from '../assets/images/thumb-orion.webp'
+import thumbDrifthub from '../assets/images/thumb-drifthub.webp'
+import thumbChange from '../assets/images/thumb-change.webp'
 import thumbWineke from '../assets/images/thumb-wineke.webp'
 import thumbInmed from '../assets/images/thumb-inmed.webp'
 import thumbCollective from '../assets/images/thumb-collective.webp'
@@ -29,7 +29,7 @@ export const works: WorkItem[] = [
     title: 'One system for a school network that had outgrown its spreadsheets',
     subtitle: 'UX/UI Lead · Product logic · Design system · CRM & exam system',
     image: thumbOrion,
-    alt: "Orion's student panel next to the spreadsheet it replaced",
+    alt: "A laptop showing Orion's school view: the school's details and its list of students by class",
     Cover: lazy(() => import('../components/orion-cover/OrionRolesCover')),
     href: '/orion',
   },
@@ -39,7 +39,7 @@ export const works: WorkItem[] = [
     title: 'A drift marketplace designed to grow without losing its look',
     subtitle: 'UX/UI Designer · Art direction · Design system · Marketplace',
     image: thumbDrifthub,
-    alt: 'A featured car listing lifted out of the DriftHub marketplace grid',
+    alt: "A laptop showing DriftHub's home page, a drift car in smoke behind the headline",
     href: '/drifthub',
   },
   {
@@ -48,7 +48,7 @@ export const works: WorkItem[] = [
     title: 'A website that says what parents already say about the school',
     subtitle: 'UX/UI Designer · UX research · Copywriting · Website',
     image: thumbChange,
-    alt: "The Change website's tiles of places nearby for a parent waiting during class",
+    alt: "A laptop on a chair showing the Change home page, children in a class circle behind the headline",
     href: '/change',
   },
   {

@@ -1,0 +1,3 @@
+/* Manrope (SIL Open Font License 1.1, by Mikhail Sharanda) – the typeface of change.edu.pl.
+   Variable weight, subset to Latin with Polish characters for the Change demos. */
+@font-face { font-family: 'Manrope'; src: url('./manrope-subset.woff') format('woff'); font-weight: 200 800; font-display: swap; }
