@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import Engagement from './Engagement'
 import type { Ground } from './orion-identity/Scene'
 import WorkRows from './home/WorkRows'
-import { works } from '../data/works'
+import { caseStudies } from '../data/works'
 
 // The end of a case study, built like the home page's first screen: a big invitation in the top-left corner of a
 // mostly empty screen on the case study's own glow, the ways to get in touch under it, and the other case studies
@@ -10,7 +10,7 @@ import { works } from '../data/works'
 // fans them out.
 export default function CaseEnd({ slug, ground }: { slug: string; ground: Ground }) {
   const ref = useRef<HTMLDivElement>(null)
-  const others = works.filter((w) => !w.inProgress && w.slug !== slug)
+  const others = caseStudies.filter((w) => w.slug !== slug)
 
   // The invitation takes the screen minus the first row, so that row lands on the bottom edge (as on the home page)
   useEffect(() => {

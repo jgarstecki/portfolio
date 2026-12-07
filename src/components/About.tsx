@@ -60,7 +60,7 @@ export default function About() {
             aria-modal="true"
             aria-labelledby="about-title"
             tabIndex={-1}
-            className="about-panel flex flex-col gap-8 bg-[#fbfafa] p-5 pb-8 text-[#1a1a1a] outline-none md:gap-10 md:p-8 md:pb-10"
+            className="about-panel flex flex-col gap-8 bg-[#fbfafa] p-5 pb-8 text-[#1a1a1a] outline-none md:gap-8 md:p-8 md:pb-8"
           >
             <div className="about-item flex items-center gap-4 md:gap-5">
               <img src={photo} alt="Jan Garstecki" width={96} height={96} className="size-16 object-contain md:size-20" />
@@ -71,27 +71,27 @@ export default function About() {
                 <p className="text-base leading-[1.3] text-[#8a8a8a] md:text-lg">UX/UI designer</p>
               </div>
             </div>
-            <div className="about-item flex flex-col gap-[0.9em] text-base leading-[1.45] md:text-lg">
+            <div className="about-item flex flex-col gap-[0.9em] text-base leading-[1.45]">
               <p>
-                I came to UX the long way round. Graphic design came first, then cinematography and photography at INTHESKY. Along the way I picked
-                up 3D on my own time just to see how it&rsquo;s done, and lately I&rsquo;ve been drawn towards woodworking.
+                I came to UX the long way round: graphic design first, then cinematography and photography at INTHESKY, with 3D picked up on
+                my own time and, lately, woodworking.
               </p>
               <p>
-                It looks scattered, but it&rsquo;s one habit. In every craft I end up looking for the line through the system: where a photo leads
-                the eye, what holds a model together, which joint carries the weight. In product design that line is the path a person takes
-                through the product, and getting it right is the whole job. That&rsquo;s why UX/UI is where the rest led me.
+                It looks scattered, but it&rsquo;s one habit. In every craft I look for the line through the system: where a photo leads the eye,
+                which joint carries the weight. In a product, that line is the path a person takes through it, which is why UX/UI is where the
+                rest led me.
               </p>
               <p>
                 Since 2022 I&rsquo;ve designed a website for a leading hospital equipment manufacturer, pro bono parts of a patient-support
-                platform, a marketplace for the drift community, and a student CRM and exam system for a network of schools. An MA in information
+                platform, a drift-community marketplace, and a student CRM and exam system for a network of schools. An MA in information
                 architecture gave me words for what I was already doing.
               </p>
               <p>
-                Away from the screen I boulder, get to the mountains when I can and usually have seventies music on. I follow F1 and WEC, made it
-                to Le Mans once, and have a soft spot for old cars.
+                Away from the screen I boulder, get to the mountains when I can and keep seventies music on. I follow F1 and WEC, made it to Le
+                Mans once and have a soft spot for old cars.
               </p>
             </div>
-            <ContactLinks className="about-item !items-start" />
+            <ContactLinks cv className="about-item !flex-row !flex-wrap !items-start !gap-x-6 !gap-y-3" />
           </div>
         </div>,
         document.body,

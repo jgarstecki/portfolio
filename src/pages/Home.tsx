@@ -1,13 +1,10 @@
 import { useEffect, useRef } from 'react'
 import Engagement from '../components/Engagement'
 import Footer from '../components/Footer'
-import WorkRows from '../components/home/WorkRows'
+import WorkRows, { OtherWork } from '../components/home/WorkRows'
 import CascadeTitle from '../components/orion-identity/CascadeTitle'
 import { TopBar, display } from '../components/orion-identity/Scene'
-import { works } from '../data/works'
-
-// Unfinished presentations (Inmed, Collective) stay in the data but off the homepage until they're ready
-const shown = works.filter((w) => !w.inProgress)
+import { caseStudies, otherWork } from '../data/works'
 
 // The invitation at the end sits on the same dark ground with a glow as the case studies' endings,
 // in the violet of Orion, the lead case study
@@ -43,6 +40,7 @@ export default function Home() {
             <CascadeTitle
               as="h1"
               text="UX/UI designer with multidisciplinary experience, drawn to reading systems and finding the line through them."
+              muted="drawn to reading systems and finding the line through them."
               delay={200}
               className={display}
             />
@@ -50,8 +48,10 @@ export default function Home() {
         </section>
 
         <section id="work" aria-label="Selected work">
-          <WorkRows items={shown} />
+          <WorkRows items={caseStudies} />
         </section>
+
+        <OtherWork items={otherWork} />
 
         <Engagement ground={GROUND} className="mt-24 pb-8 md:pb-12" />
       </main>

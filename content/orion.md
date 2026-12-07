@@ -28,7 +28,7 @@ One system for a school network that had outgrown its spreadsheets
 ## Stats
 - 300+ | screens in the MVP
 - 6 | months to design the MVP
-- ~170% | rise in students capacity
+- ~170% | more students the system now carries
 
 ## Context
 Children learn at home and visit the school to be examined by contracted teachers. Statuses, cooperatives, exams and learning needs all feed the state subsidy – and all of it lived in spreadsheets kept by a few people.
@@ -62,7 +62,7 @@ At the start of the school year, parents declare which month each child will tak
 
 
 ## Screen: manager
-Added up across all families, the declarations show the demand for each subject, month by month. The manager contracts exactly those examiner hours, so the school pays only for exams that actually happen – not for hours booked in advance on a guess. Parents later book their slots within what they declared.
+Added up across all families, the declarations show the demand for each subject, month by month. The manager contracts exactly those examiner hours, so the school pays only for exams that actually happen. Parents later book their slots within what they declared.
 
 
 # 03 – Reconciling parents' convenience with fixed constraints
@@ -76,7 +76,7 @@ Without that, every booking would be guesswork: children can't take exams remote
 
 # 04 – Scaling placements without scaling mistakes
 
-Every child waiting for a place now comes through one hub – new recruits, children moving between schools, and those signed out of one. Staff place them in batches, with each school's and division's free places in view, so a full division or a poor fit shows up before saving. That is what lets the network grow from about 300 students towards 800 without its mistakes growing with it.
+Every child waiting for a place now comes through one hub – new recruits, children moving between schools, and those signed out of one. Staff place them in batches, with each school's and division's free places in view, so a full division or a poor fit shows up before saving. That is what let the network grow from about 300 students to 800 without its mistakes growing with it.
 
 A placement decides more than a seat: the school and the division – integrated, regular or special – shape the subsidy reported each month. In spreadsheets, there was no single view of who was waiting and where there was room.
 

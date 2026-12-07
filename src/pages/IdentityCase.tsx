@@ -9,9 +9,10 @@ import { parseCase } from '../content/parseCase'
 // Orion has its own page for its live demos; the other case studies use this one with still images.
 export type Screens = Record<string, { node: ReactNode; ratio?: number }>
 
-// A still screen for the stage: the picture at its own proportions, fitted by the stage
-export const still = (src: string, w: number, h: number) => ({
-  node: <img src={src} alt="" className="block h-auto w-full" />,
+// A still screen for the stage: the picture at its own proportions, fitted by the stage.
+// alt says in English what the (Polish) screen shows
+export const still = (src: string, w: number, h: number, alt: string) => ({
+  node: <img src={src} alt={alt} className="block h-auto w-full" />,
   ratio: w / h,
 })
 

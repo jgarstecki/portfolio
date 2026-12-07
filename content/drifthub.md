@@ -26,14 +26,13 @@ DriftHub ships continuously, and the developer builds most new features himself.
 - UX/UI design
 - Design system
 - Prototyping in code
-- E-commerce
 
 
 # 01 – A look the scene recognises as its own
 
 The identity borrows the scene's own visual language – technical sheets, livery graphics and racing-game menus. A wide display face, the layout grid left visible, red on near-black and one degraded-photo treatment for all imagery. The menu opens like a game's start screen: big photo tiles, one for each part of the hub.
 
-For people who build their own cars, a classifieds look sends the wrong signal. The product had to read as part of the scene, not as one more place to post an ad.
+For people who build their own cars, a classifieds look sends the wrong signal. The product had to read as part of the scene.
 
 ## Screen: drifthub-01
 
@@ -47,9 +46,9 @@ The event organiser page – attendees, payments, check-ins and a waitlist – w
 ## Screen: drifthub-04
 
 
-# 03 – Ideas proven in code, not described
+# 03 – Ideas proven in code
 
-Motion, texture and scroll reveals were built as small proofs in code and tuned against the live product, so the developer implemented them from a working reference rather than a description.
+Motion, texture and scroll reveals were built as small proofs in code and tuned against the live product, so the developer implemented them from a working reference.
 
 The same approach fixed the spot pages, where mismatched satellite images broke the look. A script finds each spot, captures its satellite view and runs it through one filter – a proof of concept that was handed over and became part of the product.
 

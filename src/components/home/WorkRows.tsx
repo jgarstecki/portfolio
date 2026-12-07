@@ -75,11 +75,11 @@ export function FanRows({ children }: { children: ReactNode }) {
   )
 }
 
-export function WorkRow({ w, n, z }: { w: WorkItem; n: number; z: number }) {
+export function WorkRow({ w, n, z }: { w: WorkItem; n?: number; z: number }) {
   const inner = (
     <>
       <div className="hw-left">
-        <span className="hw-nr">{String(n).padStart(2, '0')}</span>
+        <span className="hw-nr" aria-hidden={n === undefined || undefined}>{n === undefined ? '' : String(n).padStart(2, '0')}</span>
         <div className="flex flex-col gap-3">
           <h3 className="hw-name">{name(w)}</h3>
           <ul className="flex flex-wrap gap-x-3 gap-y-1">
@@ -94,7 +94,7 @@ export function WorkRow({ w, n, z }: { w: WorkItem; n: number; z: number }) {
       <div className="hw-right">
         <p className="hw-text">{w.title}</p>
         <div className="hw-pic">
-          <img src={w.image} alt="" loading="lazy" />
+          <img src={w.image} alt={w.alt ?? ''} loading="lazy" />
         </div>
       </div>
     </>
@@ -121,5 +121,23 @@ export default function WorkRows({ items }: { items: WorkItem[] }) {
         <WorkRow key={w.slug} w={w} n={k + 1} z={items.length - k} />
       ))}
     </FanRows>
+  )
+}
+
+// Work that isn't a product case study (Winekē's launch animation): its own short list under the case studies,
+// unnumbered and without the fold
+export function OtherWork({ items }: { items: WorkItem[] }) {
+  if (!items.length) return null
+  return (
+    <section aria-labelledby="other-work" className="mt-24">
+      <h2 id="other-work" className="px-5 pb-4 text-base font-medium uppercase leading-[1.3] text-[#8a8a8a] md:px-8 md:text-[20px]">
+        Other work
+      </h2>
+      <ol className="hw-rows">
+        {items.map((w, k) => (
+          <WorkRow key={w.slug} w={w} z={items.length - k} />
+        ))}
+      </ol>
+    </section>
   )
 }

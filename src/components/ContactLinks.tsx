@@ -1,13 +1,15 @@
-import { IconBrandLinkedin, IconPhone, IconMail } from '@tabler/icons-react'
+import { IconBrandLinkedin, IconPhone, IconMail, IconFileText } from '@tabler/icons-react'
 
 type Props = {
   className?: string
   visible?: boolean
   // white text, for a dark or coloured ground
   light?: boolean
+  // add the CV (a PDF in public/) as the last link
+  cv?: boolean
 }
 
-export default function ContactLinks({ className = '', visible = true, light = false }: Props) {
+export default function ContactLinks({ className = '', visible = true, light = false, cv = false }: Props) {
   const link = `text-base underline decoration-from-font underline-offset-2 ${light ? 'text-white' : 'text-black-200'}`
   const itemClass = `flex items-center gap-2 transition-all duration-500 ease-out ${
     visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
@@ -46,6 +48,14 @@ export default function ContactLinks({ className = '', visible = true, light = f
           jasiek.garstecki@gmail.com
         </a>
       </div>
+      {cv && (
+        <div className={itemClass} style={itemStyle(360)}>
+          <IconFileText className="size-4" />
+          <a href={`${import.meta.env.BASE_URL}Jan-Garstecki-CV.pdf`} target="_blank" rel="noreferrer" className={link}>
+            CV (PDF)
+          </a>
+        </div>
+      )}
     </div>
   )
 }

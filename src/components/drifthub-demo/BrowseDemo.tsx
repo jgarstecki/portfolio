@@ -35,7 +35,7 @@ const RULE = '#939393'
 const SUBDUED = '#cfcfcf'
 const DIM = 'rgba(250,250,250,0.7)'
 
-type Car = {
+export type Car = {
   id: string
   model: string
   year: string
@@ -54,7 +54,7 @@ type Car = {
   date: string
 }
 
-const CARS: Car[] = [
+export const CARS: Car[] = [
   { id: 'purple', model: 'E92', year: '2008', price: 89000, meta: ['2008', '420 KM'], state: 'Dobry', place: 'Toruń, Polska', img: carPurple, body: 'Coupe', engine: '3.0L', gearbox: 'Manualna', power: '420 HP', km: '186 000 km', diff: 'LSD', desc: '', date: '28.11.2026' },
   { id: 'm3', model: 'M3 E92', year: '2009', price: 118000, meta: ['2009', 'S65B40', '420 KM'], state: 'Dobry', place: 'Łódź, Polska', img: carM3, body: 'Coupe', engine: '4.0L', gearbox: 'Manualna', power: '420 HP', km: '154 300 km', diff: 'LSD', desc: '', date: '01.12.2026' },
   { id: 'blue', model: 'E46', year: '2003', price: 18500, meta: ['2003', 'M54B30', '231 KM'], state: 'Dobry', place: 'Kraków, Polska', img: carBlue, body: 'Coupe', engine: '3.0L', gearbox: 'Manualna', power: '231 HP', km: '298 000 km', diff: 'Zaspawany', desc: '', date: '30.11.2026' },
@@ -481,7 +481,7 @@ function Price({ label, value, on, t, caret }: { label: string; value: string; o
 
 const heartLine = <path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z" />
 
-function Card({ c, hot }: { c: Car; hot: boolean }) {
+export function Card({ c, hot }: { c: Car; hot: boolean }) {
   const t = 'all 250ms ease'
   return (
     <div data-t={`card-${c.id}`} className="relative -mb-px -mr-px flex h-[507px] flex-col border" style={{ borderColor: C.line, background: hot ? RAISED : C.bg, transition: t }}>

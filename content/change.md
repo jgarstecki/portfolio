@@ -15,7 +15,7 @@ A website that says what parents already say about the school
 <!-- CONFIRM: a third real number, if there is one – e.g. enquiries after launch, or pages designed. Two is fine otherwise. -->
 
 ## Context
-Change is a boutique English academy in Toruń with twenty years of reputation built by word of mouth. New families come through referrals, so the website's job isn't to attract them – it is to confirm what they have already heard.
+Change is a boutique English academy in Toruń with twenty years of reputation built by word of mouth. New families come through referrals, so the website's job is to confirm what they have already heard.
 
 ## What made it challenging
 The school had a clear identity, but its website showed none of it – it looked like any other language school and worked against the trust already earned.
@@ -29,9 +29,9 @@ The school had a clear identity, but its website showed none of it – it looked
 
 # 01 – Finding the words the school is already known by
 
-Parents describe the school in almost the same terms the owner used to build it. So the site didn't need a new position – it needed the school's own language, translated onto the page.
+Parents describe the school in almost the same terms the owner used to build it. So the site needed the school's own language, translated onto the page.
 
-That finding came from separate interviews with the owner and seven parents, mapped with an affinity framework into tone-of-voice signals and the gap between the school in person and online. Asking both sides apart made the overlap evidence, not an assumption.
+That finding came from separate interviews with the owner and seven parents, mapped with an affinity framework into tone-of-voice signals and the gap between the school in person and online. Asking both sides apart made the overlap evidence.
 
 ## Screen: change-research
 

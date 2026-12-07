@@ -17,6 +17,8 @@ type Props = {
   // 'sheet' – the stacked sheet around it sets --in (0 while it rises from the bottom, 1 docked);
   // 'self' – it measures its own way up the screen
   scrub?: 'sheet' | 'self'
+  // The closing words of text to set in grey (must be the end of text)
+  muted?: string
 }
 
 const STEP = 26 // ms between letters
@@ -28,7 +30,7 @@ const SCRUB_FROM = 0.1
 const SCRUB_TO = 1
 const SCRUB_KEY = 0.4
 
-export default function CascadeTitle({ text, as: Tag = 'h2', className = '', id, delay = 0, active, scrub }: Props) {
+export default function CascadeTitle({ text, as: Tag = 'h2', className = '', id, delay = 0, active, scrub, muted }: Props) {
   const ref = useRef<HTMLElement>(null)
   const [on, setOn] = useState(false)
 
@@ -85,6 +87,7 @@ export default function CascadeTitle({ text, as: Tag = 'h2', className = '', id,
 
   let i = 0
   const words = text.split(' ')
+  const muteFrom = muted && text.endsWith(muted) ? words.length - muted.trim().split(' ').length : words.length
   // Scrubbed letters are spread over the scroll in the same rhythm, word breaths included
   const units = [...text.replace(/ /g, '')].length - 1 + (words.length - 1) * (WORD_BREATH / STEP)
   const start = (k: number, w: number) => {
@@ -96,7 +99,7 @@ export default function CascadeTitle({ text, as: Tag = 'h2', className = '', id,
     <Tag ref={ref} id={id} aria-label={text} className={`cascade ${scrub ? 'cascade-scrub' : shown ? 'is-in' : ''} ${className}`}>
       {words.map((word, w) => (
         <Fragment key={w}>
-          <span aria-hidden className="inline-block whitespace-nowrap">
+          <span aria-hidden className={`inline-block whitespace-nowrap${w >= muteFrom ? ' text-[#8a8a8a]' : ''}`}>
             {[...word].map((ch, c) => {
               const d = delay + i * STEP + w * WORD_BREATH + (i % 3 === 2 ? 8 : 0)
               const s0 = start(i, w)

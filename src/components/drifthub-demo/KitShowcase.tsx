@@ -331,7 +331,7 @@ function Badge({ bg, color = C.text, border, children }: { bg?: string; color?: 
   )
 }
 
-function CarCard() {
+export function CarCard() {
   return (
     <div className="border p-[14px]" style={{ borderColor: C.red }}>
       <div className="relative">
