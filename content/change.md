@@ -9,10 +9,7 @@
 ## Headline
 A website that says what parents already say about the school
 
-## Stats
-- 20 | years of reputation built on referrals
-- 7 | parents interviewed, plus the owner
-<!-- CONFIRM: a third real number, if there is one – e.g. enquiries after launch, or pages designed. Two is fine otherwise. -->
+<!-- No stats on this case by Jan's call. Were: "20 | years of reputation built on referrals", "7 | parents interviewed, plus the owner". -->
 
 ## Context
 Change is a boutique English academy in Toruń with twenty years of reputation built by word of mouth. New families come through referrals, so the website's job is to confirm what they have already heard.

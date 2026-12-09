@@ -108,6 +108,7 @@ export type Chapter = { index: string; title: string; body: string[]; figures: F
 type Stat = { value: string; label: string }
 
 function Stats({ stats }: { stats: Stat[] }) {
+  if (stats.length === 0) return null
   return (
     <dl className="grid grid-cols-3 items-start gap-[10px] text-[#fbfafa]">
       {stats.map((s) => (
