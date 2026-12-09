@@ -39,7 +39,7 @@ export const works: WorkItem[] = [
     title: 'A drift marketplace designed to grow without losing its look',
     subtitle: 'UX/UI Designer · Art direction · Design system · Marketplace',
     image: thumbDrifthub,
-    alt: "A laptop showing DriftHub's home page, a drift car in smoke behind the headline",
+    alt: "A laptop showing DriftHub's car listings with filters above them, and a phone resting on it with one car's listing open",
     href: '/drifthub',
   },
   {
