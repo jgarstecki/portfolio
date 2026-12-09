@@ -6,6 +6,8 @@ export type CaseCopy = {
   stats: { value: string; label: string }[]
   blocks: { label: string; text: string[] }[] // labelled blocks beside the stage on the opening
   part: string[]
+  // "## Status" on the opening: a second row of tags under My part, e.g. "Shipped"
+  status: string[]
   chapters: {
     index: string
     title: string
@@ -66,7 +68,7 @@ const is = (heading: string, name: string) => heading.toLowerCase() === name.toL
 
 export function parseCase(src: string): CaseCopy {
   const all = sections(src)
-  const copy: CaseCopy = { headline: '', stats: [], blocks: [], part: [], chapters: [], note: [] }
+  const copy: CaseCopy = { headline: '', stats: [], blocks: [], part: [], status: [], chapters: [], note: [] }
 
   for (const s of all) {
     const chapter = s.heading.match(/^(\d+)\s*[–-]\s*(.+)$/)
@@ -80,6 +82,7 @@ export function parseCase(src: string): CaseCopy {
             return { value: value.trim(), label: label.join('|').trim() }
           })
         else if (is(sub.heading, 'My part')) copy.part = items(sub.lines)
+        else if (is(sub.heading, 'Status')) copy.status = items(sub.lines)
         else copy.blocks.push({ label: sub.heading, text: paragraphs(sub.lines) })
       }
     } else if (chapter) {

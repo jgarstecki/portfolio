@@ -27,6 +27,9 @@ DriftHub ships continuously, and the developer builds most new features himself.
 - Design system
 - Prototyping in code
 
+## Status
+- Shipped
+
 
 # 01 – A look the scene recognises as its own
 

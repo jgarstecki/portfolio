@@ -26,6 +26,9 @@ The school had a clear identity, but its website showed none of it – it looked
 - Art direction
 - Copywriting
 
+## Status
+- Shipped
+
 
 # 01 – Finding the words the school is already known by
 

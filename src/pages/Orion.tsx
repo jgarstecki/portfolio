@@ -98,6 +98,16 @@ export default function Orion() {
                     </li>
                   ))}
                 </ul>
+                {copy.status.length > 0 && (
+                  <ul className="flex flex-wrap gap-2">
+                    {copy.status.map((p) => (
+                      <li key={p} className="flex items-center gap-1.5 bg-[#f4f1f1] p-2 text-sm leading-[1.3] text-[#1b1b1b]">
+                        <span className="size-1.5 rounded-full bg-[#2f9e5f]" aria-hidden />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ),
           }}

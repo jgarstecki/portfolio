@@ -7,6 +7,7 @@
       "## Headline"      the big title
       "## Stats"         one per line: "- value | label"  (shown in the violet square)
       "## My part"       one chip per line: "- text"
+      "## Status"        a second row of chips under My part, e.g. "- Shipped"
       any other "## …"   a labelled block on the right; the heading is the label
   - "# 01 – Title" is a chapter slide. Paragraphs under it are the body (blank line between paragraphs).
       "## Screen: id"    the screen shown in the violet square.
@@ -42,6 +43,9 @@ No formal requirements written down, and answers changed between interviews. Par
 - UX/UI design
 - Design system
 - QA & dev handoff
+
+## Status
+- Shipped
 
 
 # 01 – Student administration that holds up to inspection
