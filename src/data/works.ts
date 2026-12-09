@@ -29,7 +29,7 @@ export const works: WorkItem[] = [
     title: 'One system for a school network that had outgrown its spreadsheets',
     subtitle: 'UX/UI Lead · Product logic · Design system · CRM & exam system',
     image: thumbOrion,
-    alt: "A laptop showing Orion's school view: the school's details and its list of students by class",
+    alt: "A laptop showing Orion's school view: students listed by class, with one student's record open beside the list",
     Cover: lazy(() => import('../components/orion-cover/OrionRolesCover')),
     href: '/orion',
   },
