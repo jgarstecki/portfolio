@@ -45,7 +45,7 @@ export const works: WorkItem[] = [
   {
     slug: 'change',
     context: 'Change · English academy in Toruń · Website',
-    title: 'A website that says what parents already say about the school',
+    title: 'A website that confirms what parents feel about the school',
     subtitle: 'UX/UI Designer · UX research · Copywriting · Website',
     image: thumbChange,
     alt: "A laptop on a chair showing the Change home page, children in a class circle behind the headline",

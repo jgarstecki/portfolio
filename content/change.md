@@ -7,7 +7,7 @@
 # Opening
 
 ## Headline
-A website that says what parents already say about the school
+A website that confirms what parents feel about the school
 
 <!-- No stats on this case by Jan's call. Were: "20 | years of reputation built on referrals", "7 | parents interviewed, plus the owner". -->
 
