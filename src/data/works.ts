@@ -52,7 +52,7 @@ export const works: WorkItem[] = [
     title: 'A website that confirms what parents feel about the school',
     subtitle: 'UX/UI Designer · UX research · Copywriting · Website',
     image: thumbChange,
-    alt: "A laptop on a chair showing the Change home page, children in a class circle behind the headline",
+    alt: "A laptop on a grey sofa showing the Change home page, children in a class circle behind the headline",
     href: '/change',
     status: 'Shipped',
   },
