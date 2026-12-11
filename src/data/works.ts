@@ -20,6 +20,8 @@ export type WorkItem = {
   href: string
   external?: boolean
   inProgress?: boolean
+  // Second line under the tags, e.g. 'Shipped'
+  status?: string
 }
 
 export const works: WorkItem[] = [
@@ -32,6 +34,7 @@ export const works: WorkItem[] = [
     alt: "A laptop showing Orion's school view: students listed by class, with one student's record open beside the list",
     Cover: lazy(() => import('../components/orion-cover/OrionRolesCover')),
     href: '/orion',
+    status: 'Shipped',
   },
   {
     slug: 'drifthub',
@@ -41,6 +44,7 @@ export const works: WorkItem[] = [
     image: thumbDrifthub,
     alt: "A laptop showing DriftHub's car listings with filters above them, and a phone resting on it with one car's listing open",
     href: '/drifthub',
+    status: 'Shipped',
   },
   {
     slug: 'change',
@@ -50,6 +54,7 @@ export const works: WorkItem[] = [
     image: thumbChange,
     alt: "A laptop on a chair showing the Change home page, children in a class circle behind the headline",
     href: '/change',
+    status: 'Shipped',
   },
   {
     slug: 'wineke',

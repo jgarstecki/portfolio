@@ -89,6 +89,12 @@ export function WorkRow({ w, n, z }: { w: WorkItem; n?: number; z: number }) {
               </li>
             ))}
           </ul>
+          {w.status && (
+            <p className="-mt-1 flex items-center gap-1.5 text-sm font-medium uppercase leading-[1.3] text-[#8a8a8a]">
+              <span className="size-1.5 rounded-full bg-[#2f9e5f]" aria-hidden />
+              {w.status}
+            </p>
+          )}
         </div>
       </div>
       <div className="hw-right">

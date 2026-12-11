@@ -39,7 +39,15 @@ export default function WorkCard({ item, compact = false }: { item: WorkItem; co
         >
           {item.title}
         </p>
-        <p className="w-full text-base text-gray-300">{item.subtitle}</p>
+        <div className="flex w-full flex-col gap-2">
+          <p className="w-full text-base text-gray-300">{item.subtitle}</p>
+          {item.status && (
+            <p className="flex items-center gap-1.5 text-base text-gray-300">
+              <span className="size-1.5 rounded-full bg-[#2f9e5f]" aria-hidden />
+              {item.status}
+            </p>
+          )}
+        </div>
       </div>
     </>
   )
