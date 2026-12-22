@@ -169,7 +169,6 @@ export function OrionStory({
     let raf = 0
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const update = () => {
-      raf = 0
       const vh = window.innerHeight
       const sheets = [...story.querySelectorAll<HTMLElement>('[data-sheet]')]
       // Where each sheet's top edge is, read from the untransformed marker before it (the tilt
@@ -233,14 +232,30 @@ export function OrionStory({
       })
       setActive((cur) => (cur === key ? cur : key))
     }
+    // Not one update per scroll event but every frame until the page has been still for a while: a fast flick can
+    // end without a last scroll event (momentum, a snap finishing on its own), and the layout can shift under a
+    // still page (images, fonts, the page transition), either of which left sheets frozen mid-tilt
+    let settleUntil = 0
+    const tick = () => {
+      raf = 0
+      update()
+      if (performance.now() < settleUntil) raf = requestAnimationFrame(tick)
+    }
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update)
+      settleUntil = performance.now() + 600
+      if (!raf) raf = requestAnimationFrame(tick)
     }
     update()
+    onScroll()
+    const ro = new ResizeObserver(onScroll)
+    ro.observe(story)
     window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('scrollend', onScroll)
     window.addEventListener('resize', onScroll)
     return () => {
+      ro.disconnect()
       window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('scrollend', onScroll)
       window.removeEventListener('resize', onScroll)
       if (raf) cancelAnimationFrame(raf)
     }
