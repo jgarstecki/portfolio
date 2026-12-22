@@ -5,6 +5,7 @@ import CaseEnd from '../components/CaseEnd'
 import { parseCase } from '../content/parseCase'
 // All of the page's words live in this file; edit it and the page updates
 import source from '../../content/orion.md?raw'
+import { GROUNDS } from '../styles/grounds'
 
 // The live demos are sizeable UI plus a font, so each loads as its own chunk, only on this page
 const OrionLiveDemo = lazy(() => import('../components/orion-demo/OrionLiveDemo'))
@@ -48,11 +49,8 @@ const CHAPTERS: Chapter[] = copy.chapters.map((c, ci, all) => ({
     .map((s) => ({ node: SCREENS[s.id].node, ratio: SCREENS[s.id].ratio, caption: s.caption, body: s.body })),
 }))
 
-// The same ground as the other case studies – a dark base with a glow – in Orion's violet
-const GROUND = {
-  image: 'radial-gradient(60% 45% at 50% 55%, rgba(124, 77, 255, 0.6), rgba(124, 77, 255, 0) 70%)',
-  color: '#141313',
-}
+// The case study's ground: its colour in several shades over a dark base (styles/grounds)
+const GROUND = GROUNDS.orion
 
 export default function Orion() {
   useEffect(() => {

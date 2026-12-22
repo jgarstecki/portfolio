@@ -1,7 +1,7 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
-import thumbOrion from '../assets/images/thumb-orion.webp'
-import thumbDrifthub from '../assets/images/thumb-drifthub.webp'
-import thumbChange from '../assets/images/thumb-change.webp'
+import thumbOrion from '../assets/images/cover-ui-orion.webp'
+import thumbDrifthub from '../assets/images/cover-ui-drifthub.webp'
+import thumbChange from '../assets/images/cover-ui-change.webp'
 import thumbWineke from '../assets/images/thumb-wineke.webp'
 import thumbInmed from '../assets/images/thumb-inmed.webp'
 import thumbCollective from '../assets/images/thumb-collective.webp'
@@ -31,7 +31,7 @@ export const works: WorkItem[] = [
     title: 'One system for a school network that had outgrown its spreadsheets',
     subtitle: 'UX/UI Lead · Product logic · Design system · CRM & exam system',
     image: thumbOrion,
-    alt: "A laptop showing Orion's school view: students listed by class, with one student's record open beside the list",
+    alt: "Orion's exam declaration for Hanna Kowalska: 8 of 13 exams placed, autumn one short of its minimum of six, and October's subject list open",
     Cover: lazy(() => import('../components/orion-cover/OrionRolesCover')),
     href: '/orion',
     status: 'Shipped',
@@ -42,7 +42,7 @@ export const works: WorkItem[] = [
     title: 'A drift marketplace designed to grow without losing its look',
     subtitle: 'UX/UI Designer · Art direction · Design system · Marketplace',
     image: thumbDrifthub,
-    alt: "A laptop showing DriftHub's car listings with filters above them, and a phone resting on it with one car's listing open",
+    alt: "DriftHub's filters – BMW, 250–500 KM, Łódź, alerts for new listings on – beside the BMW M3 E92 listing they match",
     href: '/drifthub',
     status: 'Shipped',
   },
@@ -52,7 +52,7 @@ export const works: WorkItem[] = [
     title: 'A website that confirms what parents feel about the school',
     subtitle: 'UX/UI Designer · UX research · Copywriting · Website',
     image: thumbChange,
-    alt: "A laptop on a grey sofa showing the Change home page, children in a class circle behind the headline",
+    alt: "Change's Brainy Kids course card, with the course's age group, lesson length and group size beside it",
     href: '/change',
     status: 'Shipped',
   },

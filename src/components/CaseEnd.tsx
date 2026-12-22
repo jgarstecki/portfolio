@@ -24,10 +24,26 @@ export default function CaseEnd({ slug, ground }: { slug: string; ground: Ground
     return () => ro.disconnect()
   }, [])
 
+  // On wide screens the invitation has no ground of its own: the story's pinned ground runs on under it (see
+  // .oi-stage-layer), so the last sheet slides away over one continuous ground. The layer needs its height for that.
+  useEffect(() => {
+    const contact = ref.current?.querySelector<HTMLElement>('#contact')
+    if (!contact) return
+    const root = document.documentElement
+    const set = () => root.style.setProperty('--contact-h', `${contact.offsetHeight}px`)
+    set()
+    const ro = new ResizeObserver(set)
+    ro.observe(contact)
+    return () => {
+      ro.disconnect()
+      root.style.removeProperty('--contact-h')
+    }
+  }, [])
+
   return (
-    <div ref={ref} className="bg-[#fbfafa]">
+    <div ref={ref} className="oi-case-end bg-[#fbfafa]">
       <Engagement ground={ground} stop className="hm-intro" />
-      <section aria-label="More case studies">
+      <section aria-label="More case studies" className="bg-[#fbfafa]">
         <WorkRows items={others} />
       </section>
     </div>

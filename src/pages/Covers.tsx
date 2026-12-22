@@ -5,6 +5,7 @@ import { C } from '../components/drifthub-demo/kit'
 import { CARS, Card } from '../components/drifthub-demo/BrowseDemo'
 import { CarCard } from '../components/drifthub-demo/KitShowcase'
 import OrionCover from '../components/orion-cover/OrionCover'
+import { AllNext, NEXT } from './CoversNext'
 
 
 /* Development only: the case-study covers, drawn from each product's own UI, on each case study's ground.
@@ -111,6 +112,9 @@ function Change() {
 export default function Covers() {
   const [params] = useSearchParams()
   const c = params.get('c')
+  if (c === 'next') return <AllNext only={params.get('only')} />
+  const Next = c ? NEXT[c] : undefined
+  if (Next) return <div style={{ width: W, height: H }}><Next /></div>
   return (
     <div style={{ width: W, height: H }}>
       {c === 'drifthub' ? <Drifthub /> : c === 'change' ? <Change /> : <Orion />}

@@ -371,7 +371,7 @@ function Btn({ light, red, icon, children }: { light?: boolean; red?: boolean; i
   )
 }
 
-function Stat({ t, label, big, side, sub, hot, last }: { t: string; label: string; big: string; side?: string; sub?: string[]; hot?: boolean; last?: boolean }) {
+export function Stat({ t, label, big, side, sub, hot, last }: { t: string; label: string; big: string; side?: string; sub?: string[]; hot?: boolean; last?: boolean }) {
   return (
     <div data-t={t} className={`flex h-[127px] flex-col px-5 pt-5 ${last ? '' : 'border-r'}`} style={{ ...line, background: hot ? C.raised : 'transparent', transition: 'background-color 200ms' }}>
       <span className="text-[14px]" style={{ color: MUTED }}>

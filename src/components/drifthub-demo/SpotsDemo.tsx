@@ -36,7 +36,7 @@ const SUBDUED = '#cfcfcf'
 const NEUTRAL = '#898989'
 const EASE = 'cubic-bezier(.22,1,.36,1)'
 
-type Spot = { id: string; name: string; addr: string; access: 'Publiczna' | 'Prywatna'; events?: string; img: string }
+export type Spot = { id: string; name: string; addr: string; access: 'Publiczna' | 'Prywatna'; events?: string; img: string }
 
 // The first cards of each list (alphabetical, as the signed-in list shows them)
 const LIST_Z6: Spot[] = [
@@ -73,7 +73,7 @@ const PINS_Z7: Mark[] = [
 // Where the wheel turned (map pixels); Leaflet zooms around the cursor
 const WHEEL = { x: 520, y: 370 }
 
-const NEAR: Spot[] = [
+export const NEAR: Spot[] = [
   { id: 'golawin', name: 'Plac Goławin', addr: 'Nowe Przybojewo 40B, 09-151 Czerwińsk nad Wisłą, Polska', access: 'Publiczna', img: imgGolawin },
   { id: 'orneta', name: 'Lotnisko Orneta', addr: 'Orneta, 11-130 Orneta, woj. warmińsko-mazurskie', access: 'Publiczna', img: imgOrneta },
   { id: 'torun', name: 'MotoPark Toruń', addr: 'ul. Ignacego Łukasiewicza 66, 87-100 Toruń', access: 'Publiczna', events: '1 aktywne wydarzenie', img: imgTorun },
@@ -256,7 +256,7 @@ function MapPage({ zoom, zooming, list, card, pin }: { zoom: 6 | 7; zooming: boo
 }
 
 // The basemap and its markers at one zoom; while zooming, everything scales 2× around the wheel point (Leaflet's 0.25s zoom)
-function MapLayer({ zoom, zooming, pin }: { zoom: 6 | 7; zooming: boolean; pin: string | null }) {
+export function MapLayer({ zoom, zooming, pin }: { zoom: 6 | 7; zooming: boolean; pin: string | null }) {
   const anim = { transition: zooming ? 'transform 250ms cubic-bezier(0,0,0.25,1)' : 'none' }
   return (
     <div className="absolute inset-0">
@@ -344,7 +344,7 @@ function Attribution() {
   )
 }
 
-function SpotCard({ s, t, hover }: { s: Spot; t?: string; hover?: boolean }) {
+export function SpotCard({ s, t, hover }: { s: Spot; t?: string; hover?: boolean }) {
   const row = 'flex items-center gap-2 text-[16px] leading-[22px]'
   return (
     <div data-t={t} className="flex flex-col gap-4" style={{ background: hover ? C.raised : 'transparent', transition: 'background-color 150ms cubic-bezier(.4,0,.2,1)' }}>

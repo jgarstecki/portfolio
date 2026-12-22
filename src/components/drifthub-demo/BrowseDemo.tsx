@@ -225,7 +225,7 @@ export default function BrowseDemo() {
    radius, type, organiser; spot, upcoming / past / all, search) and a four-column grid of cards: a 20px-inset photo,
    a 24/32 title, date, place and type. The hover is the list card's. The events are fictional. */
 
-const EVENTS = [
+export const EVENTS = [
   { title: 'Zimowy trening driftu – MotoPark Toruń', img: evTeam, date: '13 gru 2026', place: 'MotoPark Toruń', kind: 'Trening' },
   { title: 'East Side Drift – runda finałowa', img: evEast, date: '19 gru 2026', extra: '(2 dni)', place: 'Autodrom Słomczyn', kind: 'Zawody' },
   { title: 'Drift Strefa X – DS Games', img: evDs, date: '9 sty 2027', place: 'ODTJ Tomaszowo', kind: 'Zawody' },
@@ -294,7 +294,7 @@ function EventsPage({ hot }: { hot: string | null }) {
   )
 }
 
-function EventCard({ e, t, hot }: { e: (typeof EVENTS)[number]; t: string; hot: boolean }) {
+export function EventCard({ e, t, hot }: { e: (typeof EVENTS)[number]; t: string; hot: boolean }) {
   const tr = 'all 250ms ease'
   return (
     <div data-t={t} className="relative -mb-px -mr-px flex h-[392px] flex-col border" style={{ borderColor: C.line, background: hot ? RAISED : C.bg, transition: tr }}>

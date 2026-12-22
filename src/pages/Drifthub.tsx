@@ -2,6 +2,7 @@ import { lazy, Suspense, type ReactNode } from 'react'
 import IdentityCase from './IdentityCase'
 // All of the page's words live in this file; edit it and the page updates
 import source from '../../content/drifthub.md?raw'
+import { GROUNDS } from '../styles/grounds'
 
 // Coded, scripted demos built from the live product's layout (drifthub.net at 1440 wide)
 const BrowseDemo = lazy(() => import('../components/drifthub-demo/BrowseDemo'))
@@ -25,11 +26,8 @@ const SCREENS = {
   'drifthub-05': demo(<ShopDemo />),
 }
 
-// Dark, like the product, with the red-orange glow the old page used
-const GROUND = {
-  image: 'radial-gradient(60% 45% at 50% 55%, rgba(255, 77, 61, 0.55), rgba(255, 77, 61, 0) 70%)',
-  color: '#141313',
-}
+// The case study's ground: its colour in several shades over a dark base (styles/grounds)
+const GROUND = GROUNDS.drifthub
 
 export default function Drifthub() {
   return <IdentityCase slug="drifthub" docTitle="DriftHub, a drift-community marketplace – Jan Garstecki" source={source} screens={SCREENS} ground={GROUND} />

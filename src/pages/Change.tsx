@@ -3,6 +3,7 @@ import IdentityCase, { still } from './IdentityCase'
 import imgResearch from '../assets/images/change-research.webp'
 // All of the page's words live in this file; edit it and the page updates
 import source from '../../content/change.md?raw'
+import { GROUNDS } from '../styles/grounds'
 
 // change.edu.pl as it is live, in code: the site's design, with the pages animating in
 const ValuesDemo = lazy(() => import('../components/change-demo/ValuesDemo'))
@@ -24,11 +25,8 @@ const SCREENS = {
   'change-decision3': demo(<ParentDemo />, 1760, 700),
 }
 
-// The same ground as the other case studies – a dark base with a glow – in Change's blue
-const GROUND = {
-  image: 'radial-gradient(60% 45% at 50% 55%, rgba(63, 150, 235, 0.6), rgba(63, 150, 235, 0) 70%)',
-  color: '#141313',
-}
+// The case study's ground: its colour in several shades over a dark base (styles/grounds)
+const GROUND = GROUNDS.change
 
 export default function Change() {
   return <IdentityCase slug="change" docTitle="Change, an English academy website – Jan Garstecki" source={source} screens={SCREENS} ground={GROUND} />

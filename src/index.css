@@ -110,6 +110,11 @@ body {
     z-index: 0;
     pointer-events: none;
   }
+  /* …and it runs on past the story, under the invitation to get in touch, which shows it through: the pinned
+     ground stays put while the last sheet slides away, then leaves with the invitation – one ground, no seam */
+  .oi-story:has(~ .oi-after #contact) .oi-stage-layer { bottom: calc(-1 * var(--contact-h, 0px)); }
+  .oi-after .oi-case-end { background: transparent; }
+  .oi-after #contact { background: none !important; }
   .oi-stage {
     position: sticky;
     top: 50px;

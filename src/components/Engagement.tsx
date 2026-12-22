@@ -89,7 +89,7 @@ export default function Engagement({ ground, stop = false, className = '' }: { g
       id="contact"
       aria-labelledby="contact-title"
       className={`text-[#fbfafa] ${className}`}
-      style={{ backgroundImage: ground.image.replace('at 50% 55%', 'at 30% 85%'), backgroundColor: ground.color }}
+      style={{ backgroundImage: ground.image.replace('at 50% 55%', 'at 30% 85%'), backgroundColor: ground.color, backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
       <div className="flex flex-col gap-8 p-5 md:p-8">
         <CascadeTitle as="h2" id="contact-title" text={TITLE} active={shown} className={`${display} !text-[#fbfafa]`} />

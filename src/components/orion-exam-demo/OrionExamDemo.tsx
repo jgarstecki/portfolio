@@ -22,7 +22,7 @@ type Pt = { x: number; y: number }
 const STEPS = ['Open the declaration', 'Fill the months', 'Send it in']
 
 // Hanna's declaration as the parent finds it: 8 of 13, autumn one short of its minimum of 6
-const START: Declaration = {
+export const START: Declaration = {
   Październik: ['Język Polski'],
   Listopad: ['Matematyka', 'Biologia', 'Fizyka'],
   Grudzień: ['Język Angielski'],
@@ -40,7 +40,7 @@ const PICKS: [Month, string][] = [
   ['Luty', 'WOS'],
 ]
 
-const FINAL: Declaration = PICKS.reduce<Declaration>(
+export const FINAL: Declaration = PICKS.reduce<Declaration>(
   (d, [m, s]) => ({ ...d, [m]: [...d[m], s] }),
   START,
 )

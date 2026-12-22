@@ -36,13 +36,13 @@ const BATCH: { name: string; school: School; div: Div }[] = [
   { name: 'Michalski Szymon', school: 'POL', div: 'A' },
   { name: 'Nowak Zofia', school: 'URS', div: 'B' },
 ]
-const PICKED = APPLICANTS.filter((s) => BATCH.some((b) => b.name === s.name))
-const GROUPS: Group[] = [
+export const PICKED = APPLICANTS.filter((s) => BATCH.some((b) => b.name === s.name))
+export const GROUPS: Group[] = [
   { school: 'URS', grade: 1, students: PICKED.filter((s) => s.grade === 1) },
   { school: 'POL', grade: 2, students: PICKED.filter((s) => s.grade === 2) },
 ]
 const DIV_ORDER = GROUPS.flatMap((g) => g.students.map((s) => s.name))
-const BASE_TAKEN: Record<School, number> = { URS: 24, POL: 78, AND: 96 }
+export const BASE_TAKEN: Record<School, number> = { URS: 24, POL: 78, AND: 96 }
 
 export default function OrionAssignDemo() {
   const play = useContext(DemoPlay)

@@ -5,7 +5,7 @@ import { I, Ico } from '../orion-assign-demo/AssignScreens'
 
 export const ease = 'cubic-bezier(0.22, 1, 0.36, 1)'
 
-const X = {
+export const X = {
   calendar: (
     <>
       <path d="M8 2v4" />
