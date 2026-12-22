@@ -11,6 +11,7 @@ import type { Ground } from '../components/orion-identity/Scene'
    - a near-white bloom inside the light side
    - a shadow on the opposite side, for depth
    - film grain over everything
+   Then every ground is levelled to the same perceived brightness (TARGET), whatever its colour.
    A new case study only needs its colour: GROUNDS.x = makeGround('#hex', 'x'). */
 
 type Rng = () => number
@@ -51,6 +52,37 @@ function hexToHsl(hex: string): [number, number, number] {
 const W = 1200
 const H = 900
 
+// The perceived lightness every ground is brought to: CIE L* plus a fifth of its chroma (saturated colours look
+// lighter than their L*), averaged over the frame. Raise it for lighter grounds everywhere, lower it for darker ones
+const TARGET = 55
+
+const toLinear = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+const labF = (t: number) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116)
+
+function perceived(rgb: number[]) {
+  const [R, G, B] = rgb.map(toLinear)
+  const X = (0.4124 * R + 0.3576 * G + 0.1805 * B) / 0.9505
+  const Y = 0.2126 * R + 0.7152 * G + 0.0722 * B
+  const Z = (0.0193 * R + 0.1192 * G + 0.9505 * B) / 1.089
+  const L = 116 * labF(Y) - 16
+  return L + 0.2 * Math.hypot(500 * (labF(X) - labF(Y)), 200 * (labF(Y) - labF(Z)))
+}
+
+// The gamma that brings the frame's average to TARGET, found by halving the range over a sample of the pixels
+function levelGamma(d: Uint8ClampedArray) {
+  const sample: number[][] = []
+  for (let i = 0; i < d.length; i += 4 * 37) sample.push([d[i] / 255, d[i + 1] / 255, d[i + 2] / 255])
+  const mean = (g: number) => sample.reduce((sum, p) => sum + perceived(p.map((v) => v ** g)), 0) / sample.length
+  let lo = 0.5
+  let hi = 3
+  for (let k = 0; k < 16; k++) {
+    const mid = (lo + hi) / 2
+    if (mean(mid) > TARGET) lo = mid
+    else hi = mid
+  }
+  return (lo + hi) / 2
+}
+
 type Shape = { cx: number; cy: number; rx: number; ry: number; rot: number; fill: string; blur: number; alpha: number }
 
 /* Paints the shapes on a canvas and returns it as an image. Canvas, not an SVG filter: Chrome renders big SVG blurs in
@@ -81,9 +113,23 @@ function paint(base: string, shapes: Shape[], r: Rng) {
   o.imageSmoothingQuality = 'high'
   o.drawImage(work, M * k, M * k, W * k, H * k, 0, 0, W, H)
 
-  // Film grain: every pixel nudged lighter or darker by the same amount on all three channels, so it stays colourless
   const img = o.getImageData(0, 0, W, H)
   const d = img.data
+
+  // The same brightness for every colour: a curve (a gamma on every channel) brings the ground's average perceived
+  // lightness to one target, so a hot red doesn't end up lighter than a violet. Saturated colours look lighter than
+  // their lightness says, so chroma counts toward it too
+  const g = levelGamma(d)
+  if (Math.abs(g - 1) > 0.01) {
+    const curve = Array.from({ length: 256 }, (_, v) => Math.round(255 * (v / 255) ** g))
+    for (let i = 0; i < d.length; i += 4) {
+      d[i] = curve[d[i]]
+      d[i + 1] = curve[d[i + 1]]
+      d[i + 2] = curve[d[i + 2]]
+    }
+  }
+
+  // Film grain: every pixel nudged lighter or darker by the same amount on all three channels, so it stays colourless
   for (let i = 0; i < d.length; i += 4) {
     const n = (r() + r() - 1) * 26
     d[i] += n
