@@ -18,6 +18,21 @@
   --spacing-content: 32px;
 }
 
+/* Text reveals, all in one manner: a block is simply there, a little low, and shoots up into place, settling
+   softly – no fade, no blur on the way in. Bigger things come from further: titles 48px, paragraphs 32, small
+   lines 20 (--rv-from); what belongs together follows within hundredths of a second (--rv-at). */
+:root { --rv-time: 750ms; --rv-ease: cubic-bezier(.22, 1, .298, .955); --rv-reach: 1; }
+/* Shorter ways on phones, so a title never starts out over what is below it */
+@media (max-width: 767px) { :root { --rv-reach: 0.4; } }
+.rv { opacity: 0; transform: translate3d(0, calc(var(--rv-from, 20px) * var(--rv-reach)), 0); }
+.rv[data-on="true"] {
+  opacity: 1; transform: none;
+  transition: transform var(--rv-time) var(--rv-ease) var(--rv-at, 0ms), opacity 0s var(--rv-at, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv, .rv[data-on="true"] { transform: none; transition: none; }
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -93,13 +108,17 @@ body {
 .oi { background: #fbfafa; color: #1a1a1a; }
 
 @media (min-width: 768px) {
-  /* Snapping: one section per scroll gesture, never skipping past one. After the story there are two stops:
-     the invitation to get in touch, a hard stop however fast the scroll, and then the end of the page */
-  html:has(.oi-story) { scroll-snap-type: y mandatory; }
-  .oi-snap { scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: 50px; }
-  .oi-after { position: relative; z-index: 60; }
-  .oi-after #contact { scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: 50px; }
-  .oi-end { scroll-snap-align: end; }
+  /* The page scrolls freely: .oi-snap only marks where each section starts, .oi-hold is the scroll an extra screen
+     gets, and .oi-dwell is room to read a docked section before the next sheet comes over it */
+  .oi-hold { height: calc(100svh - 50px); }
+  .oi-dwell { height: 45svh; }
+  /* What follows the story lies behind it, one screen early: the invitation waits pinned under the bar, and the
+     last sheet slides up off it (and back over it). .case-dock marks where the sheet has left altogether, and leaves
+     a moment before the other projects slide up over the invitation, which stays pinned under them too */
+  .oi-story:has(~ .oi-after) { z-index: 1; }
+  .oi-after { position: relative; z-index: 0; margin-top: calc(-1 * (100svh - 50px)); }
+  .oi-after #contact { position: sticky; top: 50px; }
+  .case-dock { height: calc(100svh - 50px + 30svh); scroll-margin-top: 50px; }
   .oi-hold { height: calc(100svh - 50px); }
 
   /* The violet gradient is the backdrop of the whole story, pinned under the bar; the white sheets
@@ -110,11 +129,6 @@ body {
     z-index: 0;
     pointer-events: none;
   }
-  /* …and it runs on past the story, under the invitation to get in touch, which shows it through: the pinned
-     ground stays put while the last sheet slides away, then leaves with the invitation – one ground, no seam */
-  .oi-story:has(~ .oi-after #contact) .oi-stage-layer { bottom: calc(-1 * var(--contact-h, 0px)); }
-  .oi-after .oi-case-end { background: transparent; }
-  .oi-after #contact { background: none !important; }
   .oi-stage {
     position: sticky;
     top: 50px;
@@ -141,8 +155,35 @@ body {
   /* …and the body runs on below the screen's bottom edge, so a tilted sheet leaves no gap there */
   /* (only while it is tilted, so a docked last sheet never covers what follows the story) */
   .oi-sheet-body { box-shadow: 0 1px 0 #fbfafa, 240px 0 0 #fbfafa, 0 240px 0 rgb(251 250 250 / var(--lift, 0)), 240px 240px 0 rgb(251 250 250 / var(--lift, 0)); }
-  .oi-sheet-row { flex: 1; min-height: 0; display: flex; }
-  .oi-sheet-open { width: 50%; }
+  /* One px up under the band: two tilted edges that only touch would let the colour behind show as a hairline */
+  .oi-sheet-row { flex: 1; min-height: 0; display: flex; margin-top: -1px; }
+  .oi-sheet-open { width: 50%; clip-path: inset(-2px -2px 0 -42px); }
+  /* Past the left edge too, where a tilted sheet pulls away from the side of the screen; gone once the window is open */
+  .oi-sheet-open::before { content: ''; position: absolute; inset: -2px auto 0 -42px; width: 43px; z-index: 5; pointer-events: none; background: #fbfafa; opacity: clamp(0, var(--shut) * 60, 1); }
+  /* The folded rows stick out sideways a little: they must not widen the page */
+  .oi-case-end { overflow-x: clip; }
+  /* The screen's window: as the sheet rises it opens from a narrow strip beside the text to the full half, while
+     the screen inside slides and shrinks into place; then, docked, screen and text drift at their own pace.
+     --shut runs 1 to 0 (eased out) with the sheet's progress; --stay 0 to 1 while it is docked */
+  .oi-sheet {
+    --open: clamp(0, (var(--soft-in, 1) - 0.1) / 0.9, 1);
+    --shut: calc((1 - var(--open)) * (1 - var(--open)));
+  }
+  .oi-sheet-open::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    z-index: 5;
+    pointer-events: none;
+    background: #fbfafa;
+    --l: calc(var(--shut) * 62%);
+    --t: calc(var(--shut) * 30%);
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--l) var(--t), 100% var(--t), 100% 100%, var(--l) 100%, var(--l) var(--t));
+  }
+  .oi-screen-fit {
+    transform: translate3d(calc(var(--shut) * 24%), calc(var(--shut) * 90px + (0.5 - var(--stay, 0)) * 36px), 0) scale(calc(1 + var(--shut) * 0.18));
+    will-change: transform;
+  }
   /* A sheet with no screen: one white panel across the whole width */
   .oi-sheet-body.oi-sheet-full { width: 100%; }
   .oi-sheet-body {
@@ -159,54 +200,54 @@ body {
     opacity: calc(1 - var(--cover, 0) * 0.7);
     will-change: filter, opacity;
   }
-  /* …and the body comes in the same way in reverse: soft while its sheet rises, sharp as it docks
-     (the title has its own letter-by-letter arrival) */
+  /* …and the body fades in as its sheet rises, over the same stretch as the title's letters
+     (SCRUB_FROM to SCRUB_TO in CascadeTitle.tsx); no blur on the way in */
   .oi-sheet-body > * {
-    --soft: max(var(--cover, 0), 1 - var(--in, 1));
-    filter: blur(calc(var(--soft) * 8px));
-    opacity: calc(1 - var(--soft) * 0.7);
+    --away: calc(1 - clamp(0, (var(--in, 1) - 0.4) / 0.5, 1));
+    opacity: calc(1 - max(var(--cover, 0) * 0.7, var(--away)));
+    transform: translate3d(0, calc(var(--shut) * 140px), 0);
   }
 
   /* A chapter's screens share its hole. They ride in with the sheet as they are; when a docked chapter
-     moves to its next screen, the old one blurs out and the new one blurs in, in time with its text */
+     moves to its next screen, the old one blurs out and the new one fades in, in time with its text */
   .oi-shot {
-    transition: opacity 900ms ease-out 500ms, filter 900ms ease-out 500ms, visibility 0s;
+    transition: opacity 200ms ease-out 100ms, visibility 0s;
   }
   .oi-shot:not([data-on="true"]) {
     visibility: hidden;
     opacity: 0;
     filter: blur(10px);
-    transition: opacity 350ms ease-in, filter 400ms ease-in, visibility 0s linear 450ms;
+    transition: opacity 200ms ease-in, filter 200ms ease-in, visibility 0s linear 200ms;
   }
 
   /* A chapter told in steps: each screen's text arrives after the text already there.
      Not-yet-reached paragraphs keep no space; captions share one place and swap */
   .oi-step {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 32px, 0);
     filter: blur(6px);
-    transition: opacity 350ms ease-in, transform 450ms ease-in, filter 400ms ease-in;
+    transition: opacity 200ms ease-in, transform 200ms ease-in, filter 200ms ease-in;
   }
   .oi-step:not([data-on="true"]):not(.oi-step-swap) { display: none; }
   .oi-step-swap { grid-area: 1 / 1; }
   .oi-step[data-on="true"] {
     opacity: 1;
     transform: none;
-    filter: blur(0);
-    transition: opacity 900ms ease-out 500ms, transform 1200ms cubic-bezier(.16, 1, .3, 1) 500ms, filter 900ms ease-out 500ms;
+    filter: none;
+    transition: opacity 0s 100ms, transform var(--rv-time) var(--rv-ease) 100ms;
   }
   @starting-style {
-    .oi-step[data-on="true"]:not(.oi-step-swap) { opacity: 0; transform: translate3d(0, 10px, 0); filter: blur(6px); }
+    .oi-step[data-on="true"]:not(.oi-step-swap) { opacity: 0; transform: translate3d(0, 32px, 0); }
   }
 
   /* The look ahead under the last chapter rises in from the bottom edge once its sheet has docked */
   .oi-next {
     transform: translate3d(0, 100%, 0);
-    transition: transform 400ms ease-in;
+    transition: transform 200ms ease-in;
   }
   .oi-next[data-on="true"] {
     transform: none;
-    transition: transform 1100ms cubic-bezier(.16, 1, .3, 1) 700ms;
+    transition: transform var(--rv-time) var(--rv-ease) 100ms;
   }
 
   /* Fit each screen inside the stage by height as well as width (minus padding and the step labels) */
@@ -251,32 +292,129 @@ body {
 .oi-sheet-open ol > li > span { background: rgba(251, 250, 250, 0.35) !important; }
 .oi-sheet-open ol > li > span[style*="width: 20px"] { background: #fbfafa !important; }
 
-/* Piano cascade: letters rise, sharpen and settle one after another */
-.cascade-key {
-  display: inline-block;
-  opacity: 0;
-  transform: translate3d(0, 0.32em, 0);
-  filter: blur(7px);
-  transition-property: opacity, transform, filter;
-  transition-duration: 760ms, 1150ms, 900ms;
-  transition-timing-function: ease-out, cubic-bezier(.16, 1, .3, 1), ease-out;
-}
-.cascade.is-in .cascade-key { opacity: 1; transform: none; filter: blur(0); }
-.cascade:not(.is-in) .cascade-key { transition-delay: 0ms !important; transition-duration: 300ms; }
-/* Scrubbed: each letter's own progress (--t) follows the scroll (--in from the sheet or the title itself),
-   inside its slot starting at --s; eased out so it settles softly, and it runs back when scrolling back */
+/* Chapter titles, letter by letter in step with the scroll: each letter's own progress (--t) follows it (--in from
+   the sheet or the title itself), inside its slot starting at --s; eased out so it settles softly, and it runs
+   back when scrolling back */
+.cascade-key { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
   .cascade-scrub .cascade-key {
-    --t: clamp(0, (var(--in, 1) - var(--s, 0)) / 0.4, 1);
+    --t: clamp(0, (var(--in, 1) - var(--s, 0)) / 0.25, 1);
     --e: calc(var(--t) * (2 - var(--t)));
     opacity: var(--e);
     transform: translate3d(0, calc((1 - var(--e)) * 0.32em), 0);
-    filter: blur(calc((1 - var(--e)) * 7px));
-    transition: none;
   }
 }
+
+/* ── A case study as a reel ───────────────────────────────────────────────
+   After shortscut.com's projects (CaseReel.tsx): a first screen with a very large title, then the text pinned over
+   5 of 12 columns and the examples passing on the other 7. */
+.cr { position: relative; background: #fbfafa; }
+/* The demos' step labels stay hidden here */
+.cr-fit ol { display: none; }
+.cr-opening { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 48px 20px 64px; }
+.cr-pill { display: inline-flex; border: 1.5px solid #1a1a1a; border-radius: 99px; padding: 5px 12px; font-size: 14px; font-weight: 600; line-height: 1.1; text-transform: uppercase; }
+.cr-pill > span + span::before { content: '•'; margin: 0 .6em; }
+.cr-title { position: relative; margin-top: 40px; }
+.cr-title h1 { font-size: min(21vw, 200px); font-weight: 700; line-height: .9; letter-spacing: -.018em; text-transform: uppercase; white-space: nowrap; }
+.cr-title h1 > span { display: inline-block; }
+.cr-count { position: absolute; left: 100%; top: 0; margin-left: .15em; font-size: clamp(16px, 2.4vw, 34px); font-weight: 700; line-height: 1.1; }
+.cr-lead { max-width: 440px; margin-top: 32px; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; line-height: 1.2; letter-spacing: -.01em; color: #6f6d6a; text-wrap: balance; }
+.cr-h { font-size: clamp(28px, 2.9vw, 46px); font-weight: 600; line-height: 1; letter-spacing: -.03em; color: #1a1a1a; text-wrap: balance; }
+.cr-text { display: flex; flex-direction: column; gap: 1em; max-width: 520px; font-size: 17px; line-height: 1.35; color: #5f5d5a; }
+.cr-note { font-size: 14px; line-height: 1.3; color: #6f6d6a; }
+.cr-stats { display: flex; gap: 32px; }
+.cr-stats > div { display: flex; flex: 1; flex-direction: column; gap: 6px; max-width: 150px; }
+.cr-stats dt { font-size: 16px; font-weight: 500; line-height: 1.2; }
+.cr-stats dd { order: -1; font-size: clamp(30px, 2.6vw, 40px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: var(--accent); white-space: nowrap; }
+
+/* An example: a tile of the case study's ground with the screen, a picture or a few words on it */
+.cr-tile { position: relative; overflow: hidden; border-radius: 4px; background-size: cover; background-position: center; color: #fbfafa; }
+.cr-tile[data-kind="cover"] img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cr-tile[data-kind="screen"] { padding: 20px; }
+.cr-tile[data-kind="words"] { padding: 24px 20px; }
+.cr-words-label { margin-bottom: 20px; font-size: 17px; font-weight: 500; }
+.cr-words-list { font-size: clamp(26px, 3.1vw, 48px); font-weight: 600; line-height: 1.12; letter-spacing: -.03em; }
+.cr-words-text { display: flex; flex-direction: column; gap: 1em; font-size: clamp(18px, 1.65vw, 24px); font-weight: 500; line-height: 1.3; }
+
+/* Phones: one after another */
+.cr-stack { padding-bottom: 32px; }
+.cr-stack section { padding-bottom: 72px; }
+.cr-stack .cr-head { display: flex; flex-direction: column; gap: 10px; padding: 0 20px 20px; }
+.cr-stack .cr-tile { border-radius: 0; }
+.cr-stack .cr-text, .cr-stack .cr-note { padding: 24px 20px 0; }
+.cr-stack .cr-stats { gap: 16px; padding: 32px 20px 0; }
+.cr-stack .cr-stats dt { font-size: 14px; }
+.cr-stack section > div + div:not(.cr-text):not(.cr-note) { margin-top: 32px; }
+.cr-stack section > .cr-head + div:not(.cr-text) { margin-top: 0; }
+
+@media (min-width: 768px) {
+  .cr-opening { min-height: calc(62svh - 50px); padding: 40px 32px; justify-content: center; }
+  .cr-title { margin-top: clamp(24px, 5svh, 56px); }
+  .cr-title h1 { font-size: min(13.5vw, 25svh); }
+  .cr-lead { margin-top: clamp(20px, 4svh, 40px); }
+
+  .cr-reel { position: relative; display: grid; grid-template-columns: 5fr 7fr; gap: 16px; padding: 0 32px; }
+  /* The text's column starts a screen early, so it already stands in its place when the first example comes up */
+  .cr-side { position: relative; margin-top: calc(-1 * (100svh - 50px)); pointer-events: none; opacity: var(--text, 0); }
+  .cr-pin { position: sticky; top: 50px; height: calc(100svh - 50px); }
+  .cr-group { position: absolute; inset: 0; padding: 22svh 32px 32px 0; display: flex; flex-direction: column; }
+  .cr-group[data-state="on"] { pointer-events: auto; }
+  .cr-h { margin-top: 12px; }
+  .cr-texts { display: grid; margin-top: 24px; }
+  .cr-texts > * { grid-area: 1 / 1; }
+  .cr-group .cr-note { margin-top: 20px; }
+  .cr-group .cr-stats { margin-top: auto; }
+
+  .cr-tiles {
+    position: relative; display: flex; flex-direction: column; gap: 16px;
+    /* Room for the last example to reach the middle of the screen while the text beside it still stands */
+    padding-bottom: max(12svh, (100svh - 50px - (100vw - 80px) * 7 / 18) / 2);
+  }
+  .cr-tiles[data-on="below"] { transform: translate3d(0, 45svh, 0); }
+  .cr-tiles[data-on="rise"] { transition: transform var(--rv-time) var(--rv-ease) 700ms; }
+  .cr-tile { aspect-ratio: 3 / 2; container-type: size; }
+  .cr-tile[data-kind="screen"], .cr-tile[data-kind="words"] { display: flex; padding: 32px; }
+  .cr-tile[data-kind="screen"] { align-items: center; justify-content: center; }
+  .cr-tile[data-kind="words"] { flex-direction: column; justify-content: space-between; }
+  .cr-fit { width: min(100%, calc(100cqh * var(--ratio, 1.6))); }
+
+  /* Waiting: grey and faint behind dots, a touch smaller. It turns up at once and grows into place softly */
+  .cr-tile { transition: opacity 200ms ease-out, scale var(--rv-time) var(--rv-ease), filter 200ms ease-out; }
+  .cr-tile:not([data-on="true"]) { opacity: .225; scale: .97; filter: grayscale(1); }
+  .cr-dots { position: absolute; inset: 0; z-index: 9; pointer-events: none; opacity: 1; transition: opacity 200ms ease-out; background: radial-gradient(circle at center, transparent 1.3px, #fbfafa 1.9px) 0 0 / 4px 4px; }
+  .cr-tile[data-on="true"] .cr-dots { opacity: 0; }
+
+  /* The text's change: the old one is off quickly upwards, the new one there at once, shooting up into place */
+  .cr-in { opacity: 0; }
+  .cr-group[data-state="on"] .cr-in:not([data-state]), .cr-in[data-state="on"] { animation: cr-in var(--rv-time) var(--rv-ease) var(--at, 0ms) both; }
+  .cr-group[data-state="out"] .cr-in:not([data-state]), .cr-in[data-state="out"] { animation: cr-out 300ms var(--rv-ease) both; }
+}
+@keyframes cr-in {
+  from { opacity: 0; transform: translate3d(0, var(--from, 32px), 0); }
+  0.1% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cr-out {
+  from { opacity: 1; transform: none; }
+  66% { opacity: 0; }
+  to { opacity: 0; transform: translate3d(0, -64px, 0); }
+}
+/* The first screen arrives: letters from the right, closing up on each other, then the line under them */
+@media (prefers-reduced-motion: no-preference) {
+  .cr-pill { animation: cr-in var(--rv-time) var(--rv-ease) 150ms both; --from: 20px; }
+  .cr-title h1 > span { animation: cr-letter 875ms var(--rv-ease) calc(150ms + var(--k) * 30ms) backwards; }
+  .cr-count { animation: cr-in var(--rv-time) var(--rv-ease) 700ms both; --from: 20px; }
+  .cr-lead { animation: cr-in var(--rv-time) var(--rv-ease) 330ms both; --from: 32px; }
+}
+@keyframes cr-letter {
+  from { opacity: 0; transform: translate3d(calc(.25em + var(--k) * .09em), 0, 0); }
+  0.1% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .cascade-key { opacity: 1; transform: none; filter: none; transition: none; }
+  .cr-tiles { transform: none !important; transition: none !important; }
+  .cr-tile { scale: none !important; transition: opacity 200ms; }
+  .cr-group .cr-in { animation-duration: 1ms !important; animation-delay: 0ms !important; }
 }
 
 /* ── Home on the case-study grid ─────────────────────────────────────────
@@ -285,6 +423,26 @@ body {
 .hm-intro { padding-bottom: 48px; }
 @media (min-width: 768px) {
   .hm-intro { min-height: calc(100svh - 50px - var(--first-row, 215px)); padding-bottom: 0; }
+}
+
+.hm-rise[data-on="below"] { transform: translate3d(0, 70svh, 0); }
+.hm-rise[data-on="rise"] { transition: transform var(--rv-time) var(--rv-ease) 700ms; }
+@media (min-width: 768px) {
+  .hm-rise[data-on="below"] { transform: translate3d(0, var(--first-row, 290px), 0); }
+
+  /* The end of a case study: the invitation fills the screen, pinned, and moves only with the scroll. While the
+     last chapter slides up off it, its texts follow close under that edge, each at its own pace, and come to rest
+     together (--off, 1 to 0; eased in Engagement.tsx); while the other projects slide up over it they drift on (--over) */
+  .case-invite { height: calc(100svh - 50px); overflow: hidden; }
+  .case-text {
+    opacity: calc(clamp(0, (1 - var(--off, 0)) / 0.3, 1) * (1 - var(--over, 0)));
+    transform: translate3d(0, calc((var(--off, 0) * var(--pace, 1) - var(--over, 0) * 0.35) * (100svh - 50px)), 0);
+    will-change: transform, opacity;
+  }
+  .case-rise { position: relative; z-index: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-rise, .case-text { transform: none !important; transition: none !important; }
 }
 
 .hw-rows { list-style: none; margin: 0; padding: 0; }
@@ -313,9 +471,8 @@ body {
 
 .hw-link { display: flex; flex-direction: column; gap: 20px; padding: 20px 0 24px; color: #1a1a1a; }
 .hw-link:focus-visible { outline: 2px solid #1a1a1a; outline-offset: -2px; }
-.hw-left { display: flex; gap: 16px; padding: 0 20px; }
-.hw-nr { flex: none; width: 40px; padding-top: 0.35em; font-size: 16px; font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums; }
-.hw-name { font-size: clamp(32px, 3.4vw, 48px); font-weight: 500; line-height: 0.96; letter-spacing: -0.02em; transition: transform 500ms cubic-bezier(.16, 1, .3, 1); }
+.hw-left { padding: 0 20px; }
+.hw-name { text-transform: uppercase; font-size: clamp(26px, 2.5vw, 36px); font-weight: 600; line-height: 1; letter-spacing: -0.02em; transition: transform 500ms cubic-bezier(.16, 1, .3, 1); }
 .hw-link:hover .hw-name { transform: translateX(8px); }
 .hw-right { display: grid; gap: 20px; padding: 0 20px; }
 .hw-text { max-width: 460px; font-size: 18px; line-height: 1.3; }
@@ -324,11 +481,10 @@ body {
 .hw-link:hover .hw-pic img { transform: scale(1.04); }
 @media (min-width: 768px) {
   .hw-link { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 10px 0; }
-  .hw-left { padding: 10px 32px 0; gap: 24px; }
-  .hw-nr { width: 48px; font-size: 20px; }
+  .hw-left { padding: 10px 32px 0; }
   .hw-right { grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: start; padding: 0 32px; }
   .hw-text { font-size: 20px; padding-top: 10px; }
-  .hw-pic { width: clamp(180px, 18vw, 260px); }
+  .hw-pic { width: clamp(180px, 22vw, 340px); }
 
 }
 @media (prefers-reduced-motion: reduce) {
@@ -364,39 +520,53 @@ body {
 }
 
 /* ── About panel (home) ───────────────────────────────────────────────────
-   Opens out of the top-right corner, under the bar (which stays sharp and on top, About turning into ×).
-   The page under the bar blurs and dims. Same ground, hairline and no shadow as the rest of the site. */
-.about { position: fixed; inset: 50px 0 0; z-index: 100; pointer-events: none; visibility: hidden; transition: visibility 0s 520ms; }
+   A black layer that seems to lie behind the page: the page slides left off it, blurring and dimming, and slides
+   back over it on closing. The bar stays sharp and on top, About turning into ×. */
+/* One progress value, --about-p (0 closed, 1 open), carries the whole move: how much of the panel shows, the
+   page's shift and the dimming are all worked out from it, so the page's edge is always the panel's edge.
+   Change the feel in one place: --about-time and --about-ease. */
+@property --about-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+:root { --about-w: 100vw; --about-time: 650ms; --about-ease: cubic-bezier(.83, 0, .1, 1); }
+@media (min-width: 768px) {
+  /* The right third of the bar's grid, widened a little for reading */
+  :root { --about-w: max(33.334vw + 1px, 560px); }
+}
+.oi-topbar ~ *, .about-veil, .about-panel { transition: --about-p var(--about-time) var(--about-ease); }
+html.about-open :is(.oi-topbar ~ *, .about-veil, .about-panel) { --about-p: 1; }
+/* Only while the panel is open or moving: a shifted page would otherwise stack differently at rest */
+html.about-live .oi-topbar ~ * { translate: calc(var(--about-p) * -1 * var(--about-w)) 0; }
+.about { position: fixed; inset: 50px 0 0; z-index: 100; pointer-events: none; visibility: hidden; transition: visibility 0s var(--about-time); }
 .about[data-open] { pointer-events: auto; visibility: visible; transition: none; }
 .about-veil {
   position: absolute; inset: 0;
-  background: rgba(20, 19, 19, 0.22);
+  background: rgba(20, 19, 19, 0.5);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  opacity: 0; transition: opacity 400ms ease-out;
+  opacity: var(--about-p);
 }
-.about[data-open] .about-veil { opacity: 1; }
 .about-panel {
   position: absolute; top: 0; right: 0;
-  width: 100%; max-height: 100%; overflow-y: auto; overscroll-behavior: contain;
-  border-bottom: 1px solid rgba(26, 26, 26, 0.12);
-  clip-path: inset(0 0 100% 100%);
-  transition: clip-path 520ms cubic-bezier(.16, 1, .3, 1);
+  width: var(--about-w); max-width: 100%; height: 100%; overflow-y: auto; overscroll-behavior: contain;
+  background: #141313; color: #fbfafa;
+  clip-path: inset(0 0 0 calc((1 - var(--about-p)) * 100%));
 }
-.about[data-open] .about-panel { clip-path: inset(0 0 0 0); }
-.about-item { opacity: 0; transform: translate3d(0, -8px, 0); transition: opacity 200ms, transform 200ms; }
-.about[data-open] .about-item { opacity: 1; transform: none; transition: opacity 500ms ease-out, transform 600ms cubic-bezier(.16, 1, .3, 1); }
-.about[data-open] .about-item:nth-child(1) { transition-delay: 140ms; }
-.about[data-open] .about-item:nth-child(2) { transition-delay: 200ms; }
-.about[data-open] .about-item:nth-child(3) { transition-delay: 260ms; }
-@media (min-width: 768px) {
-  /* The right third of the bar's grid, widened a little for reading */
-  .about-panel { width: max(33.334vw + 1px, 560px); border-left: 1px solid rgba(26, 26, 26, 0.12); }
+/* The texts arrive once the page has cleared them: the name first, the rest right behind it, one after
+   another (--i is the place in line). On closing they stay put and the page covers them; they reset out of sight. */
+.about-item {
+  opacity: 0; transform: translate3d(0, calc(var(--rv-from, 20px) * var(--rv-reach)), 0);
+  transition: opacity 0s var(--about-time), transform 0s var(--about-time);
 }
+.about[data-open] .about-item {
+  opacity: 1; transform: none;
+  transition: opacity 0s, transform var(--rv-time) var(--rv-ease);
+  transition-delay: calc(300ms + var(--i, 0) * 30ms);
+}
+.about .rv:not([data-on="true"]) { transition: opacity 0s var(--about-time), transform 0s var(--about-time); }
 /* No scrolling the page behind an open panel */
 html.about-open { overflow: hidden; }
 /* Case studies stack sheets and the end section above the bar's usual layer; lift the bar over the panel while it's open */
 html.about-open .oi-topbar { z-index: 101; }
 @media (prefers-reduced-motion: reduce) {
   .about-veil, .about-panel, .about-item, .about[data-open] .about-item { transition: none; }
-  .about { transition: none; }
+  .about-item { transform: none; }
+  .about, .oi-topbar ~ * { transition: none; }
 }

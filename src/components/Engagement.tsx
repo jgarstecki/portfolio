@@ -1,107 +1,122 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import ContactLinks from './ContactLinks'
-import CascadeTitle from './orion-identity/CascadeTitle'
-import { display, type Ground } from './orion-identity/Scene'
+import { display, follow, useWide } from './orion-identity/Scene'
 
 const TITLE = 'Building something that has to hold up as it grows? Let’s talk.'
-// How long the title takes to arrive letter by letter (CascadeTitle's rhythm: 26 ms a letter, 40 ms between
-// words), plus the time the last letters, the lead and the links need to settle
-const REVEAL_MS = [...TITLE.replace(/ /g, '')].length * 26 + (TITLE.split(' ').length - 1) * 40 + 900
 const BAR = 50
 
-// The invitation to get in touch: a big title in the top-left corner on a dark ground with a glow, a short lead
-// and the ways to get in touch. It plays in once it arrives.
-// With `stop` (the case studies, where it is a snap stop), on wider screens scrolling further down waits until it
-// has fully arrived; elsewhere it simply plays in when it comes into view.
-export default function Engagement({ ground, stop = false, className = '' }: { ground: Ground; stop?: boolean; className?: string }) {
+// The invitation to get in touch: a big title in the top-left corner on the same black as the About panel, a short lead
+// and the ways to get in touch. It plays in once it comes into view.
+// With `stop` (the end of a case study, on wide screens) it lies pinned behind the last chapter instead, and nothing
+// runs on a clock: its texts move with the scroll as that chapter slides up off it (.oi-after and .case-text in index.css).
+export default function Engagement({ stop = false, className = '' }: { stop?: boolean; className?: string }) {
   const sectionRef = useRef<HTMLElement>(null)
+  const dockRef = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(false)
+  const wide = useWide()
+  const pinned = stop && wide
 
-  // Arrival: on wide screens, when the section has docked under the bar; on phones (no snapping), when it is in view
+  // On its own: plays once, when it is in view
   useEffect(() => {
     const sec = sectionRef.current
-    if (!sec) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) {
+    if (!sec || pinned) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setShown(true)
       return
     }
-    if (!stop || !window.matchMedia('(min-width: 768px)').matches) {
-      const io = new IntersectionObserver(([e]) => {
-        if (e.isIntersecting) {
-          setShown(true)
-          io.disconnect()
-        }
-      }, { threshold: 0.4 })
-      io.observe(sec)
-      return () => io.disconnect()
-    }
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        setShown(true)
+        io.disconnect()
+      }
+    }, { threshold: 0.4 })
+    io.observe(sec)
+    return () => io.disconnect()
+  }, [pinned])
 
-    let unlock: (() => void) | null = null
-    const lock = () => {
-      // Hold scrolling down (wheel, touch, keys) while the invitation arrives; scrolling up stays free
-      const wheel = (e: WheelEvent) => {
-        if (e.deltaY > 0) e.preventDefault()
-      }
-      const touch = (e: TouchEvent) => e.preventDefault()
-      const keys = (e: KeyboardEvent) => {
-        if ([' ', 'PageDown', 'ArrowDown', 'End'].includes(e.key)) e.preventDefault()
-      }
-      window.addEventListener('wheel', wheel, { passive: false })
-      window.addEventListener('touchmove', touch, { passive: false })
-      window.addEventListener('keydown', keys)
-      const t = window.setTimeout(() => unlock?.(), REVEAL_MS)
-      unlock = () => {
-        window.clearTimeout(t)
-        window.removeEventListener('wheel', wheel)
-        window.removeEventListener('touchmove', touch)
-        window.removeEventListener('keydown', keys)
-        unlock = null
-      }
-    }
+  // Pinned: how much of it the last chapter still covers (--off) and how much the next projects cover already (--over),
+  // read from the marker after it and eased, so the texts trail the scroll softly and glide to a stop
+  useEffect(() => {
+    const sec = sectionRef.current
+    const dock = dockRef.current
+    if (!sec || !dock || !pinned) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let raf = 0
-    const check = () => {
+    let off = -1
+    let over = -1
+    let last = 0
+    const step = () => {
       raf = 0
-      // Caught on the way in (its top past the middle of the screen, not yet past the bar), so a second flick
-      // while the snap is still gliding it into place is held too
-      const top = sec.getBoundingClientRect().top
-      if (top > window.innerHeight * 0.6 || top < BAR - 6) return
-      window.removeEventListener('scroll', onScroll)
-      setShown(true)
-      lock()
+      const now = performance.now()
+      const ease = follow(now - last > 1500 ? 16 : now - last, 95)
+      last = now
+      const vh = window.innerHeight
+      const box = dock.getBoundingClientRect()
+      const offTo = reduce ? 0 : Math.min(1, Math.max(0, (box.top - BAR) / (vh - BAR)))
+      const overTo = reduce ? 0 : Math.min(1, Math.max(0, (vh - box.bottom) / (vh - BAR)))
+      const near = (v: number, to: number) => (v < 0 || Math.abs(to - v) < 0.0008 ? to : v + (to - v) * ease)
+      off = near(off, offTo)
+      over = near(over, overTo)
+      sec.style.setProperty('--off', off.toFixed(4))
+      sec.style.setProperty('--over', over.toFixed(4))
+      if (off !== offTo || over !== overTo) raf = requestAnimationFrame(step)
     }
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(check)
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(step)
     }
-    window.addEventListener('scroll', onScroll, { passive: true })
+    step()
+    window.addEventListener('scroll', on, { passive: true })
+    window.addEventListener('resize', on)
     return () => {
-      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('scroll', on)
+      window.removeEventListener('resize', on)
       if (raf) cancelAnimationFrame(raf)
-      unlock?.()
     }
-  }, [stop])
+  }, [pinned])
 
-  const rise = `transition-all duration-700 ease-out ${shown ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'}`
+  // Reached by keyboard while the last chapter still covers it: bring it out
+  const uncover = () => {
+    const dock = dockRef.current
+    if (dock?.offsetHeight && dock.getBoundingClientRect().top > BAR + 2) dock.scrollIntoView({ behavior: 'instant' })
+  }
 
-  return (
+  // Each text either follows the scroll at its own pace, or arrives on a clock
+  const text = (pace: number, from: number, at: number) =>
+    pinned
+      ? { className: 'case-text', style: { '--pace': pace } as CSSProperties }
+      : { className: 'rv', 'data-on': shown, style: { '--rv-from': `${from}px`, '--rv-at': `${at}ms` } as CSSProperties }
+
+  const section = (
     <section
       ref={sectionRef}
       id="contact"
       aria-labelledby="contact-title"
-      className={`text-[#fbfafa] ${className}`}
-      style={{ backgroundImage: ground.image.replace('at 50% 55%', 'at 30% 85%'), backgroundColor: ground.color, backgroundSize: 'cover', backgroundPosition: 'center' }}
+      onFocus={(e) => pinned && e.target.matches(':focus-visible') && uncover()}
+      className={`bg-[#141313] text-[#fbfafa] ${className}`}
     >
       <div className="flex flex-col gap-8 p-5 md:p-8">
-        <CascadeTitle as="h2" id="contact-title" text={TITLE} active={shown} className={`${display} !text-[#fbfafa]`} />
+        <div {...text(0.94, 48, 0)}>
+          <h2 id="contact-title" className={`${display} !text-[#fbfafa]`}>
+            {TITLE}
+          </h2>
+        </div>
         <div className="flex max-w-[560px] flex-col gap-5">
-          <p className={`text-lg leading-[1.35] md:text-xl ${rise}`} style={{ transitionDelay: shown ? '900ms' : '0ms' }}>
-            I&rsquo;d be glad to help with your product.
-          </p>
-          <div className={rise} style={{ transitionDelay: shown ? '1300ms' : '0ms' }}>
+          <div {...text(1.04, 32, 60)}>
+            <p className="text-lg leading-[1.35] md:text-xl">I&rsquo;d be glad to help with your product.</p>
+          </div>
+          <div {...text(1.14, 20, 120)}>
             <ContactLinks light className="!items-start" />
           </div>
         </div>
       </div>
     </section>
+  )
+
+  if (!stop) return section
+  return (
+    <>
+      {section}
+      <div ref={dockRef} className="case-dock" aria-hidden />
+    </>
   )
 }

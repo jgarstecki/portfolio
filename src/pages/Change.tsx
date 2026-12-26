@@ -3,7 +3,7 @@ import IdentityCase, { still } from './IdentityCase'
 import imgResearch from '../assets/images/change-research.webp'
 // All of the page's words live in this file; edit it and the page updates
 import source from '../../content/change.md?raw'
-import { GROUNDS } from '../styles/grounds'
+import { COLOURS, GROUNDS } from '../styles/grounds'
 
 // change.edu.pl as it is live, in code: the site's design, with the pages animating in
 const ValuesDemo = lazy(() => import('../components/change-demo/ValuesDemo'))
@@ -14,6 +14,7 @@ const ParentDemo = lazy(() => import('../components/change-demo/ParentDemo'))
 const demo = (node: ReactNode, w: number, h: number) => ({
   node: <Suspense fallback={<div className="w-full" style={{ aspectRatio: `${w} / ${h}`, background: '#EBECF2' }} />}>{node}</Suspense>,
   ratio: w / h,
+  holds: true,
 })
 
 // The screens content/change.md can name with "## Screen: id".
@@ -29,5 +30,5 @@ const SCREENS = {
 const GROUND = GROUNDS.change
 
 export default function Change() {
-  return <IdentityCase slug="change" docTitle="Change, an English academy website – Jan Garstecki" source={source} screens={SCREENS} ground={GROUND} />
+  return <IdentityCase slug="change" docTitle="Change, an English academy website – Jan Garstecki" source={source} screens={SCREENS} ground={GROUND} accent={COLOURS.change} />
 }

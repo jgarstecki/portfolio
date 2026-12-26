@@ -13,8 +13,14 @@ const TILT = 4
 const DOCK = BAR + 4
 // How far, as a share of the screen, an outgoing sheet drifts up while the next one covers it
 const DRIFT = 0.25
+// The ground behind the screens is a little larger than the stage and drifts across it over the whole story
+const GROUND_ZOOM = 1.25
+// How softly the parallax and the crops trail the scroll, in ms: the time they take to close about two thirds of the gap
+const TRAIL = 110
+// The share of the gap to close this frame. Goes by time, so it feels the same at 60 and 120 frames a second
+export const follow = (ms: number, trail = TRAIL) => 1 - Math.exp(-ms / trail)
 
-function useWide() {
+export function useWide() {
   const q = '(min-width: 768px)'
   const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches)
   useEffect(() => {
@@ -155,9 +161,9 @@ export function OrionStory({
   const [playing, setPlaying] = useState('')
   useEffect(() => {
     setPlaying('')
-    // A screen that swaps in place within a docked chapter blurs in first, so it waits a little longer
+    // A screen that swaps in place within a docked chapter fades in first, so it waits a little longer
     const swapped = active !== 'opening' && !active.endsWith('-0')
-    const t = window.setTimeout(() => setPlaying(active), swapped ? 1100 : 250)
+    const t = window.setTimeout(() => setPlaying(active), swapped ? 600 : 250)
     return () => window.clearTimeout(t)
   }, [active])
 
@@ -168,19 +174,34 @@ export function OrionStory({
     if (!story) return
     let raf = 0
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    // Eased copies of each sheet's progress coming in and while it is docked; they follow the scroll a little behind
+    const soft: { in: number; stay: number }[] = []
+    // Returns whether anything is still catching up
+    let last = 0
     const update = () => {
+      const now = performance.now()
+      // After a rest, the first frame counts as an ordinary one
+      const ease = follow(now - last > 1500 ? 16 : now - last)
+      last = now
+      let moving = false
       const vh = window.innerHeight
       const sheets = [...story.querySelectorAll<HTMLElement>('[data-sheet]')]
       // Where each sheet's top edge is, read from the untransformed marker before it (the tilt
       // would skew a sheet's own bounds): its place in the flow, held at the bar once docked
-      const tops = [...story.querySelectorAll<HTMLElement>('.oi-snap:not(.oi-hold)')].map((m) =>
-        Math.max(BAR, m.getBoundingClientRect().top),
-      )
+      const marks = [...story.querySelectorAll<HTMLElement>('.oi-snap:not(.oi-hold)')].map((m) => m.getBoundingClientRect().top)
+      const tops = marks.map((t) => Math.max(BAR, t))
+      const box = story.getBoundingClientRect()
       const W = story.clientWidth
       const stage = story.querySelector<HTMLElement>('.oi-stage')
+      // The ground: where its image sits on the stage right now (the holes of rising sheets line up with it)
+      const H = vh - BAR
+      const S = Math.max(W, H) * GROUND_ZOOM
+      const along = reduce ? 0.5 : clamp((BAR - marks[0]) / Math.max(1, box.height - H))
+      const groundX = (W - S) / 2
+      const groundY = (H - S) * along
       if (stage) {
-        const S0 = Math.max(W, vh - BAR)
-        stage.style.backgroundSize = `${S0}px ${S0}px`
+        stage.style.backgroundSize = `${S}px ${S}px`
+        stage.style.backgroundPosition = `${groundX.toFixed(1)}px ${groundY.toFixed(1)}px`
       }
       // A rising sheet comes in tilted, pinned at its top-right corner, and levels out as it docks
       // How far each sheet has come in: 0 while its top is at the bottom of the screen, 1 docked
@@ -191,8 +212,24 @@ export function OrionStory({
         // Blur each title and body away as the sheet above it rises over it
         const cover = next !== undefined ? clamp((vh - next) / (vh - BAR)) : 0
         el.style.setProperty('--cover', cover.toFixed(3))
-        // The title's letters and the body sharpen in step with the sheet coming in
+        // The title's letters and the body arrive in step with the sheet coming in
         el.style.setProperty('--in', (reduce ? 1 : rise[i]).toFixed(3))
+        // The screen's window opening and its parallax: the same progress, eased, plus how far through its stay
+        // the sheet is, so a docked chapter keeps moving a little instead of standing still
+        const stay = clamp((BAR - marks[i]) / Math.max(1, (marks[i + 1] ?? box.bottom) - marks[i]))
+        const s = (soft[i] ??= { in: rise[i], stay })
+        for (const [k, to] of [['in', rise[i]], ['stay', stay]] as const) {
+          const d = to - s[k]
+          if (Math.abs(d) > 0.0008) {
+            s[k] += d * ease
+            moving = true
+          } else s[k] = to
+        }
+        el.style.setProperty('--soft-in', (reduce ? 1 : s.in).toFixed(4))
+        el.style.setProperty('--stay', (reduce ? 0.5 : s.stay).toFixed(4))
+        // The body only scrolls by itself (on short screens) once it is in place
+        const body = el.querySelector<HTMLElement>('.oi-sheet-body')
+        if (body) body.style.overflowY = tops[i] > DOCK ? 'hidden' : ''
         // Going out, the sheet carries on the incoming one's motion at a slower pace: it drifts up
         // and keeps turning the same way, so the two read as one continuous move
         const out = reduce ? 0 : cover
@@ -203,13 +240,11 @@ export function OrionStory({
         // backdrop, so nothing from the section before shows through it; once docked it opens
         const hole = el.querySelector<HTMLElement>('.oi-sheet-open')
         if (hole) {
-          const H = vh - BAR
-          const S = Math.max(W, H)
           if (tops[i] > DOCK) {
             hole.style.backgroundImage = groundRef.current.image
             hole.style.backgroundColor = groundRef.current.color
             hole.style.backgroundSize = `${S}px ${S}px`
-            hole.style.backgroundPosition = `${(W - S) / 2}px ${BAR + (H - S) / 2 - tops[i] - H / 3}px`
+            hole.style.backgroundPosition = `${groundX.toFixed(1)}px ${(groundY + BAR - tops[i] - H / 3 + 1).toFixed(1)}px`
           } else if (hole.style.backgroundImage) {
             hole.style.backgroundImage = ''
             hole.style.backgroundColor = ''
@@ -223,23 +258,24 @@ export function OrionStory({
         el.style.opacity = passed ? '0' : ''
         el.style.setProperty('--lift', clamp(tilt[i] / TILT * 4).toFixed(3))
       })
-      // The active step: a section counts once its sheet has fully docked under the bar;
+      // The active step: a section counts once its sheet has nearly docked, so its demo is already playing;
       // an extra screen inside a docked chapter takes over halfway through its own scroll
       let key = 'opening'
       story.querySelectorAll<HTMLElement>('[data-step]').forEach((el) => {
-        const at = el.classList.contains('oi-hold') ? vh * 0.5 : DOCK
+        const at = el.classList.contains('oi-hold') ? vh * 0.5 : vh * 0.25
         if (el.getBoundingClientRect().top <= at) key = el.dataset.step!
       })
       setActive((cur) => (cur === key ? cur : key))
+      return moving
     }
     // Not one update per scroll event but every frame until the page has been still for a while: a fast flick can
-    // end without a last scroll event (momentum, a snap finishing on its own), and the layout can shift under a
+    // end without a last scroll event (momentum), and the layout can shift under a
     // still page (images, fonts, the page transition), either of which left sheets frozen mid-tilt
     let settleUntil = 0
     const tick = () => {
       raf = 0
-      update()
-      if (performance.now() < settleUntil) raf = requestAnimationFrame(tick)
+      const moving = update()
+      if (moving || performance.now() < settleUntil) raf = requestAnimationFrame(tick)
     }
     const onScroll = () => {
       settleUntil = performance.now() + 600
@@ -341,7 +377,7 @@ export function OrionStory({
       <section data-sheet className="oi-sheet" style={{ zIndex: 1 }}>
         <div className="oi-sheet-band p-8">
           <div className="oi-sheet-title">
-            <CascadeTitle as="h1" text={headline} delay={200} className={display} />
+            <CascadeTitle as="h1" text={headline} delay={100} className={display} />
           </div>
         </div>
         <div className="oi-sheet-row">
@@ -354,6 +390,8 @@ export function OrionStory({
           </div>
         </div>
       </section>
+
+      <div className="oi-dwell" />
 
       {chapters.map((c, ci) => (
         <Fragment key={c.index}>
@@ -415,6 +453,7 @@ export function OrionStory({
           {c.figures.slice(1).map((_, k) => (
             <div key={k} className="oi-snap oi-hold" data-step={`${ci}-${k + 1}`} />
           ))}
+          <div className="oi-dwell" />
         </Fragment>
       ))}
 

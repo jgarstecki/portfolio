@@ -196,10 +196,13 @@ export function makeGround(colour: string, seed: string = colour): Ground {
   return cache.get(key)!
 }
 
-// Each case study's colour, and the seed its ground is drawn with: change the seed for another layout of the same colour.
+// Each case study's colour
+export const COLOURS = { orion: '#7c4dff', drifthub: '#ff4d3d', change: '#3f96eb' }
+
+// Its ground, and the seed its ground is drawn with: change the seed for another layout of the same colour.
 // Getters, so a page only draws the ground it shows.
 export const GROUNDS = {
-  get orion() { return makeGround('#7c4dff', 'orion') },
-  get drifthub() { return makeGround('#ff4d3d', 'drifthub') },
-  get change() { return makeGround('#3f96eb', 'change') },
+  get orion() { return makeGround(COLOURS.orion, 'orion') },
+  get drifthub() { return makeGround(COLOURS.drifthub, 'drifthub') },
+  get change() { return makeGround(COLOURS.change, 'change') },
 } satisfies Record<string, Ground>

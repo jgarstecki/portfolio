@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import ContactLinks from './ContactLinks'
+import CascadeTitle from './orion-identity/CascadeTitle'
 import source from '../../content/about.md?raw'
 import photo from '../assets/images/profile.png'
 
@@ -22,7 +23,7 @@ const UNDERLINES = false
 const withUnderlines = (text: string) =>
   text.split(/\[([^\]]+)\]/).map((part, i) =>
     UNDERLINES && i % 2 ? (
-      <span key={i} className="underline decoration-[#c4c4c4] decoration-1 underline-offset-4">
+      <span key={i} className="underline decoration-[#6a6a6a] decoration-1 underline-offset-4">
         {part}
       </span>
     ) : (
@@ -30,15 +31,37 @@ const withUnderlines = (text: string) =>
     ),
   )
 
-// "About" in the top bar of the home page. The panel opens out of the top-right corner, under the bar,
-// and the page below it blurs. The bar stays put; About turns into × to close it. Esc or a click on the page closes it too.
+// An item's place in the line of arriving texts
+const at = (i: number, from = 20) => ({ '--i': i, '--rv-from': `${from}px` }) as CSSProperties
+
+// "About" in the top bar. The page slides left and uncovers the panel, a black layer that seems to lie behind it;
+// the texts then arrive one after another (index.css, "About panel"). The bar stays put; About turns into × to close.
+// Esc or a click on the page closes it too.
 export default function About() {
   const [open, setOpen] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
 
+  // Before paint, so the page starts moving in the same frame as the panel
+  useLayoutEffect(() => {
+    const root = document.documentElement.classList
+    root.toggle('about-open', open)
+    if (open) {
+      root.add('about-live')
+      return
+    }
+    // Closing: the page stays shiftable until the panel has finished its way back
+    let current = true
+    Promise.allSettled((panel.current?.getAnimations() ?? []).map((a) => a.finished)).then(() => {
+      if (current) root.remove('about-live')
+    })
+    return () => {
+      current = false
+    }
+  }, [open])
+  useEffect(() => () => document.documentElement.classList.remove('about-open', 'about-live'), [])
+
   useEffect(() => {
-    document.documentElement.classList.toggle('about-open', open)
     if (!open) return
     panel.current?.focus({ preventScroll: true })
     const onKey = (e: KeyboardEvent) => {
@@ -56,10 +79,7 @@ export default function About() {
       stops[next].focus()
     }
     document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.documentElement.classList.remove('about-open')
-    }
+    return () => document.removeEventListener('keydown', onKey)
   }, [open])
 
   return (
@@ -85,30 +105,36 @@ export default function About() {
             aria-modal="true"
             aria-labelledby="about-title"
             tabIndex={-1}
-            className="about-panel flex flex-col gap-8 bg-[#fbfafa] p-5 pb-8 text-[#1a1a1a] outline-none md:gap-8 md:p-8 md:pb-8"
+            className="about-panel flex flex-col gap-8 p-5 pb-8 outline-none md:gap-8 md:p-8 md:pb-8"
           >
-            <div className="about-item flex items-center gap-4 md:gap-5">
-              <img src={photo} alt="Jan Garstecki" width={96} height={96} className="size-16 object-contain md:size-20" />
+            <div className="flex items-center gap-4 md:gap-5">
+              <img src={photo} alt="Jan Garstecki" width={96} height={96} className="about-item size-16 object-contain md:size-20" />
               <div className="flex flex-col gap-1">
-                <h2 id="about-title" className="text-[28px] font-medium leading-[1.05] tracking-[-0.02em] md:text-[36px]">
-                  Jan Garstecki
-                </h2>
-                <p className="text-base leading-[1.3] text-[#8a8a8a] md:text-lg">UX/UI designer</p>
+                <CascadeTitle
+                  id="about-title"
+                  text="Jan Garstecki"
+                  active={open}
+                  delay={300}
+                  className="text-[28px] font-medium leading-[1.05] tracking-[-0.02em] md:text-[36px]"
+                />
+                <p className="about-item text-base leading-[1.3] text-[#8a8a8a] md:text-lg" style={at(2)}>UX/UI designer</p>
               </div>
             </div>
-            <div className="about-item flex flex-col gap-5 text-base leading-[1.45]">
-              {bio.map(({ name, paragraphs }) => (
+            <div className="flex flex-col gap-5 text-base leading-[1.45]">
+              {bio.map(({ name, paragraphs }, n) => (
                 <section key={name}>
-                  <h3 className="mb-1 font-medium">{name}</h3>
+                  <h3 className="about-item mb-1 font-medium" style={at(3 + n * 2)}>{name}</h3>
                   {paragraphs.map((p) => (
-                    <p key={p} className="mt-2 first-of-type:mt-0">
+                    <p key={p} className="about-item mt-2 text-[#c9c7c7] first-of-type:mt-0" style={at(4 + n * 2, 32)}>
                       {withUnderlines(p)}
                     </p>
                   ))}
                 </section>
               ))}
             </div>
-            <ContactLinks cv className="about-item !flex-row !flex-wrap !items-start !gap-x-6 !gap-y-3" />
+            <div className="about-item" style={at(3 + bio.length * 2)}>
+              <ContactLinks cv light className="!flex-row !flex-wrap !items-start !gap-x-6 !gap-y-3" />
+            </div>
           </div>
         </div>,
         document.body,

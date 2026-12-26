@@ -12,8 +12,7 @@ export default function ScrollToTop() {
   }, [])
 
   // Before paint, so a page that slides in arrives at its top. Instant on purpose: the page's smooth
-  // scrolling would otherwise glide there from the old page's position, and the case studies' scroll
-  // snapping would stop it halfway down, with the sheets mid-fall
+  // scrolling would otherwise glide there from the old page's position
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
     arrived()
