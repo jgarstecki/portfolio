@@ -35,7 +35,7 @@ One system for a school network that had outgrown its spreadsheets
 Children learn at home and visit the school to be examined by contracted teachers. Statuses, cooperatives, exams and learning needs all feed the state subsidy – and all of it lived in spreadsheets kept by a few people.
 
 ## What made it challenging
-No formal requirements written down, and answers changed between interviews. Part of the job was finding out what the client actually needed, then re-checking flows instead of signing them off once.
+I knew from the start that there was no structure to lean on: nothing written down, and answers that changed between interviews. So I treated finding out what the client actually needed as part of the design work, and kept re-checking flows instead of signing them off once.
 
 ## My part
 - Discovery & workshops
@@ -88,9 +88,9 @@ A placement decides more than a seat: the school and the division – integrated
 
 
 ## Next
-The requirements had no owner for too long. A board and a list helped, but structure only holds when it's someone's job – and parts of the MVP were simplified on purpose, an MVP of the MVP, to keep the deadlines.
+I pushed for a more structured way of working from the beginning, but it took about a year to become how the team worked. What changed it was seeing it in practice: once we used ClickUp and met daily, the work sped up. Next time I'd start with that trial in the first weeks.
 
-Next: the project now has a project manager, so the next module starts on firmer ground.
+Parts of the MVP were simplified on purpose, an MVP of the MVP, to keep the deadlines.
 
 
 # Note

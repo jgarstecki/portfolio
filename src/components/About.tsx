@@ -1,9 +1,34 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import ContactLinks from './ContactLinks'
+import source from '../../content/about.md?raw'
 import photo from '../assets/images/profile.png'
 
 const link = 'text-base font-medium leading-[0.96] text-[#1a1a1a] underline-offset-4 hover:underline md:text-[20px]'
+
+// The bio lives in content/about.md: a "## " heading names each part, blank lines split its paragraphs
+const bio = source
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .split(/^## /m)
+  .slice(1)
+  .map((part) => {
+    const [name, ...rest] = part.split('\n')
+    return { name: name.trim(), paragraphs: rest.join('\n').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean) }
+  })
+
+// Words in [square brackets] are the ones to underline, each meant to open an image on hover.
+// Off until the images are ready: the words then read as plain text.
+const UNDERLINES = false
+const withUnderlines = (text: string) =>
+  text.split(/\[([^\]]+)\]/).map((part, i) =>
+    UNDERLINES && i % 2 ? (
+      <span key={i} className="underline decoration-[#c4c4c4] decoration-1 underline-offset-4">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  )
 
 // "About" in the top bar of the home page. The panel opens out of the top-right corner, under the bar,
 // and the page below it blurs. The bar stays put; About turns into × to close it. Esc or a click on the page closes it too.
@@ -71,25 +96,17 @@ export default function About() {
                 <p className="text-base leading-[1.3] text-[#8a8a8a] md:text-lg">UX/UI designer</p>
               </div>
             </div>
-            <div className="about-item flex flex-col gap-[0.9em] text-base leading-[1.45]">
-              <p>
-                I came to UX the long way round: graphic design first, then cinematography and photography at INTHESKY, with 3D picked up on
-                my own time and, lately, woodworking.
-              </p>
-              <p>
-                It looks scattered, but it&rsquo;s one habit. In every craft I look for the line through the system: where a photo leads the eye,
-                which joint carries the weight. In a product, that line is the path a person takes through it, which is why UX/UI is where the
-                rest led me.
-              </p>
-              <p>
-                Since 2022 I&rsquo;ve designed a website for a leading hospital equipment manufacturer, pro bono parts of a patient-support
-                platform, a drift-community marketplace, and a student CRM and exam system for a network of schools. An MA in information
-                architecture gave me words for what I was already doing.
-              </p>
-              <p>
-                Away from the screen I boulder, get to the mountains when I can and keep seventies music on. I follow F1 and WEC, made it to Le
-                Mans once and have a soft spot for old cars.
-              </p>
+            <div className="about-item flex flex-col gap-5 text-base leading-[1.45]">
+              {bio.map(({ name, paragraphs }) => (
+                <section key={name}>
+                  <h3 className="mb-1 font-medium">{name}</h3>
+                  {paragraphs.map((p) => (
+                    <p key={p} className="mt-2 first-of-type:mt-0">
+                      {withUnderlines(p)}
+                    </p>
+                  ))}
+                </section>
+              ))}
             </div>
             <ContactLinks cv className="about-item !flex-row !flex-wrap !items-start !gap-x-6 !gap-y-3" />
           </div>
