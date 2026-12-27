@@ -1,4 +1,4 @@
-import { IconBrandLinkedin, IconPhone, IconMail, IconFileText } from '@tabler/icons-react'
+import { IconBrandLinkedin, IconMail, IconFileText } from '@tabler/icons-react'
 
 type Props = {
   className?: string
@@ -28,15 +28,6 @@ export default function ContactLinks({ className = '', visible = true, light = f
           className={link}
         >
           see my profile
-        </a>
-      </div>
-      <div className={itemClass} style={itemStyle(120)}>
-        <IconPhone className="size-4" />
-        <a
-          href="tel:+48784381328"
-          className={link}
-        >
-          +48 784 381 328
         </a>
       </div>
       <div className={itemClass} style={itemStyle(240)}>

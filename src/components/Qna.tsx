@@ -80,7 +80,6 @@ export default function Qna() {
         <p data-on={end} style={rise(20)} className="rv text-[#fbfafa]/65">{copyright}</p>
         <p data-on={end} style={rise(20, 45)} className="rv order-last flex w-full flex-wrap gap-x-6 gap-y-2 md:order-none md:mr-auto md:w-auto">
           <a href="mailto:jasiek.garstecki@gmail.com" className={link}>jasiek.garstecki@gmail.com</a>
-          <a href="tel:+48784381328" className={link}>+48 784 381 328</a>
           <a href={`${import.meta.env.BASE_URL}Jan-Garstecki-CV.pdf`} target="_blank" rel="noreferrer" className={link}>CV (PDF)</a>
         </p>
         <div data-on={end} style={rise(20, 90)} className="rv">
