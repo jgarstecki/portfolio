@@ -7,7 +7,6 @@ import Qna from './Qna'
 // far below the last row of work. It comes in as a low bar at the bottom of the screen and grows taller as the page
 // goes up; its side margins and corners close on the way, until it fills the screen from side to side. The title and buttons
 // lie in it and go up with it, and further down a grey frame with questions (Qna.tsx).
-// (Flow.tsx, a wordless flowchart, and Bloom.tsx, a flower, are earlier grounds for it, not in use.)
 export default function Engagement() {
   const sectionRef = useRef<HTMLElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)

@@ -1,4 +1,3 @@
-import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 import thumbOrion from '../assets/images/cover-ui-orion.webp'
 import thumbDrifthub from '../assets/images/cover-ui-drifthub.webp'
 import thumbChange from '../assets/images/cover-ui-change.webp'
@@ -24,8 +23,6 @@ export type WorkItem = {
   // The tile's picture in the lists: a case study's first screen as it stands before it plays, zoomed in and running out
   // of the frame, on the case study's ground. Without it the tile shows `image`
   tile?: { shot: string; ground: string; alt: string }
-  // Optional live cover drawn in code; `image` stays as the fallback while it loads
-  Cover?: LazyExoticComponent<ComponentType>
   href: string
   external?: boolean
   inProgress?: boolean
@@ -41,7 +38,6 @@ export const works: WorkItem[] = [
     subtitle: 'UX/UI Lead · Product logic · Design system · CRM & exam system',
     image: thumbOrion,
     alt: "Orion's exam declaration for Hanna Kowalska: 8 of 13 exams placed, autumn one short of its minimum of six, and October's subject list open",
-    Cover: lazy(() => import('../components/orion-cover/OrionRolesCover')),
     tile: { shot: shotOrion, ground: groundOrion, alt: 'Orion’s page for the school SP Polaris: the menu, the school’s tabs and its students listed by class' },
     href: '/orion',
     status: 'Shipped',
@@ -99,7 +95,3 @@ export const works: WorkItem[] = [
 // The product case studies, numbered on the home page; and the rest of the finished work, shown apart
 export const caseStudies = works.filter((w) => !w.inProgress && !w.external)
 export const otherWork = works.filter((w) => !w.inProgress && w.external)
-
-export function otherWorks(excludeSlug: string, count = 3): WorkItem[] {
-  return works.filter((w) => w.slug !== excludeSlug).slice(0, count)
-}

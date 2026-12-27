@@ -254,7 +254,7 @@ export default function CaseReel({ copy, screens, work, ground, accent }: { copy
   const vars = { '--accent': accent } as CSSProperties
   const face: CSSProperties = { backgroundImage: ground.image, backgroundColor: ground.color }
   const body = (t: Tile, on: boolean) => (
-    <div className="cr-fit oi-hide-steps" style={{ '--ratio': t.ratio ?? 1.6 } as CSSProperties}>
+    <div className="cr-fit" style={{ '--ratio': t.ratio ?? 1.6 } as CSSProperties}>
       <DemoPlay.Provider value={on}>{t.node}</DemoPlay.Provider>
     </div>
   )
@@ -319,7 +319,7 @@ export default function CaseReel({ copy, screens, work, ground, accent }: { copy
   }
 
   return (
-    <div className="relative oi-story cr" style={vars}>
+    <div className="relative cr" style={vars}>
       <Opening copy={copy} work={work} />
       <div className="cr-rise" data-on={rise}>
         <Facts facts={copy.facts} />

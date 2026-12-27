@@ -1,8 +1,4 @@
-<!--
-  DriftHub case study – page copy (DRAFT, not yet shown on the site: the page still uses src/pages/Drifthub.tsx).
-  Same format as content/orion.md. Screen ids name the demos in src/pages/Drifthub.tsx.
-  Lines marked CONFIRM need Jan's answer before this ships.
--->
+<!-- DriftHub case study: page copy. Same format as content/orion.md; screen ids name the demos in src/pages/Drifthub.tsx. -->
 
 # Opening
 
@@ -10,8 +6,7 @@
 A drift marketplace designed to grow without losing its look
 
 ## Facts
-<!-- Users: Jan's figures (about 200 at the prototype, 1.4k in the last 30 days of Google Analytics). -->
-- Role | UX/UI designer
+- Role | UX/UI designer, 2025 – present
 - My part | Art direction, UX/UI design, design system, prototyping in code
 - Scope | 150+ screens for a marketplace in 4 countries
 - Result | ~600% rise in monthly active users vs. the initial MVP

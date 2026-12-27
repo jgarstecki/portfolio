@@ -27,10 +27,10 @@
 One system for a school network that had outgrown its spreadsheets
 
 ## Facts
-- Role | UX/UI lead
+- Role | UX/UI lead, 2026 – present
 - My part | Discovery & workshops, requirements & product logic, UX/UI design, design system, QA & dev handoff
 - Scope | MVP of 300+ screens in 6 months, with new features still shipping after a year
-- Result | ~170% more students, always ready for inspection, no wasted exam hours
+- Result | With the CRM in place, the business could scale by ~170% more students
 
 ## Question
 How do you let a school network keep changing when every change has to hold up to the state?

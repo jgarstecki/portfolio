@@ -11,7 +11,7 @@ I started working in communication design early, alongside my graphic design stu
 
 Agency work put me behind the camera and into 2D animation, and it’s where I proved myself enough to land my first UX/UI commissions. An MA in information architecture then gave me words for what I was already doing.
 
-## What else have you designed?
+## What products have you designed?
 Seven digital products since 2022. Three are the case studies on this site, the other four are:
 
 - a B2B website for a hospital equipment manufacturer

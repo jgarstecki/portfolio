@@ -1,8 +1,4 @@
-<!--
-  Change case study – page copy (DRAFT, not yet shown on the site: the page still uses src/pages/Change.tsx).
-  Same format as content/orion.md. Screen ids name the existing images for now: change-research, change-decision1 … 3.
-  Lines marked CONFIRM need Jan's answer before this ships.
--->
+<!-- Change case study: page copy. Same format as content/orion.md; screen ids name the demos in src/pages/Change.tsx. -->
 
 # Opening
 
@@ -10,9 +6,8 @@
 A website that confirms what parents feel about the school
 
 ## Facts
-<!-- No stats on this case by Jan's call. Were: "20 | years of reputation built on referrals", "7 | parents interviewed, plus the owner". -->
 - Industry | Language school
-- Role | UX/UI designer
+- Role | UX/UI designer, 2023
 - My part | UX research, UX/UI design, art direction, copywriting
 
 ## Question

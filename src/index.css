@@ -100,202 +100,8 @@ body {
   100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); background-color: rgba(237, 233, 254, 0); }
 }
 
-/* ── Orion identity: stacked sheets over a fixed stage ───────────────────
-   Top bar 50px. The violet stage (half the width, two thirds of the height) stays pinned under the
-   title band for the whole story. Each section is a sheet: opaque band on top, opaque body column on
-   the right, open on the left so the stage shows through. Scrolling slides the next sheet up over the
-   current one; the old title blurs out under it and the stage switches to the new screen. */
+/* The page's ground and ink, on every page of the site */
 .oi { background: #fbfafa; color: #1a1a1a; }
-
-@media (min-width: 768px) {
-  /* The page scrolls freely: .oi-snap only marks where each section starts, .oi-hold is the scroll an extra screen
-     gets, and .oi-dwell is room to read a docked section before the next sheet comes over it */
-  .oi-hold { height: calc(100svh - 50px); }
-  .oi-dwell { height: 45svh; }
-  .oi-hold { height: calc(100svh - 50px); }
-
-  /* The violet gradient is the backdrop of the whole story, pinned under the bar; the white sheets
-     move over it and reveal it wherever they part. Screens sit in the slot below the band, on the left */
-  .oi-stage-layer {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-  .oi-stage {
-    position: sticky;
-    top: 50px;
-    width: 100%;
-    height: calc(100svh - 50px);
-    pointer-events: auto;
-  }
-  .oi-story { overflow-x: clip; }
-  .oi-sheet {
-    transform-origin: 100% 0;
-    will-change: transform;
-    position: sticky;
-    top: 50px;
-    height: calc(100svh - 50px);
-    display: flex;
-    flex-direction: column;
-    pointer-events: none;
-  }
-  .oi-sheet-band { flex: none; height: calc((100svh - 50px) / 3); background: #fbfafa; pointer-events: auto; }
-  /* A faint shadow under the leading edge while the sheet is still tilted, so it reads as laid on top */
-  /* The band also runs on past the left edge, so a tilted sheet never shows a bare corner there */
-  .oi-sheet-band { box-shadow: -320px 0 0 #fbfafa, 240px 0 0 #fbfafa, 0 -1px 0 #fbfafa, 0 1px 0 #fbfafa, 0 -18px 40px -12px rgba(26, 26, 26, calc(var(--lift, 0) * 0.12)); }
-  /* Hairline seams between the white pieces would show the violet through: close them */
-  /* …and the body runs on below the screen's bottom edge, so a tilted sheet leaves no gap there */
-  /* (only while it is tilted, so a docked last sheet never covers what follows the story) */
-  .oi-sheet-body { box-shadow: 0 1px 0 #fbfafa, 240px 0 0 #fbfafa, 0 240px 0 rgb(251 250 250 / var(--lift, 0)), 240px 240px 0 rgb(251 250 250 / var(--lift, 0)); }
-  /* One px up under the band: two tilted edges that only touch would let the colour behind show as a hairline */
-  .oi-sheet-row { flex: 1; min-height: 0; display: flex; margin-top: -1px; }
-  .oi-sheet-open { width: 50%; clip-path: inset(-2px -2px 0 -42px); }
-  /* Past the left edge too, where a tilted sheet pulls away from the side of the screen; gone once the window is open */
-  .oi-sheet-open::before { content: ''; position: absolute; inset: -2px auto 0 -42px; width: 43px; z-index: 5; pointer-events: none; background: #fbfafa; opacity: clamp(0, var(--shut) * 60, 1); }
-  /* The folded rows stick out sideways a little: they must not widen the page */
-  /* The screen's window: as the sheet rises it opens from a narrow strip beside the text to the full half, while
-     the screen inside slides and shrinks into place; then, docked, screen and text drift at their own pace.
-     --shut runs 1 to 0 (eased out) with the sheet's progress; --stay 0 to 1 while it is docked */
-  .oi-sheet {
-    --open: clamp(0, (var(--soft-in, 1) - 0.1) / 0.9, 1);
-    --shut: calc((1 - var(--open)) * (1 - var(--open)));
-  }
-  .oi-sheet-open::after {
-    content: '';
-    position: absolute;
-    inset: -2px;
-    z-index: 5;
-    pointer-events: none;
-    background: #fbfafa;
-    --l: calc(var(--shut) * 62%);
-    --t: calc(var(--shut) * 30%);
-    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--l) var(--t), 100% var(--t), 100% 100%, var(--l) 100%, var(--l) var(--t));
-  }
-  .oi-screen-fit {
-    transform: translate3d(calc(var(--shut) * 24%), calc(var(--shut) * 90px + (0.5 - var(--stay, 0)) * 36px), 0) scale(calc(1 + var(--shut) * 0.18));
-    will-change: transform;
-  }
-  /* A sheet with no screen: one white panel across the whole width */
-  .oi-sheet-body.oi-sheet-full { width: 100%; }
-  .oi-sheet-body {
-    width: 50%;
-    padding: 0 32px 24px;
-    background: #fbfafa;
-    overflow-y: auto;
-    scrollbar-width: none;
-    pointer-events: auto;
-  }
-  /* The title and the body go soft as the next sheet covers them */
-  .oi-sheet-title, .oi-sheet-body > * {
-    filter: blur(calc(var(--cover, 0) * 8px));
-    opacity: calc(1 - var(--cover, 0) * 0.7);
-    will-change: filter, opacity;
-  }
-  /* …and the body fades in as its sheet rises, over the same stretch as the title's letters
-     (SCRUB_FROM to SCRUB_TO in CascadeTitle.tsx); no blur on the way in */
-  .oi-sheet-body > * {
-    --away: calc(1 - clamp(0, (var(--in, 1) - 0.4) / 0.5, 1));
-    opacity: calc(1 - max(var(--cover, 0) * 0.7, var(--away)));
-    transform: translate3d(0, calc(var(--shut) * 140px), 0);
-  }
-
-  /* A chapter's screens share its hole. They ride in with the sheet as they are; when a docked chapter
-     moves to its next screen, the old one blurs out and the new one fades in, in time with its text */
-  .oi-shot {
-    transition: opacity 200ms ease-out 100ms, visibility 0s;
-  }
-  .oi-shot:not([data-on="true"]) {
-    visibility: hidden;
-    opacity: 0;
-    filter: blur(10px);
-    transition: opacity 200ms ease-in, filter 200ms ease-in, visibility 0s linear 200ms;
-  }
-
-  /* A chapter told in steps: each screen's text arrives after the text already there.
-     Not-yet-reached paragraphs keep no space; captions share one place and swap */
-  .oi-step {
-    opacity: 0;
-    transform: translate3d(0, 32px, 0);
-    filter: blur(6px);
-    transition: opacity 200ms ease-in, transform 200ms ease-in, filter 200ms ease-in;
-  }
-  .oi-step:not([data-on="true"]):not(.oi-step-swap) { display: none; }
-  .oi-step-swap { grid-area: 1 / 1; }
-  .oi-step[data-on="true"] {
-    opacity: 1;
-    transform: none;
-    filter: none;
-    transition: opacity 0s 100ms, transform var(--rv-time) var(--rv-ease) 100ms;
-  }
-  @starting-style {
-    .oi-step[data-on="true"]:not(.oi-step-swap) { opacity: 0; transform: translate3d(0, 32px, 0); }
-  }
-
-  /* The look ahead under the last chapter rises in from the bottom edge once its sheet has docked */
-  .oi-next {
-    transform: translate3d(0, 100%, 0);
-    transition: transform 200ms ease-in;
-  }
-  .oi-next[data-on="true"] {
-    transform: none;
-    transition: transform var(--rv-time) var(--rv-ease) 100ms;
-  }
-
-  /* Fit each screen inside the stage by height as well as width (minus padding and the step labels) */
-  .oi-screen-fit { width: min(100%, calc(((100svh - 50px) * 2 / 3 - 100px) * var(--ratio, 1.6))); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .oi-sheet-title, .oi-sheet-body > * { filter: none; }
-  .oi-shot, .oi-shot:not([data-on="true"]) { filter: none; transition: opacity 250ms ease, visibility 0s; }
-  .oi-step, .oi-step[data-on="true"] { transform: none; filter: none; transition: opacity 250ms ease; }
-  .oi-next, .oi-next[data-on="true"] { transform: none; transition: none; }
-}
-
-/* Desktop: a demo's step labels move to its left, one under another; tablets keep them below */
-@media (min-width: 1200px) {
-  .oi-sheet-open .oi-screen-fit {
-    width: min(100%, calc(((100svh - 50px) * 2 / 3 - 64px) * var(--ratio, 1.6) + 196px));
-  }
-  .oi-sheet-open .oi-screen-fit > div:has(> ol) {
-    flex-direction: row-reverse;
-    align-items: center;
-    gap: 28px;
-  }
-  .oi-sheet-open .oi-screen-fit > div:has(> ol) > div:first-child { flex: 1; min-width: 0; }
-  .oi-sheet-open .oi-screen-fit > div:has(> ol) > ol {
-    flex: none;
-    width: 168px;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    row-gap: 12px;
-  }
-}
-
-/* Step labels switched off (SHOW_STEPS in Scene.tsx): hide them and let the screen use the freed space */
-.oi-hide-steps .oi-screen-fit ol, .oi-hide-steps > div > div > ol { display: none; }
-@media (min-width: 768px) {
-  .oi-sheet-open.oi-hide-steps .oi-screen-fit { width: min(100%, calc(((100svh - 50px) * 2 / 3 - 64px) * var(--ratio, 1.6))); }
-}
-
-/* Demo step labels sit on violet here, so they turn light */
-.oi-sheet-open ol > li { color: rgba(251, 250, 250, 0.62) !important; }
-.oi-sheet-open ol > li:has(> span[style*="width: 20px"]) { color: #fbfafa !important; }
-.oi-sheet-open ol > li > span { background: rgba(251, 250, 250, 0.35) !important; }
-.oi-sheet-open ol > li > span[style*="width: 20px"] { background: #fbfafa !important; }
-
-/* Chapter titles, letter by letter in step with the scroll: each letter's own progress (--t) follows it (--in from
-   the sheet or the title itself), inside its slot starting at --s; eased out so it settles softly, and it runs
-   back when scrolling back */
-.cascade-key { display: inline-block; }
-@media (prefers-reduced-motion: no-preference) {
-  .cascade-scrub .cascade-key {
-    --t: clamp(0, (var(--in, 1) - var(--s, 0)) / 0.25, 1);
-    --e: calc(var(--t) * (2 - var(--t)));
-    opacity: var(--e);
-    transform: translate3d(0, calc((1 - var(--e)) * 0.32em), 0);
-  }
-}
 
 /* ── A case study as a reel ───────────────────────────────────────────────
    After shortscut.com's projects (CaseReel.tsx): a first screen with a very large title, then the text pinned over
@@ -357,6 +163,7 @@ body {
 .cr-stack > section > .cr-head + div:not(.cr-text) { margin-top: 0; }
 
 @media (min-width: 768px) {
+  .cr { overflow-x: clip; }
   .cr-opening { min-height: calc(62svh - 50px); padding: 40px 32px; justify-content: center; }
   .cr-title { margin-top: clamp(24px, 5svh, 56px); }
   .cr-title h1 { font-size: min(13.5vw, 25svh); }
@@ -624,7 +431,7 @@ body {
 }
 
 /* Page changes: the next page rises from the bottom, turned a little around its top-right corner, and settles
-   over the one you're leaving – the way the case-study sheets arrive (see SheetLink) */
+   over the one you're leaving (see SheetLink) */
 ::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) {
   transform-origin: 100% 0;
