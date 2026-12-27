@@ -1,6 +1,4 @@
 import { createContext, Fragment, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import SheetLink from '../SheetLink'
-import About from '../About'
 import gradient from '../../assets/images/orion-gradient.png'
 import CascadeTitle from './CascadeTitle'
 import { DemoPlay } from './demoPlay'
@@ -30,63 +28,6 @@ export function useWide() {
     return () => m.removeEventListener('change', on)
   }, [])
   return wide
-}
-
-// How far down the page the reader is, drawn as a thin line under the top bar
-// Scroll progress under the top bar. The home page passes `hairline` to TopBar and gets a plain divider instead.
-function Progress() {
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    let raf = 0
-    const draw = () => {
-      raf = 0
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      ref.current?.style.setProperty('transform', `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`)
-    }
-    const on = () => {
-      if (!raf) raf = requestAnimationFrame(draw)
-    }
-    draw()
-    window.addEventListener('scroll', on, { passive: true })
-    window.addEventListener('resize', on)
-    return () => {
-      window.removeEventListener('scroll', on)
-      window.removeEventListener('resize', on)
-      if (raf) cancelAnimationFrame(raf)
-    }
-  }, [])
-  return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-full h-[2px] bg-[#ebe8e8]"
-    >
-      <div ref={ref} className="h-full origin-left bg-[#1a1a1a]" style={{ transform: 'scaleX(0)' }} />
-    </div>
-  )
-}
-
-// The bar across the top: back to the list on a case study; on the home page the left link goes to the work instead
-// About sits on the right on every page; `right` can replace it
-export function TopBar({ left, right, hairline = false }: { left?: { label: string; href: string }; right?: ReactNode; hairline?: boolean } = {}) {
-  const link = 'text-base font-medium leading-[0.96] text-[#1a1a1a] underline-offset-4 hover:underline md:text-[20px]'
-  return (
-    <header className="oi-topbar sticky top-0 z-30 grid h-[50px] grid-cols-3 items-center bg-[#fbfafa] px-5 md:px-8">
-      {left ? (
-        <a href={left.href} className={`${link} justify-self-start`}>
-          {left.label}
-        </a>
-      ) : (
-        <SheetLink to="/" className={`${link} justify-self-start`}>
-          Back to list
-        </SheetLink>
-      )}
-      <SheetLink to="/" className="justify-self-center text-base leading-[0.96] text-[#1a1a1a] md:text-[20px]">
-        Jan Garstecki
-      </SheetLink>
-      {right ?? <About />}
-      {hairline ? <div aria-hidden className="pointer-events-none absolute inset-x-0 top-full h-px bg-[rgba(26,26,26,0.12)]" /> : <Progress />}
-    </header>
-  )
 }
 
 // The ground the screens sit on: Orion's violet by default; each case study can bring its own

@@ -1,122 +1,110 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import ContactLinks from './ContactLinks'
-import { display, follow, useWide } from './orion-identity/Scene'
+import { useEffect, useRef } from 'react'
+import NavLabel from './NavLabel'
+import Qna from './Qna'
 
-const TITLE = 'Building something that has to hold up as it grows? Let’s talk.'
-const BAR = 50
+// The card starts to grow over this many px of scroll, not at once
+const SOFT = 80
+// How much more than the lower of two values the soft change between them gives, at a distance d: 0 beyond k, k/4 at most
+const round = (d: number, k: number) => (Math.abs(d) >= k ? 0 : (k - Math.abs(d)) ** 2 / (4 * k))
 
-// The invitation to get in touch: a big title in the top-left corner on the same black as the About panel, a short lead
-// and the ways to get in touch. It plays in once it comes into view.
-// With `stop` (the end of a case study, on wide screens) it lies pinned behind the last chapter instead, and nothing
-// runs on a clock: its texts move with the scroll as that chapter slides up off it (.oi-after and .case-text in index.css).
-export default function Engagement({ stop = false, className = '' }: { stop?: boolean; className?: string }) {
+// The invitation to get in touch and the page's footer in one, the same everywhere: at the end of the home page and of every
+// case study, on any screen. A black card with one margin all around it at first (--gap in index.css).
+// At first it is a low rounded bar, lying whole at the bottom of the screen behind the page (.oi-cover), which slides up off
+// it. Once their edges are a margin apart, the card's top edge goes up with the page's and the card grows taller, its margins
+// and corners closing on the way, until it fills the screen from side to side. The title and buttons don't move: they stand
+// in their place on the screen, and the card's edge uncovers them. From there the page scrolls on through it all, down to a
+// grey frame with questions (Qna.tsx).
+// (Flow.tsx, a wordless flowchart, and Bloom.tsx, a flower, are earlier grounds for it, not in use.)
+export default function Engagement() {
   const sectionRef = useRef<HTMLElement>(null)
-  const dockRef = useRef<HTMLDivElement>(null)
-  const [shown, setShown] = useState(false)
-  const wide = useWide()
-  const pinned = stop && wide
+  const cardRef = useRef<HTMLDivElement>(null)
 
-  // On its own: plays once, when it is in view
   useEffect(() => {
     const sec = sectionRef.current
-    if (!sec || pinned) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setShown(true)
-      return
-    }
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        setShown(true)
-        io.disconnect()
-      }
-    }, { threshold: 0.4 })
-    io.observe(sec)
-    return () => io.disconnect()
-  }, [pinned])
-
-  // Pinned: how much of it the last chapter still covers (--off) and how much the next projects cover already (--over),
-  // read from the marker after it and eased, so the texts trail the scroll softly and glide to a stop
-  useEffect(() => {
-    const sec = sectionRef.current
-    const dock = dockRef.current
-    if (!sec || !dock || !pinned) return
+    const card = cardRef.current
+    const cover = document.querySelector<HTMLElement>('.oi-cover')
+    if (!sec || !card || !cover) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let raf = 0
-    let off = -1
-    let over = -1
-    let last = 0
+    let gap = 0
+    let corner = 0
+    let hug = 0
+
     const step = () => {
       raf = 0
-      const now = performance.now()
-      const ease = follow(now - last > 1500 ? 16 : now - last, 95)
-      last = now
-      const vh = window.innerHeight
-      const box = dock.getBoundingClientRect()
-      const offTo = reduce ? 0 : Math.min(1, Math.max(0, (box.top - BAR) / (vh - BAR)))
-      const overTo = reduce ? 0 : Math.min(1, Math.max(0, (vh - box.bottom) / (vh - BAR)))
-      const near = (v: number, to: number) => (v < 0 || Math.abs(to - v) < 0.0008 ? to : v + (to - v) * ease)
-      off = near(off, offTo)
-      over = near(over, overTo)
-      sec.style.setProperty('--off', off.toFixed(4))
-      sec.style.setProperty('--over', over.toFixed(4))
-      if (off !== offTo || over !== overTo) raf = requestAnimationFrame(step)
+      // Where the card's top edge is on the screen: lying still at first, then a margin below the page's edge
+      const still = window.innerHeight - gap - hug
+      const under = cover.getBoundingClientRect().bottom + gap
+      const soft = reduce ? 0 : round(under - still, SOFT)
+      const top = Math.min(still, under) - soft
+      // What is left of the margins: all of it until the card starts to grow, none once the page is gone
+      const open = reduce ? 0 : Math.min(1, Math.max(0, (under - gap) / Math.max(1, still - gap)))
+      const m = gap * open
+      sec.style.setProperty('--m', `${m.toFixed(2)}px`)
+      // The margin below, with the 4px that .ct-end reaches past the screen
+      sec.style.setProperty('--under', m > 0 ? `${(m + 4).toFixed(2)}px` : '0px')
+      sec.style.setProperty('--r', `${(corner * Math.min(1, open * 1.6)).toFixed(2)}px`)
+      sec.style.setProperty('--soft', `${(m - gap - soft).toFixed(2)}px`)
+      cover.style.setProperty('--strip', `${Math.max(0, top - under + m).toFixed(2)}px`)
+      cover.style.setProperty('--cast', Math.min(1, Math.max(0, (under - top) / (2 * gap))).toFixed(3))
     }
     const on = () => {
       if (!raf) raf = requestAnimationFrame(step)
     }
+    const measure = () => {
+      const css = getComputedStyle(sec)
+      gap = parseFloat(css.getPropertyValue('--gap'))
+      corner = parseFloat(css.getPropertyValue('--round'))
+      hug = parseFloat(css.getPropertyValue('--hug'))
+      sec.style.setProperty('--tall', `${card.offsetHeight}px`)
+      on()
+    }
+    measure()
     step()
+    const ro = new ResizeObserver(measure)
+    ro.observe(card)
     window.addEventListener('scroll', on, { passive: true })
-    window.addEventListener('resize', on)
+    window.addEventListener('resize', measure)
     return () => {
+      ro.disconnect()
       window.removeEventListener('scroll', on)
-      window.removeEventListener('resize', on)
+      window.removeEventListener('resize', measure)
       if (raf) cancelAnimationFrame(raf)
     }
-  }, [pinned])
+  }, [])
 
-  // Reached by keyboard while the last chapter still covers it: bring it out
+  // The keyboard can reach the buttons while the page still covers them: then the page makes way
   const uncover = () => {
-    const dock = dockRef.current
-    if (dock?.offsetHeight && dock.getBoundingClientRect().top > BAR + 2) dock.scrollIntoView({ behavior: 'instant' })
+    const edge = document.querySelector('.oi-cover')?.getBoundingClientRect().bottom ?? 0
+    if (edge > 0) window.scrollBy({ top: edge, behavior: 'instant' })
   }
 
-  // Each text either follows the scroll at its own pace, or arrives on a clock
-  const text = (pace: number, from: number, at: number) =>
-    pinned
-      ? { className: 'case-text', style: { '--pace': pace } as CSSProperties }
-      : { className: 'rv', 'data-on': shown, style: { '--rv-from': `${from}px`, '--rv-at': `${at}ms` } as CSSProperties }
-
-  const section = (
-    <section
-      ref={sectionRef}
-      id="contact"
-      aria-labelledby="contact-title"
-      onFocus={(e) => pinned && e.target.matches(':focus-visible') && uncover()}
-      className={`bg-[#141313] text-[#fbfafa] ${className}`}
-    >
-      <div className="flex flex-col gap-8 p-5 md:p-8">
-        <div {...text(0.94, 48, 0)}>
-          <h2 id="contact-title" className={`${display} !text-[#fbfafa]`}>
-            {TITLE}
+  return (
+    <footer ref={sectionRef} id="contact" aria-labelledby="contact-title" className="ct">
+      <div className="ct-behind" />
+      <div className="ct-text">
+        <div className="ct-still">
+          <h2 id="contact-title" className="ct-title">
+            <span className="whitespace-nowrap">Growing plans?</span>{' '}
+            <span className="ct-talk block whitespace-nowrap sm:inline">Let’s talk.</span>
           </h2>
-        </div>
-        <div className="flex max-w-[560px] flex-col gap-5">
-          <div {...text(1.04, 32, 60)}>
-            <p className="text-lg leading-[1.35] md:text-xl">I&rsquo;d be glad to help with your product.</p>
-          </div>
-          <div {...text(1.14, 20, 120)}>
-            <ContactLinks light className="!items-start" />
+          <div className="mt-8 flex flex-wrap justify-center gap-3 md:mt-10" onFocus={(e) => e.target.matches(':focus-visible') && uncover()}>
+            <a href="mailto:jasiek.garstecki@gmail.com" className="ct-button">
+              <NavLabel>Send me an email</NavLabel>
+            </a>
+            <a href="https://www.linkedin.com/in/jan-garstecki-339068201/" target="_blank" rel="noreferrer" className="ct-button ct-button-quiet">
+              <NavLabel>LinkedIn</NavLabel>
+            </a>
           </div>
         </div>
       </div>
-    </section>
-  )
-
-  if (!stop) return section
-  return (
-    <>
-      {section}
-      <div ref={dockRef} className="case-dock" aria-hidden />
-    </>
+      <div ref={cardRef} className="ct-card">
+        <div className="ct-first" />
+        <div className="ct-more">
+          <Qna />
+        </div>
+      </div>
+      <div aria-hidden className="ct-end" />
+    </footer>
   )
 }

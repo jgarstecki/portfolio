@@ -3,10 +3,12 @@
 
 export type CaseCopy = {
   headline: string
-  stats: { value: string; label: string }[]
-  blocks: { label: string; text: string[] }[] // labelled blocks beside the stage on the opening
-  part: string[]
-  // "## Status" on the opening: a second row of tags under My part, e.g. "Shipped"
+  // "## Facts": the row under the title
+  facts: { label: string; value: string }[]
+  // "## Question" and "## Story": the large line and the text that lead into the first chapter
+  question: string
+  story: string[]
+  // "## Status": the chip above the title, e.g. "Shipped"
   status: string[]
   chapters: {
     index: string
@@ -17,7 +19,7 @@ export type CaseCopy = {
     // "## Next" under a chapter: a short look ahead, shown under its text
     next: string[]
   }[]
-  // "# Note": the small print, shown under the last chapter
+  // "# Note": the small print, shown at the foot of the case study
   note: string[]
 }
 
@@ -68,7 +70,7 @@ const is = (heading: string, name: string) => heading.toLowerCase() === name.toL
 
 export function parseCase(src: string): CaseCopy {
   const all = sections(src)
-  const copy: CaseCopy = { headline: '', stats: [], blocks: [], part: [], status: [], chapters: [], note: [] }
+  const copy: CaseCopy = { headline: '', facts: [], question: '', story: [], status: [], chapters: [], note: [] }
 
   for (const s of all) {
     const chapter = s.heading.match(/^(\d+)\s*[–-]\s*(.+)$/)
@@ -76,14 +78,14 @@ export function parseCase(src: string): CaseCopy {
     if (is(s.heading, 'Opening')) {
       for (const sub of s.subs) {
         if (is(sub.heading, 'Headline')) copy.headline = paragraphs(sub.lines).join(' ')
-        else if (is(sub.heading, 'Stats'))
-          copy.stats = items(sub.lines).map((i) => {
-            const [value, ...label] = i.split('|')
-            return { value: value.trim(), label: label.join('|').trim() }
+        else if (is(sub.heading, 'Facts'))
+          copy.facts = items(sub.lines).map((i) => {
+            const [label, ...value] = i.split('|')
+            return { label: label.trim(), value: value.join('|').trim() }
           })
-        else if (is(sub.heading, 'My part')) copy.part = items(sub.lines)
+        else if (is(sub.heading, 'Question')) copy.question = paragraphs(sub.lines).join(' ')
+        else if (is(sub.heading, 'Story')) copy.story = paragraphs(sub.lines)
         else if (is(sub.heading, 'Status')) copy.status = items(sub.lines)
-        else copy.blocks.push({ label: sub.heading, text: paragraphs(sub.lines) })
       }
     } else if (chapter) {
       copy.chapters.push({

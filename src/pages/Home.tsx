@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import Engagement from '../components/Engagement'
-import Footer from '../components/Footer'
-import WorkRows, { OtherWork, eyebrow } from '../components/home/WorkRows'
-import CascadeTitle from '../components/orion-identity/CascadeTitle'
-import { TopBar, display } from '../components/orion-identity/Scene'
+import HeroTitle from '../components/home/HeroTitle'
+import WorkRows, { OtherWork, eyebrow, type Arrive } from '../components/home/WorkRows'
+import Menu from '../components/Menu'
 import { caseStudies, otherWork } from '../data/works'
 
 // The home page on the case studies' grid: the title band across the top, and the work right under it –
@@ -12,9 +11,10 @@ import { caseStudies, otherWork } from '../data/works'
 export default function Home() {
   const pageRef = useRef<HTMLDivElement>(null)
 
-  // The first screen plays in order: empty for a moment, the title, then the work rising from the bottom edge.
+  // The first screen plays in order: empty for a moment, the title, then the line above the work rising from the
+  // bottom edge and making room, then the first case study coming up into that room.
   // Coming back to a place further down, or to #work, everything is simply there
-  const [work, setWork] = useState<'below' | 'rise' | 'there'>('below')
+  const [work, setWork] = useState<Arrive>('below')
   useEffect(() => {
     const raf = requestAnimationFrame(() => setWork(window.scrollY > 50 || window.location.hash ? 'there' : 'rise'))
     return () => cancelAnimationFrame(raf)
@@ -36,17 +36,11 @@ export default function Home() {
 
   return (
     <div ref={pageRef} className="oi min-h-svh w-full">
-      <TopBar left={{ label: 'Work', href: '#work' }} hairline />
-      <main>
+      <Menu home />
+      <main className="oi-cover overflow-x-clip">
         <section className="hm-intro">
-          <div className="p-5 md:p-8">
-            <CascadeTitle
-              as="h1"
-              text="UX/UI and product designer with a multidisciplinary background."
-              muted="with a multidisciplinary background."
-              delay={250}
-              className={display}
-            />
+          <div className="p-5 pt-11 md:p-8 md:pt-16">
+            <HeroTitle text="UX/UI and product designer" muted="with a multidisciplinary background." />
           </div>
         </section>
 
@@ -54,14 +48,17 @@ export default function Home() {
           <h2 id="selected-work" className={eyebrow}>
             Selected work
           </h2>
-          <WorkRows items={caseStudies} />
+          <WorkRows items={caseStudies} arrive={work} />
         </section>
 
         <OtherWork items={otherWork} />
 
-        <Engagement className="mt-24 pb-8 md:pb-12" />
       </main>
-      <Footer />
+
+      {/* The invitation lies behind the page, and ends it, the footer in it */}
+      <div className="oi-after">
+        <Engagement />
+      </div>
     </div>
   )
 }

@@ -1,0 +1,52 @@
+import { useEffect, useState } from 'react'
+import SheetLink from './SheetLink'
+import About from './About'
+import NavLabel from './NavLabel'
+
+// A shaky hand or a trackpad's last breath is not a change of direction
+const SLACK = 4
+
+// True while the visitor scrolls on down; any scroll up, or the top of the page, brings it back to false
+function useAway() {
+  const [away, setAway] = useState(false)
+  useEffect(() => {
+    // The furthest point in the current direction
+    let from = Math.max(0, window.scrollY)
+    let down = false
+    const on = () => {
+      const y = Math.max(0, window.scrollY)
+      if (y < 8) down = false
+      else if (y > from + SLACK) down = true
+      else if (y < from - SLACK) down = false
+      if (Math.abs(y - from) > SLACK || (down ? y > from : y < from)) from = y
+      setAway(down)
+    }
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
+  return away
+}
+
+// The menu: one floating pill, the page passing under it. It clears the way while the page is scrolled down and comes
+// back with the first scroll up (.nav-* in index.css). The name is only a name;
+// Work leads to the list of works, on the home page (`home`) further down; About to the questions at the end of the same page
+export default function Menu({ home = false }: { home?: boolean }) {
+  const away = useAway()
+  return (
+    <header className="oi-topbar">
+      <nav aria-label="Main" className="nav-pill" data-away={away || undefined}>
+        <span className="nav-name">Jan Garstecki</span>
+        {home ? (
+          <a href="#work" className="nav-item">
+            <NavLabel>Work</NavLabel>
+          </a>
+        ) : (
+          <SheetLink to="/" className="nav-item">
+            <NavLabel>Work</NavLabel>
+          </SheetLink>
+        )}
+        <About />
+      </nav>
+    </header>
+  )
+}

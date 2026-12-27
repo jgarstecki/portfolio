@@ -9,23 +9,20 @@
 ## Headline
 A drift marketplace designed to grow without losing its look
 
-## Stats
-- 150+ | screens designed
-- 4 | countries the marketplace serves
-- ~600% | rise in monthly active users vs. the initial MVP
+## Facts
 <!-- Users: Jan's figures (about 200 at the prototype, 1.4k in the last 30 days of Google Analytics). -->
+- Role | UX/UI designer
+- My part | Art direction, UX/UI design, design system, prototyping in code
+- Scope | 150+ screens for a marketplace in 4 countries
+- Result | ~600% rise in monthly active users vs. the initial MVP
 
-## Context
-Drifting lives outside dedicated platforms – cars change hands in Facebook groups and events are announced in scattered posts. DriftHub brings cars, events and spots into one marketplace. Its developer-owner had a working MVP that looked like any car classifieds site.
+## Question
+What do you hand over so a product keeps its character as it grows?
 
-## What made it challenging
-DriftHub ships continuously, and the developer builds most new features himself. The design had to work as a system he could keep extending – and still look right in features built long after handover.
+## Story
+DriftHub ships continuously, and its developer builds many features himself. Finished screens would only ever cover what we had already thought of.
 
-## My part
-- Art direction
-- UX/UI design
-- Design system
-- Prototyping in code
+So I handed over the judgement behind them: what makes a screen belong to this scene, and which decisions nobody should have to make twice. The first became the look, the second became the kit. Big features still go through design; small ones can be built right without it.
 
 ## Status
 - Shipped
@@ -68,9 +65,9 @@ Checkout stays short: buy as a guest, create an account after the order if you w
 
 
 ## Next
-The direction was tested only with the owner – nobody from the community saw it before launch or since, and that's the first gap I'd close. Design also joined after the first features had shipped: those screens are still where the look slips, and the token naming shows the system grew as needs came in.
+Talk to the drifters sooner. You tested the direction only with the owner, never with the community it was made for, and that's the first gap to close.
 
-Next: research with drifters, then bringing the older screens and the tokens up to the kit.
+Remember where the look still slips, too: on the screens that shipped before you joined. The token names tell the same story, of a system that grew as needs came in. So research first, then bring the older screens and the tokens up to the kit.
 
 
 # Note

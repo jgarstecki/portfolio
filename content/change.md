@@ -9,19 +9,19 @@
 ## Headline
 A website that confirms what parents feel about the school
 
+## Facts
 <!-- No stats on this case by Jan's call. Were: "20 | years of reputation built on referrals", "7 | parents interviewed, plus the owner". -->
+- Industry | Language school
+- Role | UX/UI designer
+- My part | UX research, UX/UI design, art direction, copywriting
 
-## Context
-Change is a boutique English academy in Toruń with twenty years of reputation built by word of mouth. New families come through referrals, so the website's job is to confirm what they have already heard.
+## Question
+What is a website for when the trust is built somewhere else?
 
-## What made it challenging
-The school had a clear identity, but its website showed none of it – it looked like any other language school and worked against the trust already earned.
+## Story
+At Change, parents build it between themselves. New families come through referrals, so the site only has to match what a friend has already told them.
 
-## My part
-- UX research
-- UX/UI design
-- Art direction
-- Copywriting
+The old one could have belonged to any language school. So I treated the project as a translation: I asked the owner and the parents separately what the school is like, and built the site on what both said.
 
 ## Status
 - Shipped
@@ -64,11 +64,10 @@ Interviews showed that this parent often has an hour with nothing to do. Most sc
 
 
 ## Next
-Nobody measured how people saw the old site, so there's no baseline – the redesign's effect can't be shown in numbers. A short reception test before starting would have fixed that. I'd also bring the affinity framework in from the start, for the visual choices I made by instinct too.
+Measure before you change anything. Nobody checked how people saw the old site, so you can't show in numbers what the redesign did. A short reception test at the start would have fixed that.
 
-Next: that reception test with parents, now on the new site.
+Bring the affinity framework in from the start as well, also for the visual choices you made by instinct. And the test isn't lost: run it with parents now, on the new site.
 
 
 # Note
 Photos show the school's own teachers and rooms, used with permission.
-<!-- CONFIRM: is that note true and needed? Otherwise leave the note out. -->

@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
-import { TopBar, type Ground } from '../components/orion-identity/Scene'
+import Menu from '../components/Menu'
+import type { Ground } from '../components/orion-identity/Scene'
 import CaseReel, { type Screens } from '../components/case/CaseReel'
 import Clip from '../components/orion-identity/Clip'
-import Footer from '../components/Footer'
 import CaseEnd from '../components/CaseEnd'
+import Engagement from '../components/Engagement'
 import { parseCase } from '../content/parseCase'
 import { caseStudies } from '../data/works'
 
@@ -51,17 +52,15 @@ export default function IdentityCase({
 
   return (
     <div className="oi min-h-svh w-full">
-      <TopBar />
-      <main>
+      <Menu />
+      <main className="oi-cover">
         <CaseReel copy={parseCase(source)} screens={screens} work={work} ground={ground} accent={accent} />
-
-        {/* What follows the story: the invitation lies behind the last example, then the other projects slide over it */}
-        <div className="oi-after pb-[120px]">
-          <CaseEnd slug={slug} />
-        </div>
+        <CaseEnd slug={slug} />
       </main>
-      <div className="oi-end">
-        <Footer />
+
+      {/* As on the home page: the invitation lies behind the page, and ends it, the footer in it */}
+      <div className="oi-after">
+        <Engagement />
       </div>
     </div>
   )

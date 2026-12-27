@@ -41,7 +41,7 @@ export function FanRows({ children }: { children: ReactNode }) {
         return
       }
       const vh = window.innerHeight
-      // Its place in the layout, not where it is drawn: the list may still be on its way up (.hm-rise, .case-rise)
+      // Its place in the layout, not where it is drawn: the list may still be on its way up (.hm-rise)
       let top = -window.scrollY
       for (let el: HTMLElement | null = list; el; el = el.offsetParent as HTMLElement | null) top += el.offsetTop
       // Folded until the list's top edge is about four fifths down the screen, fully open at OPEN_AT
@@ -81,37 +81,41 @@ export function FanRows({ children }: { children: ReactNode }) {
   )
 }
 
-export function WorkRow({ w, z }: { w: WorkItem; z: number }) {
+// How the first row's content arrives, once its top line has made room for it: waiting, rising into place, or simply there
+export type Arrive = 'below' | 'rise' | 'there'
+
+export function WorkRow({ w, z, arrive = 'there' }: { w: WorkItem; z: number; arrive?: Arrive }) {
   const inner = (
     <>
       <div className="hw-left">
         <div className="flex flex-col gap-3">
           <h3 className="hw-name">{name(w)}</h3>
-          <ul className="flex flex-wrap gap-x-3 gap-y-1">
+          <ul className="hw-tags flex flex-wrap gap-x-3 gap-y-1">
             {tags(w).map((t) => (
               <li key={t} className="text-sm font-medium uppercase leading-[1.3] text-[#8a8a8a]">
                 {t}
               </li>
             ))}
           </ul>
-          {w.status && (
-            <p className="flex items-center gap-1.5 self-start bg-[#e4f2ea] px-2 py-1 text-sm font-medium leading-[1.3] text-[#1f6b41]">
-              <span className="size-1.5 rounded-full bg-[#2f9e5f]" aria-hidden />
-              {w.status}
-            </p>
-          )}
+          {w.status && <p className="status-chip mt-1 self-start">{w.status}</p>}
         </div>
       </div>
       <div className="hw-right">
         <p className="hw-text">{w.title}</p>
         <div className="hw-pic">
-          <img src={w.image} alt={w.alt ?? ''} loading="lazy" />
+          {w.tile ? (
+            <div className="hw-tile" style={{ backgroundImage: `url(${w.tile.ground})` }}>
+              <img src={w.tile.shot} alt={w.tile.alt} loading="lazy" />
+            </div>
+          ) : (
+            <img src={w.image} alt={w.alt ?? ''} loading="lazy" />
+          )}
         </div>
       </div>
     </>
   )
   return (
-    <li className="hw-row" style={{ zIndex: z }}>
+    <li className="hw-row" data-arrive={arrive} style={{ zIndex: z }}>
       {w.external ? (
         <a href={w.href} target="_blank" rel="noreferrer" className="hw-link">
           {inner}
@@ -125,11 +129,11 @@ export function WorkRow({ w, z }: { w: WorkItem; z: number }) {
   )
 }
 
-export default function WorkRows({ items }: { items: WorkItem[] }) {
+export default function WorkRows({ items, arrive }: { items: WorkItem[]; arrive?: Arrive }) {
   return (
     <FanRows>
       {items.map((w, k) => (
-        <WorkRow key={w.slug} w={w} z={items.length - k} />
+        <WorkRow key={w.slug} w={w} z={items.length - k} arrive={k ? undefined : arrive} />
       ))}
     </FanRows>
   )

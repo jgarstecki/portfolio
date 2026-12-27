@@ -5,10 +5,10 @@
   How the file maps onto the page:
   - "# Opening" is the first slide.
       "## Headline"      the big title
-      "## Stats"         one per line: "- value | label"  (shown in the violet square)
-      "## My part"       one chip per line: "- text"
-      "## Status"        a second row of chips under My part, e.g. "- Shipped"
-      any other "## …"   a labelled block on the right; the heading is the label
+      "## Facts"         the row under the title, one per line: "- label | value"
+      "## Status"        the chip above the title, e.g. "- Shipped"
+      "## Question"      the large line that opens the story
+      "## Story"         the text under it, darkening with the scroll
   - "# 01 – Title" is a chapter slide. Paragraphs under it are the body (blank line between paragraphs).
       "## Screen: id"    the screen shown in the violet square.
                          ids: profile, exam, manager, booking, assign
@@ -16,7 +16,7 @@
                          To tell a chapter step by step, write its text under each screen instead
                          of under the chapter heading.
                          Scrolling to the next screen adds its text after what is already there.
-      "## Next"          looking back and ahead, shown along the bottom of the chapter
+      "## Next"          the closing note, written to yourself ("you"), set like the question and its story
   - "# Note" is the small print, shown under the last chapter.
   Use en dashes ( – ). Lines inside these comment markers are ignored.
 -->
@@ -26,23 +26,19 @@
 ## Headline
 One system for a school network that had outgrown its spreadsheets
 
-## Stats
-- 300+ | screens in the MVP
-- 6 | months to design the MVP
-- ~170% | more students the system now carries
+## Facts
+- Role | UX/UI lead
+- My part | Discovery & workshops, requirements & product logic, UX/UI design, design system, QA & dev handoff
+- Scope | MVP of 300+ screens in 6 months, with new features still shipping after a year
+- Result | ~170% more students, always ready for inspection, no wasted exam hours
 
-## Context
-Children learn at home and visit the school to be examined by contracted teachers. Statuses, cooperatives, exams and learning needs all feed the state subsidy – and all of it lived in spreadsheets kept by a few people.
+## Question
+How do you let a school network keep changing when every change has to hold up to the state?
 
-## What made it challenging
-I knew from the start that there was no structure to lean on: nothing written down, and answers that changed between interviews. So I treated finding out what the client actually needed as part of the design work, and kept re-checking flows instead of signing them off once.
+## Story
+Children move between schools and programmes all year, and the network needs that freedom. But every move changes what gets reported to the state, and the subsidy depends on that report being right.
 
-## My part
-- Discovery & workshops
-- Requirements & product logic
-- UX/UI design
-- Design system
-- QA & dev handoff
+Nobody had written the rules down, so finding them was the first part of the design. The second was moving them out of people's heads and into the system. The network keeps moving, and every move stays on record.
 
 ## Status
 - Shipped
@@ -88,9 +84,9 @@ A placement decides more than a seat: the school and the division – integrated
 
 
 ## Next
-I pushed for a more structured way of working from the beginning, but it took about a year to become how the team worked. What changed it was seeing it in practice: once we used ClickUp and met daily, the work sped up. Next time I'd start with that trial in the first weeks.
+Let structure prove itself. You pushed for a more structured way of working from the beginning, and it still took about a year to become how the team worked. What changed it was ClickUp and meeting daily, once everyone could see the work speed up. Next time, start with that trial in the first weeks.
 
-Parts of the MVP were simplified on purpose, an MVP of the MVP, to keep the deadlines.
+And keep making an MVP of the MVP. Simplifying parts of it on purpose kept the deadlines, and it was only a starting point: after a year, you're still designing and shipping new features.
 
 
 # Note
