@@ -40,7 +40,7 @@ export default function Home() {
       <main className="oi-cover overflow-x-clip">
         <section className="hm-intro">
           <div className="p-5 pt-11 md:p-8 md:pt-16">
-            <HeroTitle text="UX/UI and product designer" muted="with a multidisciplinary background." />
+            <HeroTitle text="UX/UI and Product Designer" muted="with a multidisciplinary background." />
           </div>
         </section>
 

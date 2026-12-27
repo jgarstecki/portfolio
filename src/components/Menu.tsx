@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import SheetLink from './SheetLink'
-import About from './About'
+import About, { Contact } from './About'
 import NavLabel from './NavLabel'
 
 // A shaky hand or a trackpad's last breath is not a change of direction
@@ -29,7 +29,8 @@ function useAway() {
 
 // The menu: one floating pill, the page passing under it. It clears the way while the page is scrolled down and comes
 // back with the first scroll up (.nav-* in index.css). The name is only a name;
-// Work leads to the list of works, on the home page (`home`) further down; About to the questions at the end of the same page
+// Work leads to the list of works, on the home page (`home`) further down; About to the questions at the end of the same page,
+// Contact to its very end
 export default function Menu({ home = false }: { home?: boolean }) {
   const away = useAway()
   return (
@@ -46,6 +47,7 @@ export default function Menu({ home = false }: { home?: boolean }) {
           </SheetLink>
         )}
         <About />
+        <Contact />
       </nav>
     </header>
   )

@@ -13,28 +13,41 @@ const target = () => {
   return Math.min(page - window.innerHeight, page - fromEnd - TOP)
 }
 
+// The very end of the page: the footer line with the email and the CV
+const end = () => document.documentElement.scrollHeight - window.innerHeight
+
+function travel(target: () => number | null, focus: string) {
+  const top = target()
+  if (top === null) return
+  const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+  window.scrollTo({ top, behavior })
+  // The keyboard goes along with the view
+  document.querySelector<HTMLElement>(focus)?.focus({ preventScroll: true })
+  // Pictures loading on the way can make the page longer: set it right on arrival, unless the visitor has scrolled off
+  window.addEventListener(
+    'scrollend',
+    () => {
+      const now = target()
+      if (now !== null && now !== top && Math.abs(window.scrollY - top) < 4) window.scrollTo({ top: now, behavior })
+    },
+    { once: true },
+  )
+}
+
 // "About" in the menu: goes to the picture and the questions at the end of the same page (Qna.tsx)
 export default function About() {
-  const go = () => {
-    const top = target()
-    if (top === null) return
-    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-    window.scrollTo({ top, behavior })
-    // The keyboard goes along with the view
-    document.getElementById('small-talk-title')?.focus({ preventScroll: true })
-    // Pictures loading on the way can make the page longer: set it right on arrival, unless the visitor has scrolled off
-    window.addEventListener(
-      'scrollend',
-      () => {
-        const now = target()
-        if (now !== null && now !== top && Math.abs(window.scrollY - top) < 4) window.scrollTo({ top: now, behavior })
-      },
-      { once: true },
-    )
-  }
   return (
-    <button type="button" onClick={go} className="nav-item">
+    <button type="button" onClick={() => travel(target, '#small-talk-title')} className="nav-item">
       <NavLabel>About</NavLabel>
+    </button>
+  )
+}
+
+// "Contact": simply all the way down
+export function Contact() {
+  return (
+    <button type="button" onClick={() => travel(end, '#small-talk a[href^="mailto:"]')} className="nav-item">
+      <NavLabel>Contact</NavLabel>
     </button>
   )
 }

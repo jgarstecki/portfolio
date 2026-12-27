@@ -463,6 +463,21 @@ body {
   clip-path: circle(0px at var(--x, 50%) var(--y, 50%)); transition: clip-path 600ms cubic-bezier(.4, 0, .2, 1);
 }
 .nav-label[data-on] .nav-fill { clip-path: circle(var(--reach, 100%) at var(--x, 50%) var(--y, 50%)); }
+/* Three links and the name on a phone: closer together, and smaller still on the narrowest ones */
+@media (max-width: 420px) {
+  .nav-name { margin-right: 12px; padding: 0 11px; font-size: 15px; }
+  .nav-item .nav-label { padding: 0 11px; font-size: 15px; }
+}
+@media (max-width: 359px) {
+  .nav-pill { padding: 0 4px; }
+  .nav-name { margin-right: 2px; padding: 0 8px; font-size: 14px; }
+  .nav-item .nav-label { padding: 0 8px; font-size: 14px; }
+}
+/* On a phone the pill spans the screen: the name on the left, the links together on the right */
+@media (max-width: 767px) {
+  .nav-pill { width: auto; }
+  .nav-name { margin-right: auto; }
+}
 @media (min-width: 768px) {
   .oi-topbar { padding: 16px 32px 0; }
   .nav-name { margin-right: 36px; }
