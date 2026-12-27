@@ -15,7 +15,7 @@ export type Screens = Record<string, { node: ReactNode; ratio?: number; holds?: 
 
 const BAR = 50
 // The closing note's title and the line under it, the same in every case study
-const NOTE_TITLE = 'A note for the future'
+const NOTE_TITLE = 'A letter for my future self'
 const NOTE_LINE = 'Some lessons outgrow the project, and some decisions are made by its constraints.'
 
 // What stands on the left. A chapter with several screens keeps its title and changes only the text under it
@@ -108,7 +108,7 @@ const Facts = ({ facts }: { facts: CaseCopy['facts'] }) => (
 )
 
 // A headline and a text in one column to read, its words darkening as it travels up the screen: the question with its
-// story before the chapters, the note for the future after them
+// story before the chapters, the letter to the future self after them
 function Story({ id, title, line, text, stamp }: { id: string; title: string; line?: string; text: string[]; stamp?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -301,7 +301,7 @@ export default function CaseReel({ copy, screens, work, ground, accent }: { copy
   const marks = [
     { label: 'Intro', title: copy.question },
     ...copy.chapters.map((c) => ({ label: c.index, title: c.title })),
-    ...(closing ? [{ label: 'Note', title: NOTE_TITLE }] : []),
+    ...(closing ? [{ label: 'Letter', title: NOTE_TITLE }] : []),
   ]
   const last = marks.length - 1
 
