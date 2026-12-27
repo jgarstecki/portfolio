@@ -129,7 +129,7 @@ body {
 .cr-story { max-width: 720px; margin: 0 auto; padding: 88px 20px 104px; }
 .cr-story h2 { font-size: clamp(30px, 3.4vw, 54px); font-weight: 600; line-height: 1.05; letter-spacing: -.03em; color: #1a1a1a; text-wrap: balance; }
 /* The post stamp in the note's top right corner */
-.cr-story[data-stamp] { position: relative; padding-top: 136px; }
+.cr-story[data-stamp] { position: relative; padding-top: 154px; }
 .cr-stamp { position: absolute; top: 12px; right: 24px; width: 66px; aspect-ratio: 200 / 260; }
 .cr-stamp svg { display: block; width: 100%; opacity: 0; transform-origin: 0 100%; transform: perspective(600px) rotate(8deg); filter: drop-shadow(0 1px 1px rgb(40 30 20 / .22)) drop-shadow(0 4px 8px rgb(40 30 20 / .12)); }
 .cr-stamp[data-stuck='true'] svg { opacity: 1; animation: cr-stick 950ms both; }
