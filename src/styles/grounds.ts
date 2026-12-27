@@ -85,6 +85,48 @@ function levelGamma(d: Uint8ClampedArray) {
 
 type Shape = { cx: number; cy: number; rx: number; ry: number; rot: number; fill: string; blur: number; alpha: number }
 
+/* One blurred shape for browsers whose canvas has no filter (Safari, so every browser on an iPhone). Drawn at an eighth
+   of the size, then its alpha goes through three box blurs each way, which comes out as a Gaussian of the same radius */
+function softShape(sh: Shape, M: number) {
+  const q = 1 / 8
+  const cw = Math.round((W + M * 2) * q)
+  const ch = Math.round((H + M * 2) * q)
+  const canvas = document.createElement('canvas')
+  canvas.width = cw
+  canvas.height = ch
+  const c = canvas.getContext('2d')!
+  c.fillStyle = sh.fill
+  c.fillRect(0, 0, cw, ch)
+  const img = c.getImageData(0, 0, cw, ch)
+  c.clearRect(0, 0, cw, ch)
+  c.beginPath()
+  c.ellipse((sh.cx + M) * q, (sh.cy + M) * q, sh.rx * q, sh.ry * q, (sh.rot * Math.PI) / 180, 0, Math.PI * 2)
+  c.fill()
+  const drawn = c.getImageData(0, 0, cw, ch).data
+  let a = new Float32Array(cw * ch)
+  for (let i = 0; i < a.length; i++) a[i] = drawn[i * 4 + 3]
+
+  // Half the width of a box that, run three times, blurs like a Gaussian of this radius
+  const half = Math.max(1, Math.round((Math.sqrt(4 * (sh.blur * q) ** 2 + 1) - 1) / 2))
+  const pass = (src: Float32Array, n: number, lines: number, step: number, line: number) => {
+    const to = new Float32Array(src.length)
+    for (let j = 0; j < lines; j++) {
+      let sum = 0
+      for (let i = 0; i < Math.min(half, n); i++) sum += src[j * line + i * step]
+      for (let i = 0; i < n; i++) {
+        if (i + half < n) sum += src[j * line + (i + half) * step]
+        if (i - half - 1 >= 0) sum -= src[j * line + (i - half - 1) * step]
+        to[j * line + i * step] = sum / (half * 2 + 1)
+      }
+    }
+    return to
+  }
+  for (let k = 0; k < 3; k++) a = pass(pass(a, cw, ch, 1, cw), ch, cw, cw, 1)
+  for (let i = 0; i < a.length; i++) img.data[i * 4 + 3] = a[i]
+  c.putImageData(img, 0, 0)
+  return canvas
+}
+
 /* Paints the shapes on a canvas and returns it as an image. Canvas, not an SVG filter: Chrome renders big SVG blurs in
    tiles, which leaves rectangular seams. The shapes are blurred on a canvas with a margin around the frame, so the blur
    doesn't darken toward the edges, at half size (a blur this soft loses nothing), then grain goes on at full size. */
@@ -97,9 +139,15 @@ function paint(base: string, shapes: Shape[], r: Rng) {
   const w = work.getContext('2d')!
   w.fillStyle = base
   w.fillRect(0, 0, work.width, work.height)
+  // Asked before it's set: where the property is missing, setting it would only add a plain field that does nothing
+  const native = 'filter' in CanvasRenderingContext2D.prototype
   for (const sh of shapes) {
-    w.filter = `blur(${sh.blur * k}px)`
     w.globalAlpha = sh.alpha
+    if (!native) {
+      w.drawImage(softShape(sh, M), 0, 0, work.width, work.height)
+      continue
+    }
+    w.filter = `blur(${sh.blur * k}px)`
     w.fillStyle = sh.fill
     w.beginPath()
     w.ellipse((sh.cx + M) * k, (sh.cy + M) * k, sh.rx * k, sh.ry * k, (sh.rot * Math.PI) / 180, 0, Math.PI * 2)
