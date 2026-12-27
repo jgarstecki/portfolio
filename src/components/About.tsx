@@ -3,14 +3,12 @@ import NavLabel from './NavLabel'
 // Where the grey frame's top edge arrives on the screen: a little below the menu
 const TOP = 84
 
-// Where the page has to be scrolled for the questions to stand right under the menu. Counted from the page's end, as the
-// black card they lie in (Engagement.tsx) is held in place by the scroll until then and gives no true position before
+// Where the page has to be scrolled for the questions to stand right under the menu, counted from the page's end
 const target = () => {
   const card = document.querySelector('.ct-card')
   const frame = document.getElementById('small-talk')
   if (!card || !frame) return null
   const fromEnd = card.getBoundingClientRect().bottom - frame.getBoundingClientRect().top
-  // Not scrollHeight: the card, not yet moved into place, makes that a little too long
   const page = document.getElementById('contact')!.getBoundingClientRect().bottom + window.scrollY
   return Math.min(page - window.innerHeight, page - fromEnd - TOP)
 }

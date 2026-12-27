@@ -1,20 +1,23 @@
-// A small post stamp on the closing note: an open racing car on a coast road at sundown. Drawn from scratch, no lettering.
-// The car wears the case study's own colour (--accent)
+// A small post stamp on the closing note: an open racing car on a coast road at sundown. Drawn from scratch, no lettering,
+// printed in halftone: paler colours under a screen of dark dots (stampDots.ts). The car wears the case study's own colour (--accent)
 
 import { useEffect, useRef, useState } from 'react'
+import { DOTS } from './stampDots'
 
 const W = 200
 const H = 260
-const BITE = 3.4
+// The bites' radius, and how far apart they are
+const BITE = 4.4
+const PITCH = 20
 
 // The paper's outline, with a round bite between every two teeth
 function paper() {
   const side = (n: number, dx: number, dy: number) => {
-    const gap = 10 - BITE * 2
+    const gap = PITCH - BITE * 2
     const line = (l: number) => `l${dx * l} ${dy * l}`
     return Array.from({ length: n }, () => `${line(gap / 2)}a${BITE} ${BITE} 0 0 0 ${dx * BITE * 2} ${dy * BITE * 2}${line(gap / 2)}`).join('')
   }
-  return `M0 0${side(W / 10, 1, 0)}${side(H / 10, 0, 1)}${side(W / 10, -1, 0)}${side(H / 10, 0, -1)}z`
+  return `M0 0${side(W / PITCH, 1, 0)}${side(H / PITCH, 0, 1)}${side(W / PITCH, -1, 0)}${side(H / PITCH, 0, -1)}z`
 }
 const PAPER = paper()
 const SPOKES = [0, 30, 60, 90, 120, 150]
@@ -51,9 +54,6 @@ export default function Stamp() {
     <svg viewBox={`0 0 ${W} ${H}`}>
       <defs>
         <clipPath id="stamp-pic"><rect x="17" y="17" width="166" height="226" /></clipPath>
-        <pattern id="stamp-dots" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
-          <circle cx="1.5" cy="1.5" r=".6" fill="#3b2a1c" />
-        </pattern>
       </defs>
       <path d={PAPER} fill="#fdfcf8" />
       <g clipPath="url(#stamp-pic)">
@@ -100,7 +100,12 @@ export default function Stamp() {
           <Wheel x={26} />
           <Wheel x={116} />
         </g>
-        <rect x="17" y="17" width="166" height="226" fill="url(#stamp-dots)" opacity=".13" />
+        <rect x="17" y="17" width="166" height="226" fill="#fbf1d6" opacity=".16" />
+        <g fill="none" stroke="#2a1a20" strokeLinecap="round" opacity=".62">
+          {DOTS.map(([w, d]) => (
+            <path key={w} d={d} strokeWidth={w} />
+          ))}
+        </g>
       </g>
       <rect x="13" y="13" width="174" height="234" fill="none" stroke="#c9bfa8" strokeWidth=".8" />
     </svg>

@@ -481,45 +481,30 @@ body {
   .hm-rise { transform: none !important; transition: none !important; }
 }
 
-/* The invitation to get in touch and the footer in one (Engagement.tsx): a black card on the page's white. --gap is the one
-   margin around it at first: at both sides, below, and between it and the page going out above. --m is what is left of it,
-   closing to 0, and the corners (--r) with it, until the card fills the screen from side to side */
-.oi-cover { position: relative; z-index: 1; background: #fbfafa; }
-/* The page's edge casts a shadow for as long as the card still lies behind it (--cast) */
-.oi-cover::after {
-  content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 44px; pointer-events: none;
-  background: linear-gradient(rgba(0, 0, 0, .14), transparent); opacity: var(--cast, 0);
-}
-/* The white margin between the page's edge and the card's belongs to the page: it covers the contact text as the page does */
-.oi-cover::before { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: var(--strip, 0px); background: #fbfafa; pointer-events: none; }
-.oi-after { position: relative; z-index: 0; background: #fbfafa; }
-/* All of the reveal's holding still is the browser's own (position: sticky), so nothing trembles against the scroll.
-   --hug: the card's height at first. --first: its first screen, less what the grey frame shows of itself.
-   --tall: its real height, measured in Engagement.tsx */
-.ct { --gap: 12px; --round: 20px; --hug: 130px; --first: max(88svh, 300px); position: relative; margin-top: -600px; }
-.ct-behind { height: calc(600px + var(--gap)); }
-/* Laid out right below the page, but never lower than with its first --hug px above the screen's bottom margin */
+/* The invitation to get in touch and the footer in one (Engagement.tsx): a black card on the page's white. It is simply the
+   next thing on the page: its top edge stays --gap below the last row of work, all the way. The same margin is at its sides
+   and below it at first. --m is what is left of that, closing to 0, and the corners (--r) with it, until the card fills the
+   screen from side to side */
+.oi-cover { position: relative; background: #fbfafa; }
+.oi-after { position: relative; background: #fbfafa; }
+/* --round: the corners at first. --bar: the height of the low bar it comes in as. --first: the card's first screen, less
+   what the grey frame shows of itself */
+.ct { --gap: 12px; --round: 10px; --bar: 40px; --first: max(88svh, 300px); position: relative; padding-top: var(--gap); }
 .ct-card {
-  position: sticky; bottom: calc(var(--hug, 0px) + var(--gap) - var(--tall, 0px));
   color: #fbfafa;
   background: #141313 radial-gradient(circle at center, rgba(251, 250, 250, .13) .8px, transparent 1.4px) 50% 0 / 15px 15px;
   clip-path: inset(0 var(--m, 0px) round var(--r, 0px) var(--r, 0px) 0 0);
-  transform: translate3d(0, var(--soft, 0px), 0);
 }
-/* The card's lower end on the screen: the white margin with the round corners cut into it, at the screen's bottom edge until
-   the real end of the card comes up to it (and 4px past it, or the card shows through as a line on fractions of a pixel). So the card on the screen grows taller as its top edge rises */
-.ct-end { position: sticky; bottom: -4px; z-index: 2; height: calc(var(--round) + var(--gap) + 4px); margin-top: calc(-1 * var(--round) - 2 * var(--gap) - 4px); overflow: hidden; pointer-events: none; }
+/* The card's lower end on the screen: the white margin with the round corners cut into it. It comes in with the card's first
+   --bar px, as a low bar, and then holds at the screen's bottom edge (sticky, so nothing trembles against the
+   scroll) until the real end of the card comes up to it: the bar grows taller as its top edge goes up. 4px past the screen,
+   or the card shows through as a line on fractions of a pixel */
+.ct-end { --high: calc(var(--bar) + var(--gap) + 4px); position: sticky; bottom: -4px; z-index: 2; height: var(--high); margin-top: calc(-1 * var(--high)); overflow: hidden; pointer-events: none; }
 .ct-end::before {
   content: ''; position: absolute; inset: -60px var(--m, 0px) var(--under, 0px); border-radius: 0 0 var(--r, 0px) var(--r, 0px);
   box-shadow: 0 0 0 80px #fbfafa;
 }
-.ct-first { height: var(--first); }
-/* The title and buttons stand still on the screen, in the middle of the card's first screen, and the card's edge uncovers
-   them. They lie over the card without being cut by it; above its edge the page covers them, with the white strip under it
-   (.oi-cover::before). From the moment the card fills the screen they scroll on with it */
-.ct-text { position: absolute; inset: 0 0 auto; z-index: 1; height: calc(600px + var(--first)); color: #fbfafa; pointer-events: none; }
-.ct-still { position: sticky; top: 0; height: var(--first); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 20px; text-align: center; }
-.ct-still a { pointer-events: auto; }
+.ct-first { height: var(--first); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 20px; text-align: center; }
 /* The buttons fill with a circle from where the mouse comes in, like the menu's links (NavLabel.tsx): the white one turns
    black with a light ring, or it would be lost on the card; the quiet one turns white */
 .ct-button { border-radius: 8px; }
@@ -532,7 +517,7 @@ body {
 .ct-talk { color: rgba(251, 250, 250, .5); }
 .ct-more { padding: 0 12px 12px; }
 @media (min-width: 768px) {
-  .ct { --gap: 20px; --round: 26px; --hug: 160px; }
+  .ct { --gap: 20px; --round: 12px; --bar: 52px; }
   .ct-more { padding: 0 32px 32px; }
 }
 
