@@ -10,6 +10,7 @@ const dropNotes = {
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/',
+  // The GitHub address by default; scripts/deploy-domain.sh builds the copy for jangarstecki.com with SITE_BASE=/
+  base: process.env.SITE_BASE ?? '/portfolio/',
   plugins: [dropNotes, react(), tailwindcss()],
 })

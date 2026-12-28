@@ -17,7 +17,8 @@
     <script type="text/javascript">
       // Single Page Apps for GitHub Pages
       // https://github.com/rafgraph/spa-github-pages
-      var pathSegmentsToKeep = 0
+      // Segments before the site's own paths: /portfolio on GitHub, none on the domain
+      var pathSegmentsToKeep = window.location.hostname === 'jgarstecki.github.io' ? 1 : 0
       var l = window.location
       l.replace(
         l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +

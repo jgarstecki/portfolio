@@ -5,9 +5,14 @@ import './index.css'
 import App from './App.tsx'
 import { start } from './visits'
 import { startReading } from './reading'
+import { moveHome } from './move'
 
-start()
-startReading()
+// Counted where the visitor ends up, not on the way there
+void moveHome().then((leaving) => {
+  if (leaving) return
+  start()
+  startReading()
+})
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

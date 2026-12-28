@@ -6,6 +6,7 @@ import { countEvent } from './visits'
 //                                   of the page (Contact does that) is not taken for reading
 //   orion: 1 min, site: 1 min       active time in one case study and on the whole site
 //   q&a: seen                       QNA seconds with the questions on screen; opened questions are counted on click
+//   q&a: Do you code? – 5 s         QNA seconds with that answer open and on screen (the first one is open from the start)
 // Time stands still while the tab is hidden, or after IDLE seconds without a sign of life.
 const PART = 5
 const QNA = 5
@@ -38,7 +39,7 @@ export function startReading() {
     const middle = window.innerHeight / 2
 
     const text = document.querySelector('.cr')?.getBoundingClientRect()
-    const slug = window.location.pathname.split('/')[1]
+    const slug = window.location.pathname.slice(import.meta.env.BASE_URL.length).split('/')[0]
     if (text && text.top <= middle && text.bottom >= middle) {
       time(slug)
       const part = Math.min(4, Math.floor(((middle - text.top) / text.height) * 4) + 1)
@@ -48,5 +49,13 @@ export function startReading() {
 
     const questions = document.querySelector('.qa-list')?.getBoundingClientRect()
     if (questions && questions.top < middle && questions.bottom > middle && add('q&a') === QNA) once('q&a: seen')
+
+    const open = document.querySelector('.qa-list details[open]')
+    const answer = open?.querySelector('.qa-a')?.getBoundingClientRect()
+    if (open && answer) {
+      const at = (answer.top + answer.bottom) / 2
+      const name = `q&a: ${open.querySelector('summary')?.textContent?.trim()} – ${QNA} s`
+      if (at > 0 && at < window.innerHeight && add(name) === QNA) once(name)
+    }
   }, 1000)
 }

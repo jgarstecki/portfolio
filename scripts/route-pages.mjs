@@ -4,7 +4,10 @@
 // This writes dist/<slug>/index.html (the same app shell) with the case's own title, description and preview image.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 
-const SITE = 'https://jangarstecki.com/'
+// The address this build is for; the sources are written with the domain
+const DOMAIN = 'https://jangarstecki.com/'
+const SITE = (process.env.SITE_BASE ?? '/portfolio/') === '/' ? DOMAIN : 'https://jgarstecki.github.io/portfolio/'
+for (const f of ['dist/index.html', 'dist/404.html']) writeFileSync(f, readFileSync(f, 'utf8').replaceAll(DOMAIN, SITE))
 const CASES = [
   { slug: 'orion', title: 'Orion, a CRM and exam system – Jan Garstecki', alt: "Orion's student panel next to the spreadsheet it replaced" },
   { slug: 'drifthub', title: 'DriftHub, a drift-community marketplace – Jan Garstecki', alt: 'A featured car listing lifted out of the DriftHub marketplace grid' },
