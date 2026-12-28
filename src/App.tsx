@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import ScrollToTop from './components/ScrollToTop'
+import ConsentBar from './components/ConsentBar'
 import Home from './pages/Home'
 import Orion from './pages/Orion'
 import Drifthub from './pages/Drifthub'
@@ -22,6 +23,7 @@ export default function App() {
         {Covers && <Route path="/covers" element={<Suspense fallback={null}><Covers /></Suspense>} />}
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <ConsentBar />
     </BrowserRouter>
   )
 }

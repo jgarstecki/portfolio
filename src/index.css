@@ -495,3 +495,27 @@ body {
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-new(root) { animation: none; }
 }
+
+/* The question about recording visits (ConsentBar.tsx): a card at the bottom of the screen, in the menu's grey */
+.consent {
+  position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 20px;
+  border-radius: 24px; background: #f1f0f0; color: #1a1a1a; box-shadow: 0 0 0 1px rgba(26, 26, 26, .06), 0 8px 24px rgba(26, 26, 26, .1);
+  view-transition-name: consent; animation: consent-in var(--rv-time) var(--rv-ease) both;
+}
+.consent-title { font-size: 17px; font-weight: 600; line-height: 1.2; }
+.consent-text { margin-top: 8px; font-size: 14px; line-height: 1.45; color: #5f5d5a; }
+.consent-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.consent-answers .nav-label { height: 44px; background: #fbfafa; box-shadow: inset 0 0 0 1px rgba(26, 26, 26, .12); }
+@keyframes consent-in { from { transform: translateY(calc(100% + 24px)); } }
+/* With room to spare a low bar, so the first project above it stays readable */
+@media (min-width: 1024px) {
+  .consent { left: 32px; right: 32px; bottom: 16px; display: grid; grid-template-columns: auto minmax(0, 640px) auto; align-items: center; column-gap: 32px; padding: 12px 12px 12px 24px; }
+  .consent-title { white-space: nowrap; }
+  .consent-text { margin-top: 0; }
+  .consent-answers { justify-self: end; width: 288px; margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .consent { animation: none; } }
+::view-transition-group(consent),
+::view-transition-old(consent),
+::view-transition-new(consent) { animation: none; }
+::view-transition-old(consent) { display: none; }
