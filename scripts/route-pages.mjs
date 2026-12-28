@@ -1,10 +1,10 @@
 // After `vite build`: give every case study a real page at its own URL.
-// GitHub Pages serves only files, so /portfolio/orion/ used to fall through to 404.html and redirect –
+// GitHub Pages serves only files, so /orion/ used to fall through to 404.html and redirect –
 // a 404 status for crawlers, and the home page's link preview everywhere it was shared.
 // This writes dist/<slug>/index.html (the same app shell) with the case's own title, description and preview image.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 
-const SITE = 'https://jgarstecki.github.io/portfolio/'
+const SITE = 'https://jangarstecki.com/'
 const CASES = [
   { slug: 'orion', title: 'Orion, a CRM and exam system – Jan Garstecki', alt: "Orion's student panel next to the spreadsheet it replaced" },
   { slug: 'drifthub', title: 'DriftHub, a drift-community marketplace – Jan Garstecki', alt: 'A featured car listing lifted out of the DriftHub marketplace grid' },

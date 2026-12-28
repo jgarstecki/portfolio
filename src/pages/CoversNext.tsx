@@ -26,7 +26,7 @@ import { GROUNDS } from '../styles/grounds'
 
 /* Development only: cover proposals in the manner of floating product cards on a soft ground.
    Every card is a component from the case study's own demo code, with that demo's data, unchanged.
-   /portfolio/covers?c=orion-a|orion-b|drifthub-a|drifthub-b|change-a|change-b, orion-c|drifthub-c|change-c, or ?c=next for all of them. */
+   /covers?c=orion-a|orion-b|drifthub-a|drifthub-b|change-a|change-b, orion-c|drifthub-c|change-c, or ?c=next for all of them. */
 
 const W = 1200
 const H = 900

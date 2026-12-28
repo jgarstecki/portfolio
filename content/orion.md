@@ -1,6 +1,6 @@
 <!--
   Orion case study – page copy.
-  Edit freely and save; the page at /portfolio/orion updates on its own while the dev server runs.
+  Edit freely and save; the page at /orion updates on its own while the dev server runs.
 
   How the file maps onto the page:
   - "# Opening" is the first slide.

@@ -12,7 +12,7 @@ const Covers = import.meta.env.DEV ? lazy(() => import('./pages/Covers')) : null
 
 export default function App() {
   return (
-    <BrowserRouter basename="/portfolio">
+    <BrowserRouter>
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />

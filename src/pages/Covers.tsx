@@ -9,7 +9,7 @@ import { AllNext, NEXT } from './CoversNext'
 
 
 /* Development only: the case-study covers, drawn from each product's own UI, on each case study's ground.
-   /portfolio/covers?c=orion|drifthub|change – a 1200 × 900 stage, captured into src/assets/images/cover-*.jpg */
+   /covers?c=orion|drifthub|change – a 1200 × 900 stage, captured into src/assets/images/cover-*.jpg */
 
 const W = 1200
 const H = 900
