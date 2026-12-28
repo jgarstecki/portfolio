@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { copyright, BackToTop } from './Footer'
-import { CookiesLink } from './ConsentBar'
 import photo from '../assets/images/profile.png'
 import source from '../../content/smalltalk.md?raw'
 
@@ -82,7 +81,6 @@ export default function Qna() {
         <p data-on={end} style={rise(20, 45)} className="rv order-last flex w-full flex-wrap gap-x-6 gap-y-2 md:order-none md:mr-auto md:w-auto">
           <a href="mailto:jasiek.garstecki@gmail.com" className={link}>jasiek.garstecki@gmail.com</a>
           <a href={`${import.meta.env.BASE_URL}Jan-Garstecki-CV.pdf`} target="_blank" rel="noreferrer" className={link}>CV (PDF)</a>
-          <CookiesLink className={link} />
         </p>
         <div data-on={end} style={rise(20, 90)} className="rv">
           <BackToTop color="text-[#fbfafa] focus-visible:outline-[#fbfafa]" />

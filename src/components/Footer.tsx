@@ -1,5 +1,4 @@
 import { sectionPadding } from '../styles/section'
-import { CookiesLink } from './ConsentBar'
 
 // A way back up that doesn't mean scrolling the whole story again. color: its text's and its focus ring's
 export function BackToTop({ color = 'text-[#1a1a1a] focus-visible:outline-[#1a1a1a]' }: { color?: string }) {
@@ -27,10 +26,7 @@ export default function Footer({ tone = 'transparent' }: { tone?: 'transparent' 
 
   return (
     <footer className={`flex w-full items-center justify-between gap-4 py-6 ${bg} ${sectionPadding}`}>
-      <p className={`flex gap-4 text-sm ${text}`}>
-        {copyright}
-        <CookiesLink className="underline underline-offset-4" />
-      </p>
+      <p className={`text-sm ${text}`}>{copyright}</p>
       <BackToTop />
     </footer>
   )
