@@ -7,7 +7,7 @@ export function BackToTop({ color = 'text-[#1a1a1a] focus-visible:outline-[#1a1a
     <button
       type="button"
       onClick={top}
-      className={`group flex items-center gap-2 text-base font-medium leading-none focus-visible:outline-2 focus-visible:outline-offset-4 md:text-[20px] ${color}`}
+      className={`group flex shrink-0 items-center gap-2 whitespace-nowrap text-base font-medium leading-none focus-visible:outline-2 focus-visible:outline-offset-4 md:text-[20px] ${color}`}
     >
       Back to top
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden className="transition-transform duration-300 group-hover:-translate-y-1">
@@ -16,6 +16,9 @@ export function BackToTop({ color = 'text-[#1a1a1a] focus-visible:outline-[#1a1a
     </button>
   )
 }
+
+// Said on every page: how visits are counted (visits.ts)
+export const counting = 'I count visits anonymously, without cookies.'
 
 export const copyright = `© Jan Garstecki ${new Date().getFullYear()}`
 
@@ -26,7 +29,10 @@ export default function Footer({ tone = 'transparent' }: { tone?: 'transparent' 
 
   return (
     <footer className={`flex w-full items-center justify-between gap-4 py-6 ${bg} ${sectionPadding}`}>
-      <p className={`text-sm ${text}`}>{copyright}</p>
+      <p className={`flex flex-wrap gap-x-6 gap-y-1 text-sm ${text}`}>
+        <span>{copyright}</span>
+        <span>{counting}</span>
+      </p>
       <BackToTop />
     </footer>
   )
