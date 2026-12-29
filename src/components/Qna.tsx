@@ -42,7 +42,7 @@ export default function Qna() {
   const [endRef, end] = useSeen<HTMLDivElement>('0%')
   return (
     <div id="small-talk" className="qa">
-      <div className="grid gap-10 pb-14 md:grid-cols-2 md:gap-8 md:pb-24">
+      <div className="grid gap-10 pb-16 md:grid-cols-2 md:gap-8 md:pb-28">
         <div ref={introRef}>
           <img src={photo} alt="Jan Garstecki" width={96} height={96} data-on={intro} style={rise(48)} className="rv mb-6 size-24" />
           <h2 id="small-talk-title" tabIndex={-1} data-on={intro} style={rise(48, 45)} className="rv outline-none text-[28px] font-medium leading-none tracking-[-0.02em] md:text-[36px]">{title}</h2>
