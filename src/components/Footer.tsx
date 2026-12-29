@@ -1,19 +1,74 @@
+import { useEffect, useRef, useState } from 'react'
+import NavLabel from './NavLabel'
+import { countEvent } from '../visits'
 import { sectionPadding } from '../styles/section'
 
-// A way back up that doesn't mean scrolling the whole story again. color: its text's and its focus ring's
-export function BackToTop({ color = 'text-[#1a1a1a] focus-visible:outline-[#1a1a1a]' }: { color?: string }) {
+const EMAIL = 'jasiek.garstecki@gmail.com'
+
+const Icon = ({ d }: { d: string }) => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden className="shrink-0">
+    <path d={d} />
+  </svg>
+)
+
+// The footer's buttons share the menu's and the contact buttons' face (NavLabel.tsx), a size smaller (.ft-button in index.css)
+
+// A way back up that doesn't mean scrolling the whole story again
+export function BackToTop({ className = '' }: { className?: string }) {
   const top = () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   return (
-    <button
-      type="button"
-      onClick={top}
-      className={`group flex shrink-0 items-center gap-2 whitespace-nowrap text-base font-medium leading-none focus-visible:outline-2 focus-visible:outline-offset-4 md:text-[20px] ${color}`}
-    >
-      Back to top
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden className="transition-transform duration-300 group-hover:-translate-y-1">
-        <path d="M12 19V5M5 12l7-7 7 7" />
-      </svg>
+    <button type="button" onClick={top} className={`ft-button ft-button-line ${className}`}>
+      <NavLabel>
+        Back to top
+        <Icon d="M12 19V5M5 12l7-7 7 7" />
+      </NavLabel>
     </button>
+  )
+}
+
+// The address in plain sight, copied on a click: "Send me an email" further up opens a mail program already, and not
+// everyone writes from one
+export function CopyEmail({ className = '' }: { className?: string }) {
+  const [copied, setCopied] = useState(false)
+  const timer = useRef(0)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+  const copy = async () => {
+    countEvent('copy-email')
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+    } catch {
+      window.location.href = `mailto:${EMAIL}`
+      return
+    }
+    setCopied(true)
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setCopied(false), 2000)
+  }
+  return (
+    <>
+      <button type="button" onClick={copy} aria-label={`Copy email address ${EMAIL}`} className={`ft-button ${className}`}>
+        <NavLabel>
+          {/* Both texts in one place, so the button keeps its width */}
+          <span className="grid *:col-start-1 *:row-start-1">
+            <span className={copied ? 'invisible' : ''}>{EMAIL}</span>
+            <span className={copied ? '' : 'invisible'}>Email copied</span>
+          </span>
+          <Icon d={copied ? 'M4 12.5l5.5 5.5L20 7' : 'M9 9h11v11H9zM15 9V4H4v11h5'} />
+        </NavLabel>
+      </button>
+      <span role="status" className="sr-only">{copied ? 'Email copied' : ''}</span>
+    </>
+  )
+}
+
+export function DownloadCv({ className = '' }: { className?: string }) {
+  return (
+    <a href={`${import.meta.env.BASE_URL}Jan-Garstecki-CV.pdf`} download className={`ft-button ${className}`}>
+      <NavLabel>
+        Download CV
+        <Icon d="M12 4v11M6.5 10l5.5 5.5 5.5-5.5M5 20h14" />
+      </NavLabel>
+    </a>
   )
 }
 

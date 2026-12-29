@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { copyright, BackToTop, Counting } from './Footer'
+import { copyright, BackToTop, CopyEmail, Counting, DownloadCv } from './Footer'
 import photo from '../assets/images/profile.png'
 import source from '../../content/smalltalk.md?raw'
 
@@ -40,7 +40,6 @@ export default function Qna() {
   const [introRef, intro] = useSeen<HTMLDivElement>('18%')
   const [listRef, list] = useSeen<HTMLDivElement>('18%')
   const [endRef, end] = useSeen<HTMLDivElement>('0%')
-  const link = 'text-[#fbfafa]/65 transition-colors duration-200 hover:text-[#fbfafa] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fbfafa]'
   return (
     <div id="small-talk" className="qa">
       <div className="grid gap-10 pb-14 md:grid-cols-2 md:gap-8 md:pb-24">
@@ -76,20 +75,16 @@ export default function Qna() {
           ))}
         </div>
       </div>
-      {/* Two levels: who and how to reach me, then the small print. On a phone the first is two rows with both edges in line */}
-      <div ref={endRef} className="border-t border-[#fbfafa]/15 pt-3 md:pt-5">
-        <div className="grid grid-cols-[1fr_auto] items-center text-sm md:flex md:gap-x-6">
-          <p data-on={end} style={rise(20)} className="rv text-[#fbfafa]/65 md:mr-2">{copyright}</p>
-          <p data-on={end} style={rise(20, 45)} className="rv col-span-2 flex justify-between md:gap-x-6">
-            <a href="mailto:jasiek.garstecki@gmail.com" className={`py-2 md:py-0 ${link}`}>jasiek.garstecki@gmail.com</a>
-            <a href={`${import.meta.env.BASE_URL}Jan-Garstecki-CV.pdf`} target="_blank" rel="noreferrer" className={`py-2 md:py-0 ${link}`}>CV (PDF)</a>
-          </p>
-          <div data-on={end} style={rise(20, 90)} className="rv col-start-2 row-start-1 flex py-2 md:ml-auto md:py-0">
-            <BackToTop color="text-[#fbfafa] focus-visible:outline-[#fbfafa]" />
-          </div>
+      {/* Two levels: how to reach me, then the small print. On a phone the address has a row to itself, the other two share one */}
+      <div ref={endRef} className="border-t border-[#fbfafa]/15 pt-5">
+        <div data-on={end} style={rise(20)} className="rv grid grid-cols-2 gap-2 md:flex md:gap-3">
+          <CopyEmail className="col-span-2" />
+          <DownloadCv />
+          <BackToTop className="md:ml-auto" />
         </div>
-        <div data-on={end} style={rise(20, 135)} className="rv mt-3 md:mt-4">
-          <Counting className="text-[#fbfafa]/40" />
+        <div data-on={end} style={rise(20, 45)} className="rv mt-6 flex flex-col gap-1 text-[13px] leading-normal text-[#fbfafa]/40 lg:flex-row lg:justify-between lg:gap-8">
+          <p className="shrink-0">{copyright}</p>
+          <Counting />
         </div>
       </div>
     </div>

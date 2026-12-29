@@ -1,9 +1,9 @@
-import type { PointerEvent } from 'react'
+import type { PointerEvent, ReactNode } from 'react'
 
 // The face of a link in the menu and of the contact buttons (.ct-button): under the mouse a circle in the opposite colours opens from the very point where
 // the pointer came in, until it fills the link's own shape; it closes towards the point where the pointer leaves. The filling layer
 // carries the label a second time, so the letters turn exactly along the circle's edge (.nav-* in index.css)
-export default function NavLabel({ children }: { children: string }) {
+export default function NavLabel({ children }: { children: ReactNode }) {
   const place = (e: PointerEvent<HTMLElement>, on: boolean) => {
     if (e.pointerType === 'touch') return
     const el = e.currentTarget
