@@ -468,8 +468,8 @@ body {
   transition: opacity 150ms ease-out, filter 150ms ease-out, transform 150ms ease-out, visibility 0s 150ms;
 }
 .nav-item { border-radius: 999px; }
-.nav-name { margin-right: 20px; padding: 0 13px; font-size: 16px; font-weight: 500; line-height: 1; color: #1a1a1a; white-space: nowrap; }
-.nav-item:focus-visible { outline: 2px solid #1a1a1a; outline-offset: -2px; }
+.nav-name { display: flex; align-items: center; height: 36px; border-radius: 999px; margin-right: 20px; padding: 0 13px; font-size: 16px; font-weight: 500; line-height: 1; color: #1a1a1a; white-space: nowrap; }
+.nav-item:focus-visible, .nav-name:focus-visible { outline: 2px solid #1a1a1a; outline-offset: -2px; }
 .nav-label, .nav-fill { display: flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: inherit; }
 .nav-label { position: relative; height: 36px; padding: 0 13px; font-size: 16px; line-height: 1; color: #1a1a1a; cursor: pointer; }
 .nav-fill {
