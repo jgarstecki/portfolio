@@ -76,7 +76,7 @@ export default function Qna() {
         </div>
       </div>
       {/* Two levels: how to reach me, then the small print. On a phone the address has a row to itself, the other two share one */}
-      <div ref={endRef} className="border-t border-[#fbfafa]/15 pt-5">
+      <div ref={endRef}>
         <div data-on={end} style={rise(20)} className="rv grid grid-cols-2 gap-2 md:flex md:gap-3">
           <CopyEmail className="col-span-2" />
           <DownloadCv />
