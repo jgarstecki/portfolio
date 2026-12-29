@@ -89,7 +89,7 @@ export default function Qna() {
           </div>
         </div>
         <div data-on={end} style={rise(20, 135)} className="rv mt-3 md:mt-4">
-          <Counting className="text-[#fbfafa]/55" />
+          <Counting className="text-[#fbfafa]/40" />
         </div>
       </div>
     </div>
