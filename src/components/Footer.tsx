@@ -17,8 +17,18 @@ export function BackToTop({ color = 'text-[#1a1a1a] focus-visible:outline-[#1a1a
   )
 }
 
-// Said on every page: how visits are counted (visits.ts)
-export const counting = 'I count visits anonymously, without cookies.'
+// Said on every page, a step quieter than the line above it: what is counted, and with what (visits.ts, reading.ts)
+export function Counting({ className = '' }: { className?: string }) {
+  return (
+    <p className={`text-[13px] leading-normal text-pretty ${className}`}>
+      I count visits, reading time and clicks anonymously, without cookies, using{' '}
+      <a href="https://www.goatcounter.com" target="_blank" rel="noreferrer" className="underline decoration-current/40 underline-offset-3 transition-colors duration-200 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">
+        GoatCounter
+      </a>
+      .
+    </p>
+  )
+}
 
 export const copyright = `© Jan Garstecki ${new Date().getFullYear()}`
 
@@ -28,12 +38,12 @@ export default function Footer({ tone = 'transparent' }: { tone?: 'transparent' 
   const text = tone === 'gray' ? 'text-text-secondary' : 'text-gray-300'
 
   return (
-    <footer className={`flex w-full items-center justify-between gap-4 py-6 ${bg} ${sectionPadding}`}>
-      <p className={`flex flex-wrap gap-x-6 gap-y-1 text-sm ${text}`}>
-        <span>{copyright}</span>
-        <span>{counting}</span>
-      </p>
-      <BackToTop />
+    <footer className={`w-full py-6 ${bg} ${sectionPadding}`}>
+      <div className="flex items-center justify-between gap-4">
+        <p className={`text-sm ${text}`}>{copyright}</p>
+        <BackToTop />
+      </div>
+      <Counting className={`mt-3 ${text}`} />
     </footer>
   )
 }

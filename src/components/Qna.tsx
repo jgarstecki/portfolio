@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { copyright, counting, BackToTop } from './Footer'
+import { copyright, BackToTop, Counting } from './Footer'
 import photo from '../assets/images/profile.png'
 import source from '../../content/smalltalk.md?raw'
 
@@ -76,15 +76,20 @@ export default function Qna() {
           ))}
         </div>
       </div>
-      <div ref={endRef} className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 text-sm border-t border-[#fbfafa]/15 pt-5">
-        <p data-on={end} style={rise(20)} className="rv text-[#fbfafa]/65">{copyright}</p>
-        <p data-on={end} style={rise(20, 45)} className="rv order-last flex w-full flex-wrap gap-x-6 gap-y-2 md:order-none md:mr-auto md:w-auto">
-          <a href="mailto:jasiek.garstecki@gmail.com" className={link}>jasiek.garstecki@gmail.com</a>
-          <a href={`${import.meta.env.BASE_URL}Jan-Garstecki-CV.pdf`} target="_blank" rel="noreferrer" className={link}>CV (PDF)</a>
-          <span className="text-[#fbfafa]/65">{counting}</span>
-        </p>
-        <div data-on={end} style={rise(20, 90)} className="rv">
-          <BackToTop color="text-[#fbfafa] focus-visible:outline-[#fbfafa]" />
+      {/* Two levels: who and how to reach me, then the small print. On a phone the first is two rows with both edges in line */}
+      <div ref={endRef} className="border-t border-[#fbfafa]/15 pt-3 md:pt-5">
+        <div className="grid grid-cols-[1fr_auto] items-center text-sm md:flex md:gap-x-6">
+          <p data-on={end} style={rise(20)} className="rv text-[#fbfafa]/65 md:mr-2">{copyright}</p>
+          <p data-on={end} style={rise(20, 45)} className="rv col-span-2 flex justify-between md:gap-x-6">
+            <a href="mailto:jasiek.garstecki@gmail.com" className={`py-2 md:py-0 ${link}`}>jasiek.garstecki@gmail.com</a>
+            <a href={`${import.meta.env.BASE_URL}Jan-Garstecki-CV.pdf`} target="_blank" rel="noreferrer" className={`py-2 md:py-0 ${link}`}>CV (PDF)</a>
+          </p>
+          <div data-on={end} style={rise(20, 90)} className="rv col-start-2 row-start-1 flex py-2 md:ml-auto md:py-0">
+            <BackToTop color="text-[#fbfafa] focus-visible:outline-[#fbfafa]" />
+          </div>
+        </div>
+        <div data-on={end} style={rise(20, 135)} className="rv mt-3 md:mt-4">
+          <Counting className="text-[#fbfafa]/55" />
         </div>
       </div>
     </div>
